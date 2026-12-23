@@ -5,18 +5,14 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import {
-  useEffect,
-  useEffectEvent,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import useSWR from "swr";
 import { Preview } from "@/components/Preview";
 import { ApiError, load } from "@/lib/api";
 import { flattenTree } from "@/lib/folders";
 import { errorText, type Messages } from "@/lib/messages";
 import type { NoteSession } from "@/lib/note-session";
+import { useShortcuts } from "@/lib/shortcuts";
 import { TEXT_BUTTON } from "@/lib/styles";
 import type { Backlink, Folder, NoteSummary } from "@/lib/types";
 
@@ -101,7 +97,25 @@ export function NoteView({
     }
   };
 
-  const toggle = useEffectEvent(onToggleEditing);
+  const titleRef = useRef<HTMLInputElement>(null);
+  const folderRef = useRef<HTMLSelectElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+
+  /** Moves the focus to the editor or to the rendered text. */
+  const focusContent = () => {
+    const content = contentRef.current;
+    (content?.querySelector<HTMLElement>(".cm-content") ?? content)?.focus();
+  };
+
+  useShortcuts({
+    toggleEditing: () => {
+      onToggleEditing();
+      contentRef.current?.focus();
+    },
+    rename: () => titleRef.current?.select(),
+    move: () => folderRef.current?.focus(),
+    remove: onRemove,
+  });
 
   useEffect(() => {
     const warn = (event: BeforeUnloadEvent) => {
@@ -115,19 +129,11 @@ export function NoteView({
         void session.flush();
       }
     };
-    const press = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.code === "KeyE") {
-        event.preventDefault();
-        toggle();
-      }
-    };
     window.addEventListener("beforeunload", warn);
     document.addEventListener("visibilitychange", flush);
-    document.addEventListener("keydown", press);
     return () => {
       window.removeEventListener("beforeunload", warn);
       document.removeEventListener("visibilitychange", flush);
-      document.removeEventListener("keydown", press);
       void session.flush();
     };
   }, [session]);
@@ -142,6 +148,7 @@ export function NoteView({
   return (
     <article className="flex min-w-0 flex-col gap-5">
       <input
+        ref={titleRef}
         value={title}
         maxLength={200}
         aria-label={texts.title}
@@ -149,7 +156,8 @@ export function NoteView({
         onBlur={rename}
         onKeyDown={(event) => {
           if (event.key === "Enter" && !event.nativeEvent.isComposing) {
-            event.currentTarget.blur();
+            event.preventDefault();
+            focusContent();
           }
         }}
         className="w-full bg-transparent font-heading text-3xl font-semibold tracking-tight outline-none"
@@ -159,6 +167,7 @@ export function NoteView({
           {isEditing ? texts.read : texts.edit}
         </button>
         <select
+          ref={folderRef}
           aria-label={texts.folder}
           value={note.folderId ?? ""}
           onChange={(event) => {
@@ -224,24 +233,26 @@ export function NoteView({
         </div>
       )}
 
-      {isEditing ? (
-        <Editor
-          key={revision}
-          initialText={draft}
-          label={note.title}
-          hint={texts.placeholder}
-          titles={notes
-            .filter(({ id }) => id !== note.id)
-            .map((other) => other.title)}
-          onChange={(text) => session.edit(text)}
-        />
-      ) : (
-        <Preview
-          content={draft}
-          notes={notes}
-          onOpenTitle={(target) => onOpenTitle(target, note.folderId)}
-        />
-      )}
+      <div ref={contentRef} tabIndex={-1} className="outline-none">
+        {isEditing ? (
+          <Editor
+            key={revision}
+            initialText={draft}
+            label={note.title}
+            hint={texts.placeholder}
+            titles={notes
+              .filter(({ id }) => id !== note.id)
+              .map((other) => other.title)}
+            onChange={(text) => session.edit(text)}
+          />
+        ) : (
+          <Preview
+            content={draft}
+            notes={notes}
+            onOpenTitle={(target) => onOpenTitle(target, note.folderId)}
+          />
+        )}
+      </div>
 
       {backlinks.length > 0 && (
         <section className="mt-6 border-t border-line pt-4">

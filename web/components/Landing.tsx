@@ -57,7 +57,10 @@ export function Landing({ locale }: { locale: Locale }) {
         </section>
         <ul className="grid gap-x-12 gap-y-8 sm:grid-cols-2">
           {texts.features.map(({ title, text }) => (
-            <li key={title} className="border-t border-line pt-4">
+            <li
+              key={title}
+              className="border-t border-line pt-4 sm:first:col-span-2"
+            >
               <h2 className="text-xl">{title}</h2>
               <p className="mt-1">{text}</p>
             </li>

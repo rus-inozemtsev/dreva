@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/locales";
+import type { ShortcutName } from "@/lib/shortcuts";
 
 /** Texts of the notes page. */
 interface WorkspaceMessages {
@@ -6,6 +7,7 @@ interface WorkspaceMessages {
   backlinks: string;
   cancel: string;
   changedElsewhere: string;
+  close: string;
   deleteFolder: string;
   deleteNote: string;
   download: string;
@@ -16,6 +18,7 @@ interface WorkspaceMessages {
   failed: string;
   folder: string;
   invalidTitle: string;
+  keyboard: string;
   keepMine: string;
   loading: string;
   name: string;
@@ -34,6 +37,7 @@ interface WorkspaceMessages {
   saveFailed: string;
   saving: string;
   search: string;
+  shortcuts: Record<ShortcutName | "arrows" | "link" | "leaveEditor", string>;
   signOut: string;
   takeOther: string;
   title: string;
@@ -72,6 +76,10 @@ export const messages: Record<Locale, Messages> = {
     ornament: "Арнамент «Дрэва» з чырвоных крыжыкаў",
     features: [
       {
+        title: "Усё з клавіятуры",
+        text: "Стварыць нататку, знайсці, звязаць, перайменаваць, перанесці ў папку: для ўсяго галоўнага мыш не патрэбная. Спіс спалучэнняў адкрываецца праз ⌘/ або Ctrl+/.",
+      },
+      {
         title: "Спасылкі паміж нататкамі",
         text: "Напішыце [[назву]], і нататкі звязаныя. Пад кожнай відаць, адкуль на яе спасылаюцца.",
       },
@@ -94,6 +102,7 @@ export const messages: Record<Locale, Messages> = {
       cancel: "Скасаваць",
       changedElsewhere:
         "Нататка змянілася ў іншым акне. Ваш тэкст яшчэ не захаваны.",
+      close: "Закрыць",
       deleteFolder:
         "Выдаліць папку? Нататкі і папкі з яе пяройдуць на ўзровень вышэй.",
       deleteNote: "Выдаліць нататку? Вярнуць яе будзе нельга.",
@@ -105,6 +114,7 @@ export const messages: Record<Locale, Messages> = {
       failed: "Не атрымалася. Паспрабуйце яшчэ раз.",
       folder: "Папка",
       invalidTitle: "У назве нельга выкарыстоўваць [ ] | #.",
+      keyboard: "Спалучэнні клавіш",
       keepMine: "Пакінуць мой тэкст",
       loading: "Загрузка…",
       name: "Назва",
@@ -123,6 +133,19 @@ export const messages: Record<Locale, Messages> = {
       saveFailed: "Не захавана, спрабуем яшчэ раз",
       saving: "Захоўваем…",
       search: "Пошук па нататках",
+      shortcuts: {
+        search: "Пошук",
+        newNote: "Новая нататка",
+        toggleEditing: "Правіць або чытаць",
+        rename: "Змяніць назву",
+        move: "Перанесці ў папку",
+        remove: "Выдаліць нататку",
+        newFolder: "Новая папка",
+        help: "Гэты спіс",
+        arrows: "Рухацца па спісе, адкрываць і закрываць папкі",
+        link: "Спасылка на нататку з падказкамі",
+        leaveEditor: "Выйсці з тэксту да кнопак",
+      },
       signOut: "Выйсці",
       takeOther: "Узяць новы тэкст",
       title: "Назва нататкі",
@@ -143,6 +166,10 @@ export const messages: Record<Locale, Messages> = {
     languages: "Язык",
     ornament: "Орнамент «Дрэва» из красных крестиков",
     features: [
+      {
+        title: "Всё с клавиатуры",
+        text: "Создать заметку, найти, связать, переименовать, перенести в папку: для всего главного мышь не нужна. Список сочетаний открывается по ⌘/ или Ctrl+/.",
+      },
       {
         title: "Ссылки между заметками",
         text: "Напишите [[название]], и заметки связаны. Под каждой видно, откуда на неё ссылаются.",
@@ -166,6 +193,7 @@ export const messages: Record<Locale, Messages> = {
       cancel: "Отмена",
       changedElsewhere:
         "Заметка изменилась в другом окне. Ваш текст ещё не сохранён.",
+      close: "Закрыть",
       deleteFolder:
         "Удалить папку? Заметки и папки из неё перейдут на уровень выше.",
       deleteNote: "Удалить заметку? Вернуть её будет нельзя.",
@@ -177,6 +205,7 @@ export const messages: Record<Locale, Messages> = {
       failed: "Не получилось. Попробуйте ещё раз.",
       folder: "Папка",
       invalidTitle: "В названии нельзя использовать [ ] | #.",
+      keyboard: "Сочетания клавиш",
       keepMine: "Оставить мой текст",
       loading: "Загрузка…",
       name: "Название",
@@ -195,6 +224,19 @@ export const messages: Record<Locale, Messages> = {
       saveFailed: "Не сохранено, пробуем ещё раз",
       saving: "Сохраняем…",
       search: "Поиск по заметкам",
+      shortcuts: {
+        search: "Поиск",
+        newNote: "Новая заметка",
+        toggleEditing: "Править или читать",
+        rename: "Изменить название",
+        move: "Перенести в папку",
+        remove: "Удалить заметку",
+        newFolder: "Новая папка",
+        help: "Этот список",
+        arrows: "Двигаться по списку, открывать и закрывать папки",
+        link: "Ссылка на заметку с подсказками",
+        leaveEditor: "Выйти из текста к кнопкам",
+      },
       signOut: "Выйти",
       takeOther: "Взять новый текст",
       title: "Название заметки",
@@ -215,6 +257,10 @@ export const messages: Record<Locale, Messages> = {
     languages: "Language",
     ornament: "The “Dreva” ornament: a tree of red cross-stitches",
     features: [
+      {
+        title: "Keyboard friendly",
+        text: "Create a note, find it, link it, rename it, move it to a folder: nothing essential needs a mouse. Press ⌘/ or Ctrl+/ to see all shortcuts.",
+      },
       {
         title: "Links between notes",
         text: "Write a [[title]] and the notes are linked. Under each note you see what links to it.",
@@ -238,6 +284,7 @@ export const messages: Record<Locale, Messages> = {
       cancel: "Cancel",
       changedElsewhere:
         "This note was changed in another window. Your text is not saved yet.",
+      close: "Close",
       deleteFolder:
         "Delete this folder? Its notes and folders will move one level up.",
       deleteNote: "Delete this note? You cannot undo this.",
@@ -249,6 +296,7 @@ export const messages: Record<Locale, Messages> = {
       failed: "Something went wrong. Please try again.",
       folder: "Folder",
       invalidTitle: "A title cannot contain [ ] | #.",
+      keyboard: "Keyboard shortcuts",
       keepMine: "Keep my text",
       loading: "Loading…",
       name: "Name",
@@ -267,6 +315,19 @@ export const messages: Record<Locale, Messages> = {
       saveFailed: "Not saved, trying again",
       saving: "Saving…",
       search: "Search notes",
+      shortcuts: {
+        search: "Search",
+        newNote: "New note",
+        toggleEditing: "Edit or read",
+        rename: "Rename the note",
+        move: "Move to a folder",
+        remove: "Delete the note",
+        newFolder: "New folder",
+        help: "This list",
+        arrows: "Move through the list, open and close folders",
+        link: "Link to a note with suggestions",
+        leaveEditor: "Leave the text for the buttons",
+      },
       signOut: "Sign out",
       takeOther: "Use the new text",
       title: "Note title",

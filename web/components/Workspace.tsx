@@ -3,7 +3,7 @@
  */
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import useSWR, { useSWRConfig } from "swr";
 import { AccountMenu } from "@/components/AccountMenu";
 import { Brand } from "@/components/Brand";
@@ -11,11 +11,14 @@ import { FolderDialog, type FolderValues } from "@/components/FolderDialog";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { NoteTree } from "@/components/NoteTree";
 import { NoteView } from "@/components/NoteView";
+import { ShortcutsDialog } from "@/components/ShortcutsDialog";
 import { StudioLink } from "@/components/StudioLink";
 import { ApiError, load, send } from "@/lib/api";
 import { allowDrop, type DroppedItem, readDrop } from "@/lib/drag";
+import { moveFocus } from "@/lib/list-keys";
 import type { Locale } from "@/lib/locales";
 import { errorText, messages } from "@/lib/messages";
+import { useShortcuts } from "@/lib/shortcuts";
 import { FIELD, PRIMARY_BUTTON, TEXT_BUTTON } from "@/lib/styles";
 import type {
   Account,
@@ -55,6 +58,8 @@ export function Workspace({
   const [search, setSearch] = useState("");
   const [isTreeOpen, setIsTreeOpen] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
+  const [hasHelp, setHasHelp] = useState(false);
+  const searchRef = useRef<HTMLInputElement>(null);
 
   const { mutate } = useSWRConfig();
   const { data: folders = initialFolders } = useSWR<Folder[]>(
@@ -174,6 +179,13 @@ export function Workspace({
       window.location.reload();
     });
 
+  useShortcuts({
+    search: () => searchRef.current?.select(),
+    newNote: () => void createNote(texts.newNote, folderId),
+    newFolder: () => setForm({}),
+    help: () => setHasHelp(true),
+  });
+
   return (
     <div className="mx-auto w-full max-w-6xl px-6 py-6">
       <header className="flex flex-wrap items-center gap-x-6 gap-y-2">
@@ -192,16 +204,32 @@ export function Workspace({
           account={account}
           accountUrl={accountUrl}
           texts={texts}
+          onShowShortcuts={() => setHasHelp(true)}
           onSignOut={signOut}
         />
       </header>
 
       <div className="mt-8 grid gap-x-12 gap-y-6 md:grid-cols-[17rem_minmax(0,1fr)]">
-        <aside className="flex flex-col gap-4 md:sticky md:top-6 md:max-h-[calc(100svh-3rem)] md:self-start">
+        <aside
+          onKeyDown={moveFocus}
+          className="flex flex-col gap-4 md:sticky md:top-6 md:max-h-[calc(100svh-3rem)] md:self-start"
+        >
           <input
+            ref={searchRef}
+            data-list-item
             type="search"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
+            onKeyDown={(event) => {
+              if (
+                event.key === "Enter" &&
+                !event.nativeEvent.isComposing &&
+                query === search.trim() &&
+                found?.[0]
+              ) {
+                open(found[0].id);
+              }
+            }}
             placeholder={texts.search}
             aria-label={texts.search}
             maxLength={200}
@@ -231,6 +259,7 @@ export function Workspace({
                 <li key={note.id}>
                   <button
                     type="button"
+                    data-list-item
                     aria-current={note.id === noteId ? "page" : undefined}
                     onClick={() => open(note.id)}
                     className="block w-full rounded-lg px-2 py-1.5 text-left outline-none hover:bg-hover focus-visible:bg-hover aria-[current=page]:bg-line/60"
@@ -332,6 +361,9 @@ export function Workspace({
         </main>
       </div>
 
+      {hasHelp && (
+        <ShortcutsDialog texts={texts} onClose={() => setHasHelp(false)} />
+      )}
       {form && (
         <FolderDialog
           texts={texts}

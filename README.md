@@ -42,6 +42,10 @@ A change of the content needs the `version` on which it is based. If the note ha
 
 `[[Title]]` links to the note with this title. `[[Title|text]]` shows another text, `[[Title#Heading]]` names a part of the note. The case of the letters does not matter, and the titles of a user do not repeat.
 
+## Keyboard
+
+All main actions of the website have key combinations. They are listed in `web/lib/shortcuts.ts`, and `⌘/` (`Ctrl+/`) shows them on the page.
+
 ## Run locally
 
 1. Copy `.env.example` to `.env`.

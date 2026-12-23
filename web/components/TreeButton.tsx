@@ -12,6 +12,8 @@ interface TreeButtonProps {
   item: DroppedItem;
   isCurrent?: boolean;
   isExpanded?: boolean;
+  /** Shows or hides the contents of the folder. */
+  onExpand?: (isExpanded: boolean) => void;
   onSelect: () => void;
   /** Handles an item that is dropped on the button. Without it nothing can be dropped. */
   onDropItem?: (item: DroppedItem) => void;
@@ -23,6 +25,7 @@ export function TreeButton({
   item,
   isCurrent,
   isExpanded,
+  onExpand,
   onSelect,
   onDropItem,
   children,
@@ -33,7 +36,13 @@ export function TreeButton({
       type="button"
       aria-current={isCurrent ? "page" : undefined}
       aria-expanded={isExpanded}
+      data-list-item
       onClick={onSelect}
+      onKeyDown={(event) => {
+        if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+          onExpand?.(event.key === "ArrowRight");
+        }
+      }}
       draggable
       onDragStart={(event) => startDrag(event, item)}
       onDragOver={(event) => {

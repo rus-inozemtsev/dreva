@@ -32,6 +32,7 @@ function FolderNode({ folder, ...tree }: FolderNodeProps) {
       <TreeButton
         item={{ kind: "folder", id: folder.id }}
         isExpanded={isOpen}
+        onExpand={setIsOpen}
         onSelect={() => {
           setIsOpen(!isOpen);
           tree.onSelectFolder(folder.id);

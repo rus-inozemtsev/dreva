@@ -19,14 +19,16 @@ interface AccountMenuProps {
   account: Account;
   accountUrl: string;
   texts: Messages["workspace"];
+  onShowShortcuts: () => void;
   onSignOut: () => void;
 }
 
-/** Name of the signed-in user that opens a menu with the account page, the Mac app and the sign-out. */
+/** Name of the signed-in user that opens a menu with the account page, the Mac app, the key combinations and the sign-out. */
 export function AccountMenu({
   account,
   accountUrl,
   texts,
+  onShowShortcuts,
   onSignOut,
 }: AccountMenuProps) {
   const ref = useRef<HTMLDetailsElement>(null);
@@ -64,6 +66,9 @@ export function AccountMenu({
         <a href={DOWNLOAD_URL} className={ITEM}>
           {texts.download}
         </a>
+        <button type="button" onClick={onShowShortcuts} className={ITEM}>
+          {texts.keyboard}
+        </button>
         <button type="button" onClick={onSignOut} className={ITEM}>
           {texts.signOut}
         </button>
