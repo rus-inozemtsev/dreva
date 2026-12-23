@@ -1,0 +1,17 @@
+# Deployment through Dokploy.
+# @see https://docs.dokploy.com/docs/core/docker-compose
+# @see https://docs.docker.com/reference/compose-file/services/
+services:
+  # Website. The only service with a public domain.
+  dreva-web:
+    build: ./web
+    environment:
+      PUBLIC_URL: ${PUBLIC_URL:?}
+      WAITLIST_URL: ${WAITLIST_URL:?}
+    restart: unless-stopped
+    networks:
+      - dokploy-network
+
+networks:
+  dokploy-network:
+    external: true
