@@ -63,7 +63,7 @@ export const be: LegalDocuments = {
 
 ## Сэрвіс
 
-Dreva бясплатная. Зыходны код [сэрвісу](https://github.com/rus-inozemtsev/dreva) і [праграмы](https://github.com/rus-inozemtsev/dreva-desktop) можна паглядзець на GitHub.
+Dreva бясплатная. Зыходны код [сэрвісу](https://github.com/rus-inozemtsev/dreva) і [праграмы](https://github.com/rus-inozemtsev/dreva-desktop) адкрыты паводле [ліцэнзіі Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0): яго можна глядзець, змяняць і распаўсюджваць, калі захаваць ліцэнзію і файл NOTICE са спасылкай на першакрыніцу.
 
 Каб захоўваць нататкі, патрэбны акаўнт plotno. Нікому не паведамляйце пароль: любы, хто яго ведае, можа адкрыць вашы нататкі.
 

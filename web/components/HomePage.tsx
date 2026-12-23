@@ -13,7 +13,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
       account={session.account}
       initialFolders={session.folders}
       initialNotes={session.notes}
-      accountUrl={accountUrl()}
+      accountUrl={accountUrl(locale)}
     />
   ) : (
     <Landing locale={locale} />

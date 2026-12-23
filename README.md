@@ -82,3 +82,7 @@ DATABASE_URL=postgres://user:password@localhost:5432/test bun test
 ## Deployment
 
 Compose `dreva` in Dokploy, project plotno.by, branch `main`. The variables are described in `.env.example`.
+
+## License
+
+The code is available under the [Apache License 2.0](LICENSE). You may read, change and distribute it if you keep the license and the [NOTICE](NOTICE) file with the link to the original source.
