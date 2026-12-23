@@ -90,15 +90,15 @@ export const messages: Record<Locale, Messages> = {
       },
       {
         title: "Спасылкі паміж нататкамі",
-        text: "Напішыце [[назву]], і нататкі звязаныя. Пад кожнай відаць, адкуль на яе спасылаюцца.",
+        text: "Напішыце [[назву]], і нататкі звязаныя. Пад кожнай відаць, адкуль на яе спасылаюцца. А пошук ідзе па ўсім тэксце.",
       },
       {
         title: "Хуткі запіс на Mac",
         text: "Націсніце ⌃⌥⌘N у любой праграме і запішыце думку. Яна стане файлам у вашай папцы.",
       },
       {
-        title: "Лёгка знайсці",
-        text: "Папкі ўнутры папак і пошук па ўсім тэксце.",
+        title: "Табліцы з нататак",
+        text: "На Mac нататкі збіраюцца ў табліцу з фільтрамі па ўласцівасцях, тэгах і папках. Файлы .base адкрывае і Obsidian.",
       },
     ],
     cookies: {
@@ -191,15 +191,15 @@ export const messages: Record<Locale, Messages> = {
       },
       {
         title: "Ссылки между заметками",
-        text: "Напишите [[название]], и заметки связаны. Под каждой видно, откуда на неё ссылаются.",
+        text: "Напишите [[название]], и заметки связаны. Под каждой видно, откуда на неё ссылаются. А поиск идёт по всему тексту.",
       },
       {
         title: "Быстрая запись на Mac",
         text: "Нажмите ⌃⌥⌘N в любой программе и запишите мысль. Она станет файлом в вашей папке.",
       },
       {
-        title: "Легко найти",
-        text: "Папки внутри папок и поиск по всему тексту.",
+        title: "Таблицы из заметок",
+        text: "На Mac заметки собираются в таблицу с фильтрами по свойствам, тегам и папкам. Файлы .base открывает и Obsidian.",
       },
     ],
     cookies: {
@@ -292,15 +292,15 @@ export const messages: Record<Locale, Messages> = {
       },
       {
         title: "Links between notes",
-        text: "Write a [[title]] and the notes are linked. Under each note you see what links to it.",
+        text: "Write a [[title]] and the notes are linked. Under each note you see what links to it. Search goes through the full text.",
       },
       {
         title: "Quick capture on a Mac",
         text: "Press ⌃⌥⌘N in any app and write the thought down. It becomes a file in your folder.",
       },
       {
-        title: "Easy to find",
-        text: "Folders inside folders, and search through the full text.",
+        title: "Tables of notes",
+        text: "On a Mac, notes gather in a table with filters by properties, tags and folders. Obsidian opens the .base files too.",
       },
     ],
     cookies: {
