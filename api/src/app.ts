@@ -8,6 +8,7 @@ import { db } from "./db/client";
 import { accountRoutes } from "./routes/account";
 import { folderRoutes } from "./routes/folders";
 import { noteRoutes } from "./routes/notes";
+import { syncRoutes } from "./routes/sync";
 
 /** HTTP application of the service. */
 export const app = new Elysia()
@@ -26,5 +27,5 @@ export const app = new Elysia()
     return { status: "ok" };
   })
   .group("/api", (api) =>
-    api.use(accountRoutes).use(folderRoutes).use(noteRoutes),
+    api.use(accountRoutes).use(folderRoutes).use(noteRoutes).use(syncRoutes),
   );

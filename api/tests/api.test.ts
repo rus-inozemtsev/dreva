@@ -240,3 +240,104 @@ test("returns the user and passes on the cookies of the sign-out", async () => {
   });
   expect(foreign.status).toBe(401);
 });
+
+test("synchronizes notes by their paths", async () => {
+  const user = "syncer";
+  const create = (path: string, content = "text") =>
+    call(user, "POST", "/sync/notes", { path, content });
+
+  const first = await create("a/b/Лён", "[[x]]\r\n");
+  expect(first.status).toBe(201);
+  expect((await create("A/B/лён")).body).toEqual({ error: "note_exists" });
+  expect((await create("a/Лён")).status).toBe(201);
+  expect((await create("a/../x")).status).toBe(422);
+  const { id } = first.body;
+
+  const list = async (name = user) => {
+    const { buckets } = (await call(name, "GET", "/sync/notes")).body;
+    const keys = Object.keys(buckets);
+    if (keys.length === 0) {
+      return [];
+    }
+    const answer = await call(name, "POST", "/sync/buckets", { keys });
+    const parts = Object.entries(answer.body) as [
+      string,
+      { hash: string; notes: { id: string; path: string }[] },
+    ][];
+    expect(parts.every(([key, { hash }]) => buckets[key] === hash)).toBe(true);
+    return parts.flatMap(([, { notes }]) => notes);
+  };
+  expect((await list()).map(({ path }) => path).sort()).toEqual([
+    "a/b/Лён",
+    "a/Лён",
+  ]);
+  expect(await list("stranger")).toEqual([]);
+
+  const contents = await call(user, "POST", "/sync/contents", { ids: [id] });
+  expect(contents.body).toEqual([{ id, content: "[[x]]\r\n", version: 1 }]);
+  expect(
+    (await call("stranger", "POST", "/sync/contents", { ids: [id] })).body,
+  ).toEqual([]);
+
+  const write = (version: number) =>
+    call(user, "PUT", `/sync/notes/${id}/content`, { content: "new", version });
+  expect((await write(1)).body).toEqual({ version: 2 });
+  expect((await write(1)).status).toBe(409);
+
+  const move = (path: string) =>
+    call(user, "PUT", `/sync/notes/${id}/path`, { path });
+  expect((await move("a/лён")).status).toBe(409);
+  expect((await move("c/New")).status).toBe(204);
+  const folders = (await call(user, "GET", "/folders")).body as {
+    name: string;
+  }[];
+  expect(folders.map(({ name }) => name)).toEqual(["a", "c"]);
+
+  const remove = (version: number) =>
+    call(user, "DELETE", `/sync/notes/${id}?version=${version}`);
+  expect((await remove(1)).status).toBe(409);
+  expect((await remove(2)).status).toBe(204);
+  expect((await remove(2)).status).toBe(204);
+  expect(await list()).toHaveLength(1);
+});
+
+test("answers without a body when the synchronized notes are the same", async () => {
+  const request = (tag?: string) =>
+    app.handle(
+      new Request(`${ORIGIN}/api/sync/notes`, {
+        headers: {
+          cookie: "session=tagged",
+          ...(tag ? { "if-none-match": tag } : {}),
+        },
+      }),
+    );
+  const tag = (await request()).headers.get("etag") ?? "";
+  expect((await request(tag)).status).toBe(304);
+  await call("tagged", "POST", "/sync/notes", { path: "n", content: "" });
+  expect((await request(tag)).status).toBe(200);
+});
+
+test("keeps notes with the same title when their folder is deleted", async () => {
+  const user = "namesakes";
+  for (const path of ["x/Same", "Same"]) {
+    await call(user, "POST", "/sync/notes", { path, content: path });
+  }
+  const [folder] = (await call(user, "GET", "/folders")).body;
+  const [inside] = (
+    (await call(user, "GET", "/notes")).body as {
+      id: string;
+      folderId: string;
+    }[]
+  ).filter((note) => note.folderId);
+  const move = { folderId: null };
+  expect((await call(user, "PATCH", `/notes/${inside.id}`, move)).status).toBe(
+    409,
+  );
+  expect((await call(user, "DELETE", `/folders/${folder.id}`)).status).toBe(
+    204,
+  );
+  const titles = (await call(user, "GET", "/notes")).body as {
+    title: string;
+  }[];
+  expect(titles.map(({ title }) => title)).toEqual(["Same", "Same 2"]);
+});

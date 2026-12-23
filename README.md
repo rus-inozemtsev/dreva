@@ -36,11 +36,23 @@ Accounts belong to [plotno-auth](https://github.com/rus-inozemtsev/plotno-auth).
 | `PATCH /api/notes/:id`     | Changes the title, the folder or the content. A new title is also written to the links in other notes                         |
 | `DELETE /api/notes/:id`    | Deletes a note                                                                                                                |
 
+| Request of the synchronization        | Action                                                                           |
+| ------------------------------------- | -------------------------------------------------------------------------------- |
+| `GET /api/sync/notes`                 | Hashes of the buckets into which the notes are divided. Supports `If-None-Match` |
+| `POST /api/sync/buckets`              | Identifiers, paths and versions of the notes in the buckets `keys`               |
+| `POST /api/sync/contents`             | Contents of the notes `ids`                                                      |
+| `POST /api/sync/notes`                | Creates a note: `path`, `content`. Creates the folders of the path               |
+| `PUT /api/sync/notes/:id/content`     | Changes the content: `content`, `version`                                        |
+| `PUT /api/sync/notes/:id/path`        | Moves the note: `path`. Deletes the folders that become empty                    |
+| `DELETE /api/sync/notes/:id?version=` | Deletes the note if it has this version                                          |
+
+A path consists of the names of the folders and the title, without the extension of the file. A bucket holds the notes whose identifiers start with the same two characters.
+
 A change of the content needs the `version` on which it is based. If the note has a newer version, the API answers 409 with the error `note_changed`.
 
 ## Links
 
-`[[Title]]` links to the note with this title. `[[Title|text]]` shows another text, `[[Title#Heading]]` names a part of the note. The case of the letters does not matter, and the titles of a user do not repeat.
+`[[Title]]` links to the note with this title. `[[Title|text]]` shows another text, `[[Title#Heading]]` names a part of the note. The case of the letters does not matter, and the website does not let titles repeat. Notes that come from a synchronized folder may have equal titles in different folders.
 
 ## Languages
 

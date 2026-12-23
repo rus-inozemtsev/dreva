@@ -4,7 +4,18 @@
  * @see https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-LIKE
  * @see https://www.postgresql.org/docs/current/functions-string.html
  */
-import { and, asc, desc, eq, ilike, ne, or, type SQL, sql } from "drizzle-orm";
+import {
+  and,
+  asc,
+  desc,
+  eq,
+  ilike,
+  isNull,
+  ne,
+  or,
+  type SQL,
+  sql,
+} from "drizzle-orm";
 import { Elysia, t } from "elysia";
 import { db, type Transaction } from "../db/client";
 import { noteLinks, notes } from "../db/schema";
@@ -76,7 +87,7 @@ function matchWords(words: string[]): (SQL | undefined)[] {
  * - returns the given title if no note has it
  * - otherwise adds the first free number to it
  */
-async function findFreeTitle(
+export async function findFreeTitle(
   tx: Transaction,
   userId: string,
   title: string,
@@ -98,8 +109,31 @@ async function findFreeTitle(
   return candidate;
 }
 
+/** Checks that a folder has no other note with a title. */
+export async function isTitleFree(
+  tx: Transaction,
+  userId: string,
+  folderId: string | null,
+  title: string,
+  exceptId?: string,
+): Promise<boolean> {
+  const [note] = await tx
+    .select({ id: notes.id })
+    .from(notes)
+    .where(
+      and(
+        eq(notes.userId, userId),
+        folderId ? eq(notes.folderId, folderId) : isNull(notes.folderId),
+        sql`${notes.titleKey} = lower(normalize(${title}, NFC))`,
+        exceptId ? ne(notes.id, exceptId) : undefined,
+      ),
+    )
+    .limit(1);
+  return !note;
+}
+
 /** Replaces the saved links of a note with the links in its content. */
-async function saveLinks(
+export async function saveLinks(
   tx: Transaction,
   sourceId: string,
   content: string,
@@ -117,7 +151,7 @@ async function saveLinks(
 }
 
 /** Saves a new content of a note with its links. */
-async function saveContent(
+export async function saveContent(
   tx: Transaction,
   id: string,
   content: string,
@@ -273,13 +307,20 @@ export const noteRoutes = new Elysia({ prefix: "/notes" })
           return status(404, { error: "folder_not_found" });
         }
 
+        const name = title ?? note.title;
+        const place = folderId === undefined ? note.folderId : folderId;
+        if (!(await isTitleFree(tx, userId, place, name, note.id))) {
+          return status(409, { error: "note_exists" });
+        }
+
         let content = body.content ?? note.content;
         if (title !== undefined && title !== note.title) {
           const [namesake] = await tx
             .select({ id: notes.id })
             .from(notes)
-            .where(sameTitle(userId, title));
-          if (namesake && namesake.id !== note.id) {
+            .where(and(sameTitle(userId, title), ne(notes.id, note.id)))
+            .limit(1);
+          if (namesake) {
             return status(409, { error: "note_exists" });
           }
           content = renameLinks(content, note.title, title);
@@ -296,7 +337,7 @@ export const noteRoutes = new Elysia({ prefix: "/notes" })
             .set({ title, updatedAt: sql`now()` })
             .where(eq(notes.id, note.id));
         }
-        if (folderId !== undefined) {
+        if (folderId !== undefined && folderId !== note.folderId) {
           await tx.update(notes).set({ folderId }).where(eq(notes.id, note.id));
         }
         if (content !== note.content) {

@@ -9,6 +9,7 @@ import { Elysia, t } from "elysia";
 import { db, type Transaction } from "../db/client";
 import { notes, folders } from "../db/schema";
 import { userPlugin } from "../user";
+import { findFreeTitle, isTitleFree } from "./notes";
 
 /** Fields of a folder that the API returns. */
 const fields = {
@@ -158,10 +159,20 @@ export const folderRoutes = new Elysia({ prefix: "/folders" })
           .update(folders)
           .set({ parentId })
           .where(eq(folders.parentId, id));
-        await tx
-          .update(notes)
-          .set({ folderId: parentId })
+        const inside = await tx
+          .select({ id: notes.id, title: notes.title })
+          .from(notes)
           .where(eq(notes.folderId, id));
+        for (const note of inside) {
+          const isFree = await isTitleFree(tx, userId, parentId, note.title);
+          const title = isFree
+            ? note.title
+            : await findFreeTitle(tx, userId, note.title);
+          await tx
+            .update(notes)
+            .set({ folderId: parentId, title })
+            .where(eq(notes.id, note.id));
+        }
         await tx.delete(folders).where(eq(folders.id, id));
         return status(204);
       }),

@@ -11,7 +11,7 @@ import {
   primaryKey,
   text,
   timestamp,
-  uniqueIndex,
+  unique,
   uuid,
 } from "drizzle-orm/pg-core";
 
@@ -33,7 +33,7 @@ export const folders = pgTable(
   ],
 );
 
-/** Notes of the users. The titles of a user differ without regard to case, because links use them. */
+/** Notes of the users. The titles in one folder differ without regard to case, as the names of files do. */
 export const notes = pgTable(
   "notes",
   {
@@ -41,6 +41,10 @@ export const notes = pgTable(
     userId: text("user_id").notNull(),
     folderId: uuid("folder_id").references(() => folders.id),
     title: text("title").notNull(),
+    /** Title in the form in which it is compared with others. */
+    titleKey: text("title_key")
+      .notNull()
+      .generatedAlwaysAs(sql`lower(normalize(title, NFC))`),
     content: text("content").notNull(),
     /** Number that grows with each change of the content. */
     version: integer("version").notNull().default(1),
@@ -52,7 +56,10 @@ export const notes = pgTable(
       .defaultNow(),
   },
   (table) => [
-    uniqueIndex("notes_user_id_title_idx").on(
+    unique("notes_place_key")
+      .on(table.userId, table.folderId, table.titleKey)
+      .nullsNotDistinct(),
+    index("notes_user_id_title_idx").on(
       table.userId,
       sql`lower(${table.title})`,
     ),
