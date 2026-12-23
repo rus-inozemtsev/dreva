@@ -2,19 +2,20 @@
  * @see https://tailwindcss.com/docs/responsive-design
  */
 import { Brand } from "@/components/Brand";
+import { Footer } from "@/components/Footer";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { StudioLink } from "@/components/StudioLink";
 import { Tree } from "@/components/Tree";
 import { DOWNLOAD_URL } from "@/lib/download";
 import { authPageUrl } from "@/lib/env";
-import { LOCALES, type Locale } from "@/lib/locales";
+import { type Locale, localePath } from "@/lib/locales";
 import { messages } from "@/lib/messages";
 import { PRIMARY_BUTTON, TEXT_BUTTON } from "@/lib/styles";
 
 /** Page for visitors who are not signed in. */
 export function Landing({ locale }: { locale: Locale }) {
   const texts = messages[locale];
-  const path = LOCALES[locale];
+  const path = localePath(locale);
   return (
     <div className="mx-auto flex min-h-svh w-full max-w-5xl flex-col px-6 py-6">
       <header className="flex flex-wrap items-center gap-x-6 gap-y-2">
@@ -67,11 +68,7 @@ export function Landing({ locale }: { locale: Locale }) {
           ))}
         </ul>
       </main>
-      <footer className="text-base text-muted">
-        <a href="https://plotno.by" className="hover:text-foreground">
-          plotno.by
-        </a>
-      </footer>
+      <Footer locale={locale} />
     </div>
   );
 }

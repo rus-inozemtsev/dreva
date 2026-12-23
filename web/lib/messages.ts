@@ -58,6 +58,7 @@ export interface Messages {
   languages: string;
   ornament: string;
   features: { title: string; text: string }[];
+  cookies: { title: string; text: string; more: string; close: string };
   workspace: WorkspaceMessages;
 }
 
@@ -96,6 +97,12 @@ export const messages: Record<Locale, Messages> = {
         text: "Папкі ўнутры папак і пошук па ўсім тэксце.",
       },
     ],
+    cookies: {
+      title: "Паведамленне пра cookie",
+      text: "Мы не ставім cookie для рэкламы і аналітыкі. Калі вы ўвойдзеце, браўзер захавае cookie ўваходу, а яшчэ запомніць, што вы закрылі гэта паведамленне.",
+      more: "Падрабязней",
+      close: "Зразумела",
+    },
     workspace: {
       account: "Акаўнт",
       backlinks: "Спасылаюцца сюды",
@@ -187,6 +194,12 @@ export const messages: Record<Locale, Messages> = {
         text: "Папки внутри папок и поиск по всему тексту.",
       },
     ],
+    cookies: {
+      title: "Сообщение о cookie",
+      text: "Мы не ставим cookie для рекламы и аналитики. Если вы войдёте, браузер сохранит cookie входа, а ещё запомнит, что вы закрыли это сообщение.",
+      more: "Подробнее",
+      close: "Понятно",
+    },
     workspace: {
       account: "Аккаунт",
       backlinks: "Ссылаются сюда",
@@ -278,6 +291,12 @@ export const messages: Record<Locale, Messages> = {
         text: "Folders inside folders, and search through the full text.",
       },
     ],
+    cookies: {
+      title: "Cookie notice",
+      text: "We do not set cookies for ads or analytics. If you sign in, your browser keeps a sign-in cookie. It also remembers that you closed this message.",
+      more: "Learn more",
+      close: "Got it",
+    },
     workspace: {
       account: "Account",
       backlinks: "Linked from",

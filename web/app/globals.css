@@ -1,7 +1,10 @@
 /**
  * @see https://tailwindcss.com/docs/theme
+ * @see https://tailwindcss.com/docs/adding-custom-styles#adding-custom-variants
  */
 @import "tailwindcss";
+
+@custom-variant cookie-notice-closed (&:where([data-cookie-notice="closed"] *));
 
 @theme inline {
   --color-background: var(--color-orange-50);

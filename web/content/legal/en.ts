@@ -1,0 +1,93 @@
+import type { LegalDocuments } from "@/lib/legal";
+
+/** Legal documents in English. */
+export const en: LegalDocuments = {
+  privacy: {
+    title: "Privacy Policy",
+    description: "What data Dreva receives and what happens to it.",
+    text: `
+Effective from 24 December 2026.
+
+Dreva has no ads and no analytics. To keep your notes, it needs an account and stores the notes on our server.
+
+## Account
+
+You sign in through auth.plotno.by. The account is shared by all plotno services. It stores:
+
+- your name and email address
+- your password as a hash, not as text
+- your sign-ins: their time, IP address and browser details
+
+We send emails to confirm your address and to reset the password through Resend, which receives your email address and the text of the email.
+
+## Notes
+
+- We store the titles and texts of your notes, the names of your folders, the links between notes, and the dates of creation and change. They are tied to the identifier of your account.
+- Other users do not see your notes.
+- **Notes are not end-to-end encrypted.** Whoever manages the server is technically able to open them, so do not keep passwords in notes.
+- Notes are stored until you delete them. A deleted note is removed from the database at once, and you cannot bring it back.
+- You can download each note as a Markdown file.
+- If a note shows an image from another site, your browser loads it from there, and that site receives your IP address.
+
+There is no button that deletes the whole account. To delete it, write to us through GitHub Issues.
+
+## The Mac app
+
+- The app sends a note to our server only when you save it. Until then the text stays on your computer.
+- The sign-in key is kept in the macOS keychain.
+- The app is downloaded from GitHub. GitHub receives your IP address and handles it under its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+
+## Cookies and the site
+
+- When you sign in, the browser keeps a sign-in cookie. It works on all sites of plotno.by, and signing out ends the session on all of them.
+- We do not set cookies for ads or analytics and do not track visitors.
+- The local storage of your browser keeps one record: that you have closed the message about cookies. You can delete it in the browser settings.
+- The site works through Cloudflare. It receives your IP address and browser details to deliver the pages and protect them from attacks, and may set its own technical cookies for that. See its [privacy policy](https://www.cloudflare.com/privacypolicy/).
+
+## Contact
+
+Write to us through [GitHub Issues](https://github.com/rus-inozemtsev/dreva/issues). Issues are public, so do not put your email address, notes or other personal data there: say what you need, and we will agree on how to send the details.
+
+## Changes
+
+If the way we handle data changes, we will update this page and the date at the top.
+`,
+  },
+  terms: {
+    title: "Terms of Use",
+    description: "The rules for using Dreva and its Mac app.",
+    text: `
+Effective from 24 December 2026.
+
+These terms cover the Dreva site, its server and the Mac app. By using them, you agree to these terms.
+
+## The service
+
+Dreva is free. The source code of [the service](https://github.com/rus-inozemtsev/dreva) and of [the app](https://github.com/rus-inozemtsev/dreva-desktop) can be read on GitHub.
+
+You need a plotno account to keep notes. Keep your password to yourself: everyone who knows it can open your notes.
+
+## Your notes
+
+- The rights to your notes stay with you. You allow us to store them and show them to you.
+- Do not keep illegal content or other people’s personal data without their consent.
+- Do not try to get into other people’s accounts or disrupt the service.
+- We may delete content or close an account that breaks these rules.
+- We do not promise to store notes forever. Keep your own copy of what matters to you: each note can be downloaded as a file.
+
+What data we store is described in the [Privacy Policy](/legal/privacy).
+
+## No warranty
+
+The site, the server and the app are provided “as is”. We do not guarantee that they will work without errors and interruptions. To the extent permitted by law, we are not liable for losses caused by using them.
+
+## Changes
+
+We may change the service, the app and these terms, or stop the service. We will publish new terms on this page and update the date at the top.
+
+## Contact
+
+Write to us through [GitHub Issues](https://github.com/rus-inozemtsev/dreva/issues). Issues are public, so do not put personal data or notes there.
+`,
+  },
+};

@@ -42,6 +42,10 @@ A change of the content needs the `version` on which it is based. If the note ha
 
 `[[Title]]` links to the note with this title. `[[Title|text]]` shows another text, `[[Title#Heading]]` names a part of the note. The case of the letters does not matter, and the titles of a user do not repeat.
 
+## Languages
+
+English pages have no prefix, Belarusian pages start with `/be`, Russian pages with `/ru`. Addresses with `/en` redirect to the pages without a prefix. The privacy policy and the terms of use are in `web/content/legal`: update them when the handling of data changes.
+
 ## Keyboard
 
 All main actions of the website have key combinations. They are listed in `web/lib/shortcuts.ts`, and `⌘/` (`Ctrl+/`) shows them on the page.

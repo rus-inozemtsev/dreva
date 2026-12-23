@@ -3,6 +3,7 @@
  * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/reactCompiler
  * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack
  * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/headers
+ * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/redirects
  */
 import type { NextConfig } from "next";
 
@@ -18,6 +19,10 @@ const nextConfig: NextConfig = {
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
       ],
     },
+  ],
+  redirects: async () => [
+    { source: "/en", destination: "/", permanent: true },
+    { source: "/en/:path+", destination: "/:path+", permanent: true },
   ],
   turbopack: {
     rules: {
