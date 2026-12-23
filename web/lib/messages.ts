@@ -57,7 +57,9 @@ export interface Messages {
   download: string;
   languages: string;
   ornament: string;
-  features: { title: string; text: string }[];
+  /** Badge of a feature that is not ready yet. */
+  soon: string;
+  features: { title: string; text: string; isUpcoming?: boolean }[];
   cookies: { title: string; text: string; more: string; close: string };
   workspace: WorkspaceMessages;
 }
@@ -65,32 +67,38 @@ export interface Messages {
 /** Texts of the website in each language. */
 export const messages: Record<Locale, Messages> = {
   be: {
-    title: "Dreva — нататкі, звязаныя паміж сабой",
+    title: "Dreva — ваша персанальная база ведаў",
     description:
-      "Нататкі ў Markdown з папкамі, пошукам і спасылкамі адна на адну.",
-    headline: "Нататкі, якія растуць разам з\u00a0думкамі",
-    lead: "Пішыце ў Markdown, раскладвайце па папках і звязвайце нататкі спасылкамі. З асобных запісаў вырастае дрэва ведаў.",
-    start: "Пачаць",
+      "Нататкі ў Markdown у папцы на вашым камп’ютары: як Obsidian, з папкамі, пошукам і спасылкамі. Без інтэрнэту і акаўнта.",
+    headline: "Ваша персанальная база ведаў, як\u00a0Obsidian",
+    lead: "Адкрыйце на Mac любую папку з файламі Markdown і працуйце. Нататкі застаюцца вашымі файламі, а інтэрнэт і акаўнт не патрэбныя.",
+    start: "Адкрыць у браўзеры",
     signIn: "Увайсці",
     download: "Спампаваць для Mac",
     languages: "Мова",
     ornament: "Арнамент «Дрэва» з чырвоных крыжыкаў",
+    soon: "Coming soon",
     features: [
       {
         title: "Усё з клавіятуры",
         text: "Стварыць нататку, знайсці, звязаць, перайменаваць, перанесці ў папку: для ўсяго галоўнага мыш не патрэбная. Спіс спалучэнняў адкрываецца праз ⌘/ або Ctrl+/.",
       },
       {
+        title: "Бясплатны сінк",
+        text: "Увайдзіце, і папка будзе аднолькавая на ўсіх вашых прыладах. Калі змяніць нататку ў двух месцах, застануцца абедзве версіі.",
+        isUpcoming: true,
+      },
+      {
+        title: "Нататкі — гэта файлы",
+        text: "Праграма працуе проста ў вашай папцы і пакідае файлы .md звычайнымі. Адкрывайце іх у любым іншым рэдактары: змены відаць і там, і тут.",
+      },
+      {
         title: "Спасылкі паміж нататкамі",
         text: "Напішыце [[назву]], і нататкі звязаныя. Пад кожнай відаць, адкуль на яе спасылаюцца.",
       },
       {
-        title: "Просты Markdown",
-        text: "Загалоўкі, спісы, табліцы і код. Звычайны тэкст, які заўсёды можна забраць з сабой.",
-      },
-      {
         title: "Хуткі запіс на Mac",
-        text: "На Mac націсніце ⌃⌥⌘N, запішыце думку, і яна ўжо ў нататках.",
+        text: "Націсніце ⌃⌥⌘N у любой праграме і запішыце думку. Яна стане файлам у вашай папцы.",
       },
       {
         title: "Лёгка знайсці",
@@ -162,32 +170,38 @@ export const messages: Record<Locale, Messages> = {
     },
   },
   ru: {
-    title: "Dreva — заметки, связанные между собой",
+    title: "Dreva — ваша персональная база знаний",
     description:
-      "Заметки в Markdown с папками, поиском и ссылками друг на друга.",
-    headline: "Заметки, которые растут вместе с\u00a0мыслями",
-    lead: "Пишите в Markdown, раскладывайте по папкам и связывайте заметки ссылками. Из отдельных записей вырастает дерево знаний.",
-    start: "Начать",
+      "Заметки в Markdown в папке на вашем компьютере: как Obsidian, с папками, поиском и ссылками. Без интернета и аккаунта.",
+    headline: "Ваша персональная база знаний, как\u00a0Obsidian",
+    lead: "Откройте на Mac любую папку с файлами Markdown и работайте. Заметки остаются вашими файлами, а интернет и аккаунт не нужны.",
+    start: "Открыть в браузере",
     signIn: "Войти",
     download: "Скачать для Mac",
     languages: "Язык",
     ornament: "Орнамент «Дрэва» из красных крестиков",
+    soon: "Coming soon",
     features: [
       {
         title: "Всё с клавиатуры",
         text: "Создать заметку, найти, связать, переименовать, перенести в папку: для всего главного мышь не нужна. Список сочетаний открывается по ⌘/ или Ctrl+/.",
       },
       {
+        title: "Бесплатный синк",
+        text: "Войдите, и папка будет одинаковой на всех ваших устройствах. Если изменить заметку в двух местах, останутся обе версии.",
+        isUpcoming: true,
+      },
+      {
+        title: "Заметки — это файлы",
+        text: "Приложение работает прямо в вашей папке и оставляет файлы .md обычными. Открывайте их в любом другом редакторе: изменения видны и там, и тут.",
+      },
+      {
         title: "Ссылки между заметками",
         text: "Напишите [[название]], и заметки связаны. Под каждой видно, откуда на неё ссылаются.",
       },
       {
-        title: "Простой Markdown",
-        text: "Заголовки, списки, таблицы и код. Обычный текст, который всегда можно забрать с собой.",
-      },
-      {
         title: "Быстрая запись на Mac",
-        text: "На Mac нажмите ⌃⌥⌘N, запишите мысль, и она уже в заметках.",
+        text: "Нажмите ⌃⌥⌘N в любой программе и запишите мысль. Она станет файлом в вашей папке.",
       },
       {
         title: "Легко найти",
@@ -259,32 +273,38 @@ export const messages: Record<Locale, Messages> = {
     },
   },
   en: {
-    title: "Dreva — notes that link to each other",
+    title: "Dreva — your personal knowledge base",
     description:
-      "Markdown notes with folders, search and links from one note to another.",
-    headline: "Notes that grow with your\u00a0thoughts",
-    lead: "Write in Markdown, sort notes into folders and link them together. Separate notes grow into a tree of knowledge.",
-    start: "Get started",
+      "Markdown notes in a folder on your computer: like Obsidian, with folders, search and links. No internet or account needed.",
+    headline: "Your personal knowledge base, like\u00a0Obsidian",
+    lead: "Open any folder with Markdown files on your Mac and work. The notes stay your files, and neither the internet nor an account is needed.",
+    start: "Use in the browser",
     signIn: "Sign in",
     download: "Download for Mac",
     languages: "Language",
     ornament: "The “Dreva” ornament: a tree of red cross-stitches",
+    soon: "Coming soon",
     features: [
       {
         title: "Keyboard friendly",
         text: "Create a note, find it, link it, rename it, move it to a folder: nothing essential needs a mouse. Press ⌘/ or Ctrl+/ to see all shortcuts.",
       },
       {
+        title: "Free sync",
+        text: "Sign in, and your folder will be the same on all your devices. If you edit a note in two places, both versions stay.",
+        isUpcoming: true,
+      },
+      {
+        title: "Your notes are files",
+        text: "The app works right in your folder and keeps the .md files plain. Open them in any other editor: changes appear in both.",
+      },
+      {
         title: "Links between notes",
         text: "Write a [[title]] and the notes are linked. Under each note you see what links to it.",
       },
       {
-        title: "Plain Markdown",
-        text: "Headings, lists, tables and code. Plain text that you can always take with you.",
-      },
-      {
         title: "Quick capture on a Mac",
-        text: "On a Mac, press ⌃⌥⌘N, write the thought down, and it is in your notes.",
+        text: "Press ⌃⌥⌘N in any app and write the thought down. It becomes a file in your folder.",
       },
       {
         title: "Easy to find",

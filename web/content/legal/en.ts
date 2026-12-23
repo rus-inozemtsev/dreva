@@ -8,7 +8,7 @@ export const en: LegalDocuments = {
     text: `
 Effective from 24 December 2026.
 
-Dreva has no ads and no analytics. To keep your notes, it needs an account and stores the notes on our server.
+Dreva has no ads and no analytics. The Mac app keeps your notes as files on your computer and needs no account. The notes on the site need an account and are stored on our server.
 
 ## Account
 
@@ -20,7 +20,7 @@ You sign in through auth.plotno.by. The account is shared by all plotno services
 
 We send emails to confirm your address and to reset the password through Resend, which receives your email address and the text of the email.
 
-## Notes
+## Notes on the site
 
 - We store the titles and texts of your notes, the names of your folders, the links between notes, and the dates of creation and change. They are tied to the identifier of your account.
 - Other users do not see your notes.
@@ -33,7 +33,9 @@ There is no button that deletes the whole account. To delete it, write to us thr
 
 ## The Mac app
 
-- The app sends a note to our server only when you save it. Until then the text stays on your computer.
+- The app works with the files in the folder that you choose. It does not send them to us.
+- If you sign in and choose “Copy to account”, the app sends a copy of that note to our server.
+- If a note shows an image from another site, the app loads it from there, and that site receives your IP address.
 - The sign-in key is kept in the macOS keychain.
 - The app is downloaded from GitHub. GitHub receives your IP address and handles it under its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
@@ -65,15 +67,15 @@ These terms cover the Dreva site, its server and the Mac app. By using them, you
 
 Dreva is free. The source code of [the service](https://github.com/rus-inozemtsev/dreva) and of [the app](https://github.com/rus-inozemtsev/dreva-desktop) is open under the [Apache 2.0 license](https://www.apache.org/licenses/LICENSE-2.0): you may read, change and distribute it if you keep the license and the NOTICE file with the link to the original source.
 
-You need a plotno account to keep notes. Keep your password to yourself: everyone who knows it can open your notes.
+The Mac app works without an account. To keep notes on the site, you need a plotno account. Keep your password to yourself: everyone who knows it can open your notes.
 
 ## Your notes
 
-- The rights to your notes stay with you. You allow us to store them and show them to you.
+- The rights to your notes stay with you. You allow us to store the notes that you keep on the site and show them to you.
 - Do not keep illegal content or other people’s personal data without their consent.
 - Do not try to get into other people’s accounts or disrupt the service.
 - We may delete content or close an account that breaks these rules.
-- We do not promise to store notes forever. Keep your own copy of what matters to you: each note can be downloaded as a file.
+- We do not promise to store notes forever. Keep your own copy of what matters to you: each note on the site can be downloaded as a file, and the app changes your own files, so back them up.
 
 What data we store is described in the [Privacy Policy](/legal/privacy).
 

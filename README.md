@@ -1,6 +1,6 @@
-# dreva
+# Dreva
 
-Markdown notes with folders, search and links to each other, available at <https://dreva.plotno.by>. The Mac app that writes down a note with a shortcut is in [dreva-desktop](https://github.com/rus-inozemtsev/dreva-desktop).
+Markdown notes with folders, search and links to each other, available at <https://dreva.plotno.by>. The Mac app that works with a folder of Markdown files, offline and without an account, is in [dreva-desktop](https://github.com/rus-inozemtsev/dreva-desktop).
 
 ## Services
 
