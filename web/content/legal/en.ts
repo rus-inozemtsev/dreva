@@ -33,11 +33,13 @@ There is no button that deletes the whole account. To delete it, write to us thr
 
 ## The Mac app
 
-- The app works with the files in the folder that you choose. It does not send them to us.
+- The app works with the files in the folder that you choose. It does not send them to us until you turn on the sync.
+- If you sign in and turn on the sync for a folder, the app sends the names and texts of all its notes to our server and keeps them equal on your devices. Pictures and other files are not sent. The sync also passes on deletions: a note deleted in the folder is removed from our server, and a note deleted on the site goes to the Trash of the Mac.
+- If you turn the sync off, the notes stay both in the folder and on our server.
 - If you sign in and choose “Copy to account”, the app sends a copy of that note to our server.
 - If a note shows an image from another site, the app loads it from there, and that site receives your IP address.
 - The sign-in key is kept in the macOS keychain.
-- The app is downloaded from GitHub. GitHub receives your IP address and handles it under its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+- The app is downloaded from GitHub and looks there for new versions. GitHub receives your IP address and handles it under its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
 ## Cookies and the site
 

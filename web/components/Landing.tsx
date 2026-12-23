@@ -50,19 +50,12 @@ export function Landing({ locale }: { locale: Locale }) {
           />
         </section>
         <ul className="grid gap-x-12 gap-y-8 sm:grid-cols-2">
-          {texts.features.map(({ title, text, isUpcoming }) => (
+          {texts.features.map(({ title, text }) => (
             <li
               key={title}
               className="border-t border-line pt-4 sm:first:col-span-2"
             >
-              <h2 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xl">
-                {title}
-                {isUpcoming && (
-                  <span className="rounded-full border border-danger/40 px-2.5 py-0.5 text-sm font-medium tracking-normal text-danger">
-                    {texts.soon}
-                  </span>
-                )}
-              </h2>
+              <h2 className="text-xl">{title}</h2>
               <p className="mt-1">{text}</p>
             </li>
           ))}

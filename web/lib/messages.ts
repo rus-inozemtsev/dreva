@@ -57,9 +57,7 @@ export interface Messages {
   download: string;
   languages: string;
   ornament: string;
-  /** Badge of a feature that is not ready yet. */
-  soon: string;
-  features: { title: string; text: string; isUpcoming?: boolean }[];
+  features: { title: string; text: string }[];
   cookies: { title: string; text: string; more: string; close: string };
   workspace: WorkspaceMessages;
 }
@@ -77,7 +75,6 @@ export const messages: Record<Locale, Messages> = {
     download: "Спампаваць для Mac",
     languages: "Мова",
     ornament: "Арнамент «Дрэва» з чырвоных крыжыкаў",
-    soon: "Coming soon",
     features: [
       {
         title: "Усё з клавіятуры",
@@ -85,8 +82,7 @@ export const messages: Record<Locale, Messages> = {
       },
       {
         title: "Бясплатны сінк",
-        text: "Увайдзіце, і папка будзе аднолькавая на ўсіх вашых прыладах. Калі змяніць нататку ў двух месцах, застануцца абедзве версіі.",
-        isUpcoming: true,
+        text: "Увайдзіце, уключыце сінк, і нататкі ў папцы будуць аднолькавыя на ўсіх вашых прыладах. Калі змяніць нататку ў двух месцах, застануцца абедзве версіі.",
       },
       {
         title: "Нататкі — гэта файлы",
@@ -180,7 +176,6 @@ export const messages: Record<Locale, Messages> = {
     download: "Скачать для Mac",
     languages: "Язык",
     ornament: "Орнамент «Дрэва» из красных крестиков",
-    soon: "Coming soon",
     features: [
       {
         title: "Всё с клавиатуры",
@@ -188,8 +183,7 @@ export const messages: Record<Locale, Messages> = {
       },
       {
         title: "Бесплатный синк",
-        text: "Войдите, и папка будет одинаковой на всех ваших устройствах. Если изменить заметку в двух местах, останутся обе версии.",
-        isUpcoming: true,
+        text: "Войдите, включите синк, и заметки в папке будут одинаковыми на всех ваших устройствах. Если изменить заметку в двух местах, останутся обе версии.",
       },
       {
         title: "Заметки — это файлы",
@@ -283,7 +277,6 @@ export const messages: Record<Locale, Messages> = {
     download: "Download for Mac",
     languages: "Language",
     ornament: "The “Dreva” ornament: a tree of red cross-stitches",
-    soon: "Coming soon",
     features: [
       {
         title: "Keyboard friendly",
@@ -291,8 +284,7 @@ export const messages: Record<Locale, Messages> = {
       },
       {
         title: "Free sync",
-        text: "Sign in, and your folder will be the same on all your devices. If you edit a note in two places, both versions stay.",
-        isUpcoming: true,
+        text: "Sign in, turn on the sync, and the notes in your folder will be the same on all your devices. If you edit a note in two places, both versions stay.",
       },
       {
         title: "Your notes are files",
