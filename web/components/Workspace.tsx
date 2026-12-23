@@ -11,6 +11,7 @@ import { FolderDialog, type FolderValues } from "@/components/FolderDialog";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { NoteTree } from "@/components/NoteTree";
 import { NoteView } from "@/components/NoteView";
+import { StudioLink } from "@/components/StudioLink";
 import { ApiError, load, send } from "@/lib/api";
 import { allowDrop, type DroppedItem, readDrop } from "@/lib/drag";
 import type { Locale } from "@/lib/locales";
@@ -176,13 +177,16 @@ export function Workspace({
   return (
     <div className="mx-auto w-full max-w-6xl px-6 py-6">
       <header className="flex flex-wrap items-center gap-x-6 gap-y-2">
-        <button
-          type="button"
-          onClick={() => open(null)}
-          className="mr-auto outline-none focus-visible:underline"
-        >
-          <Brand />
-        </button>
+        <span className="mr-auto inline-flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => open(null)}
+            className="outline-none focus-visible:underline"
+          >
+            <Brand />
+          </button>
+          <StudioLink locale={locale} />
+        </span>
         <LanguageSwitcher current={locale} label={messages[locale].languages} />
         <AccountMenu
           account={account}

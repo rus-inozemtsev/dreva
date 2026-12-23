@@ -3,6 +3,7 @@
  */
 import { Brand } from "@/components/Brand";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { StudioLink } from "@/components/StudioLink";
 import { Tree } from "@/components/Tree";
 import { DOWNLOAD_URL } from "@/lib/download";
 import { authPageUrl } from "@/lib/env";
@@ -17,8 +18,9 @@ export function Landing({ locale }: { locale: Locale }) {
   return (
     <div className="mx-auto flex min-h-svh w-full max-w-5xl flex-col px-6 py-6">
       <header className="flex flex-wrap items-center gap-x-6 gap-y-2">
-        <span className="mr-auto">
+        <span className="mr-auto inline-flex items-center gap-2">
           <Brand />
+          <StudioLink locale={locale} />
         </span>
         <LanguageSwitcher current={locale} label={texts.languages} />
         <a href={authPageUrl("/sign-in", path)} className={TEXT_BUTTON}>
