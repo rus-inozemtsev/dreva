@@ -9,13 +9,24 @@
     "check": "bun lint && bun fmt --check && bun check"
   },
   "dependencies": {
+    "@codemirror/autocomplete": "6.20.4",
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/lang-markdown": "6.5.3",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.4",
+    "@lezer/highlight": "1.2.5",
+    "mdast-util-find-and-replace": "3.0.5",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1",
     "swr": "2.5.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
+    "@types/mdast": "4.0.4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

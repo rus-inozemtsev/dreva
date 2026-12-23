@@ -1,3 +1,76 @@
 # dreva
 
-Markdown notes that link to each other, available at <https://dreva.plotno.by>.
+Markdown notes with folders, search and links to each other, available at <https://dreva.plotno.by>. The Mac app that writes down a note with a shortcut is in [dreva-desktop](https://github.com/rus-inozemtsev/dreva-desktop).
+
+## Services
+
+| Service     | Folder | Purpose                                                                     | Knows only                                                  |
+| ----------- | ------ | --------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| `dreva-web` | `web`  | Next.js pages: the landing page and the notes. Forwards `/api/*` to the API | `DREVA_API_URL`, `AUTH_URL`, `PUBLIC_URL`                   |
+| `dreva-api` | `api`  | Elysia. Stores notes and folders, applies migrations on startup             | `DATABASE_URL`, `AUTH_API_URL`, `AUTH_ISSUER`, `PUBLIC_URL` |
+| `dreva-pg`  | none   | Postgres. Only the API connects to it                                       | nothing                                                     |
+
+Only `dreva-web` has a public domain. The services share no files, so each of them can move to another server: run it there and change the address in the variable.
+
+## Sign-in
+
+Accounts belong to [plotno-auth](https://github.com/rus-inozemtsev/plotno-auth).
+
+- The website uses the session cookie of `*.plotno.by`. The API checks it with a request to the auth API.
+- Applications send an access token in the `Authorization: Bearer` header. The API checks its signature with the public keys of the auth API.
+
+## API
+
+| Request                    | Action                                                                                                                        |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/me`              | Name and email of the user                                                                                                    |
+| `POST /api/sign-out`       | Ends the session on all sites of `*.plotno.by`                                                                                |
+| `GET /api/folders`         | All folders of the user                                                                                                       |
+| `POST /api/folders`        | Creates a folder: `name`, `parentId`                                                                                          |
+| `PATCH /api/folders/:id`   | Renames or moves a folder                                                                                                     |
+| `DELETE /api/folders/:id`  | Deletes a folder. Its contents move one level up                                                                              |
+| `GET /api/notes`           | All notes of the user without their contents                                                                                  |
+| `GET /api/notes/search?q=` | Notes that contain all words of the query, with excerpts                                                                      |
+| `GET /api/notes/:id`       | A note with its content and the notes that link to it                                                                         |
+| `POST /api/notes`          | Creates a note: `title`, `content`, `folderId`. Without a title, takes it from the first line. Adds a number to a taken title |
+| `PATCH /api/notes/:id`     | Changes the title, the folder or the content. A new title is also written to the links in other notes                         |
+| `DELETE /api/notes/:id`    | Deletes a note                                                                                                                |
+
+A change of the content needs the `version` on which it is based. If the note has a newer version, the API answers 409 with the error `note_changed`.
+
+## Links
+
+`[[Title]]` links to the note with this title. `[[Title|text]]` shows another text, `[[Title#Heading]]` names a part of the note. The case of the letters does not matter, and the titles of a user do not repeat.
+
+## Run locally
+
+1. Copy `.env.example` to `.env`.
+2. Start the services and open <http://localhost:3300>:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.local.yml up --build
+```
+
+## Checks
+
+Install the pre-commit hook once. It runs the linter, the formatter and the type checker of Bun in `api` and in `web`:
+
+```bash
+bun install
+```
+
+Run the same checks by hand:
+
+```bash
+bun run check
+```
+
+The tests of the API need an empty Postgres database:
+
+```bash
+DATABASE_URL=postgres://user:password@localhost:5432/test bun test
+```
+
+## Deployment
+
+Compose `dreva` in Dokploy, project plotno.by, branch `main`. The variables are described in `.env.example`.

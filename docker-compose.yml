@@ -1,16 +1,56 @@
 # Deployment through Dokploy.
 # @see https://docs.dokploy.com/docs/core/docker-compose
 # @see https://docs.docker.com/reference/compose-file/services/
+# @see https://hub.docker.com/_/postgres
 services:
-  # Website. The only service with a public domain.
+  # Website. The only service with a public domain. Forwards /api/* to the API.
   dreva-web:
     build: ./web
     environment:
+      DREVA_API_URL: ${DREVA_API_URL:?}
+      AUTH_URL: ${AUTH_URL:?}
       PUBLIC_URL: ${PUBLIC_URL:?}
-      WAITLIST_URL: ${WAITLIST_URL:?}
     restart: unless-stopped
     networks:
       - dokploy-network
+
+  # Notes API. Reachable only by services in the same Docker network.
+  dreva-api:
+    build: ./api
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?}
+      AUTH_API_URL: ${AUTH_API_URL:?}
+      AUTH_ISSUER: ${AUTH_ISSUER:?}
+      PUBLIC_URL: ${PUBLIC_URL:?}
+    depends_on:
+      dreva-pg:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - default
+      - dokploy-network
+
+  # Database. Reachable only by the API.
+  dreva-pg:
+    image: postgres:19
+    environment:
+      POSTGRES_USER: dreva
+      POSTGRES_DB: dreva
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dreva -d dreva"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    volumes:
+      - dreva-pg:/var/lib/postgresql
+    restart: unless-stopped
+    networks:
+      - default
+
+volumes:
+  dreva-pg:
+    name: dreva-pg
 
 networks:
   dokploy-network:
