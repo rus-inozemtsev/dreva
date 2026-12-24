@@ -1,14 +1,14 @@
 /**
  * @see https://nextjs.org/docs/app/api-reference/components/link
+ * @see https://tailwindcss.com/docs/responsive-design
  */
 import Link from "next/link";
 import { Brand } from "@/components/Brand";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { StudioLink } from "@/components/StudioLink";
 import { DOCS_URLS } from "@/lib/docs";
-import { appLink, type Locale, localePath, SIGN_IN_PATH } from "@/lib/locales";
+import { appLink, type Locale, localePath } from "@/lib/locales";
 import { messages } from "@/lib/messages";
-import { TEXT_BUTTON } from "@/lib/styles";
 
 /** Properties of the header. */
 interface SiteHeaderProps {
@@ -17,12 +17,17 @@ interface SiteHeaderProps {
   page?: string;
 }
 
-/** Header of the pages of the website. The link to the sign-in is hidden from signed-in visitors. */
+/**
+ * Header of the pages of the website.
+ *
+ * - shows the name, the documentation, the languages and the link to the working part in one row
+ * - moves the documentation and the languages to the second row on a narrow screen
+ */
 export function SiteHeader({ locale, page }: SiteHeaderProps) {
-  const { docs, languages, signIn } = messages[locale];
+  const { docs, languages, open, openInBrowser } = messages[locale];
   return (
-    <header className="flex h-10 items-center gap-3 text-base sm:gap-6">
-      <span className="mr-auto inline-flex items-center gap-2">
+    <header className="flex flex-wrap items-center gap-y-4 text-base">
+      <span className="inline-flex items-center gap-2">
         <Link
           href={localePath(locale)}
           className="inline-flex rounded-control outline-none focus-visible:ring-3 focus-visible:ring-foreground/30"
@@ -32,17 +37,25 @@ export function SiteHeader({ locale, page }: SiteHeaderProps) {
         <StudioLink locale={locale} />
       </span>
       <a
-        href={DOCS_URLS[locale]}
-        className={`hidden lowercase sm:inline ${TEXT_BUTTON}`}
+        href={appLink(locale)}
+        className="ui-button ui-button-brand ui-page-size ml-auto md:hidden"
       >
-        {docs}
+        {open}
       </a>
-      <LanguageSwitcher current={locale} label={languages} page={page} />
+      <div className="flex items-center justify-between max-md:w-full md:ml-8 md:flex-1">
+        <a
+          href={DOCS_URLS[locale]}
+          className="lowercase underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-foreground/30"
+        >
+          {docs}
+        </a>
+        <LanguageSwitcher current={locale} label={languages} page={page} />
+      </div>
       <a
-        href={appLink(locale, SIGN_IN_PATH)}
-        className={`lowercase signed-in:hidden ${TEXT_BUTTON}`}
+        href={appLink(locale)}
+        className="ui-button ui-button-secondary ui-page-size ml-6 max-md:hidden"
       >
-        {signIn}
+        {openInBrowser}
       </a>
     </header>
   );

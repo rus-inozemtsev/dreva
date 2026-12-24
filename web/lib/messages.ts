@@ -9,8 +9,7 @@ export interface Messages {
   description: string;
   headline: string;
   lead: string;
-  start: string;
-  signIn: string;
+  openInBrowser: string;
   open: string;
   download: string;
   docs: string;
@@ -31,9 +30,8 @@ export const messages: Record<Locale, Messages> = {
       "Нататкі ў Markdown у браўзеры або ў папцы на камп’ютары: як Obsidian, з папкамі, пошукам і спасылкамі. Без інтэрнэту і акаўнта.",
     headline: "Ваша персанальная база ведаў, як\u00a0Obsidian",
     lead: "Пішыце нататкі ў браўзеры або адкрыйце на Mac папку з файламі Markdown. Інтэрнэт і акаўнт не патрэбныя, а нататкі заўсёды можна забраць файламі.",
-    start: "Адкрыць у браўзеры",
+    openInBrowser: "Адкрыць у браўзеры",
     open: "Адкрыць",
-    signIn: "Увайсці",
     download: "Спампаваць для Mac",
     docs: "Дакументацыя",
     languages: "Мова",
@@ -104,9 +102,8 @@ export const messages: Record<Locale, Messages> = {
       "Заметки в Markdown в браузере или в папке на компьютере: как Obsidian, с папками, поиском и ссылками. Без интернета и аккаунта.",
     headline: "Ваша персональная база знаний, как\u00a0Obsidian",
     lead: "Пишите заметки в браузере или откройте на Mac папку с файлами Markdown. Интернет и аккаунт не нужны, а заметки всегда можно забрать файлами.",
-    start: "Открыть в браузере",
+    openInBrowser: "Открыть в браузере",
     open: "Открыть",
-    signIn: "Войти",
     download: "Скачать для Mac",
     docs: "Документация",
     languages: "Язык",
@@ -177,9 +174,8 @@ export const messages: Record<Locale, Messages> = {
       "Markdown notes in the browser or in a folder on your computer: like Obsidian, with folders, search and links. No internet or account needed.",
     headline: "Your personal knowledge base, like\u00a0Obsidian",
     lead: "Write in the browser or open a folder with Markdown files on your Mac. No internet or account is needed, and you can always take your notes away as files.",
-    start: "Use in the browser",
+    openInBrowser: "Open in the browser",
     open: "Open",
-    signIn: "Sign in",
     download: "Download for Mac",
     docs: "Docs",
     languages: "Language",
