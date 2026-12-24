@@ -1,33 +1,18 @@
 /**
  * @see https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/path
  */
+import { drawRow, THREAD_WIDTH } from "@/lib/cross-stitch";
 import {
   GRID,
   ILLUSTRATIONS,
   type IllustrationName,
 } from "@/lib/illustrations";
 
-/** Half of the size of a cross, in cells of the pattern. */
-const ARM = 0.32;
-
 /** Letters of the patterns with the classes of their colors. */
 const COLORS = [
-  { mark: "o", className: "stroke-field" },
-  { mark: "X", className: "stroke-brand-text" },
+  { mark: "o", className: "stroke-brand-outline" },
+  { mark: "X", className: "stroke-brand-picture" },
 ];
-
-/** Returns the path of all crosses that a letter marks in a pattern. */
-function drawCrosses(rows: string[], mark: string): string {
-  return rows
-    .flatMap((row, y) =>
-      [...row].map((cell, x) =>
-        cell === mark
-          ? `M${(x - ARM).toFixed(2)} ${(y - ARM).toFixed(2)}l.64 .64m0-.64l-.64 .64`
-          : "",
-      ),
-    )
-    .join("");
-}
 
 /** Properties of the picture. */
 interface IllustrationProps {
@@ -41,14 +26,16 @@ export function Illustration({ name, className }: IllustrationProps) {
     <svg
       viewBox={`-0.5 -0.5 ${GRID} ${GRID}`}
       className={`fill-none ${className}`}
-      strokeWidth={0.29}
+      strokeWidth={THREAD_WIDTH}
       strokeLinecap="round"
       aria-hidden
     >
       {COLORS.map(({ mark, className }) => (
         <path
           key={mark}
-          d={drawCrosses(ILLUSTRATIONS[name], mark)}
+          d={ILLUSTRATIONS[name]
+            .map((row, y) => drawRow(row, y, mark))
+            .join("")}
           className={className}
         />
       ))}

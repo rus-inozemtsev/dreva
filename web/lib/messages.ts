@@ -93,7 +93,7 @@ export const messages: Record<Locale, Messages> = {
     download: "Спампаваць для Mac",
     docs: "Дакументацыя",
     languages: "Мова",
-    ornament: "Арнамент «Дрэва» з белых крыжыкаў",
+    ornament: "Вышытае крыжыкам дрэва з карэннем",
     features: [
       {
         illustration: "code",
@@ -230,7 +230,7 @@ export const messages: Record<Locale, Messages> = {
     download: "Скачать для Mac",
     docs: "Документация",
     languages: "Язык",
-    ornament: "Орнамент «Дрэва» из белых крестиков",
+    ornament: "Вышитое крестиком дерево с корнями",
     features: [
       {
         illustration: "code",
@@ -367,7 +367,7 @@ export const messages: Record<Locale, Messages> = {
     download: "Download for Mac",
     docs: "Docs",
     languages: "Language",
-    ornament: "The “Dreva” ornament: a tree of white cross-stitches",
+    ornament: "A cross-stitched tree with roots",
     features: [
       {
         illustration: "code",

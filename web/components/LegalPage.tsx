@@ -38,7 +38,7 @@ export function LegalPage({ locale, slug }: LegalPageProps) {
     <div className="mx-auto flex min-h-svh w-full max-w-page flex-col p-gutter">
       <SiteHeader locale={locale} page={legalPage(slug)} />
       <main className="document my-16 w-full max-w-text flex-1 wrap-anywhere">
-        <h1 className="max-sm:text-[2rem]">{title}</h1>
+        <h1>{title}</h1>
         <Markdown components={{ a: DocumentLink }}>{text}</Markdown>
       </main>
       <Footer locale={locale} />
