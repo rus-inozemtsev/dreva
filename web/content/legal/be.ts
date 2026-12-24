@@ -71,7 +71,7 @@ export const be: LegalDocuments = {
 
 ## Сэрвіс
 
-Dreva бясплатная. Зыходны код [сэрвісу](https://github.com/rus-inozemtsev/dreva) і [праграмы](https://github.com/rus-inozemtsev/dreva-desktop) адкрыты паводле [ліцэнзіі Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0): яго можна глядзець, змяняць і распаўсюджваць, калі захаваць ліцэнзію і файл NOTICE са спасылкай на першакрыніцу.
+Dreva бясплатная. Зыходны код [сэрвісу](https://github.com/rus-inozemtsev/dreva) і [праграмы](https://github.com/rus-inozemtsev/dreva-desktop) адкрыты паводле [ліцэнзіі PolyForm Strict 1.0.0](https://polyformproject.org/licenses/strict/1.0.0).
 
 Сайт і праграма для Mac працуюць без акаўнта. Акаўнт plotno патрэбны, каб сінхранізаваць нататкі. Нікому не паведамляйце пароль: любы, хто яго ведае, можа адкрыць вашы нататкі.
 
