@@ -96,19 +96,34 @@ export const messages: Record<Locale, Messages> = {
     ornament: "Арнамент «Дрэва» з белых крыжыкаў",
     features: [
       {
+        illustration: "code",
+        title: "Адкрыты код",
+        text: "Код праграмы і сэрвісу ляжыць на GitHub па ліцэнзіі Apache 2.0.",
+      },
+      {
         illustration: "keyboard",
         title: "Усё з клавіятуры",
-        text: "Стварыць нататку, знайсці, звязаць, перайменаваць, перанесці ў папку: для ўсяго галоўнага мыш не патрэбная. Спіс спалучэнняў адкрываецца праз ?.",
+        text: "Стварыць нататку, знайсці, звязаць і перанесці ў папку можна без мышы. Спіс спалучэнняў адкрываецца праз ?.",
+      },
+      {
+        illustration: "light",
+        title: "Мала важыць",
+        text: "Праграма для Mac займае 12 МБ на дыску.",
+      },
+      {
+        illustration: "fast",
+        title: "Працуе імгненна",
+        text: "Пошук па тэксце тысячы нататак займае каля 0,1 секунды. Мералі на Mac з чыпам M4.",
+      },
+      {
+        illustration: "document",
+        title: "Нататкі — гэта файлы",
+        text: "Праграма працуе проста ў вашай папцы, без інтэрнэту і акаўнта. Файлы .md застаюцца звычайнымі: адкрывайце іх у любым іншым рэдактары.",
       },
       {
         illustration: "devices",
         title: "Бясплатная сінхранізацыя",
         text: "Увайдзіце, уключыце сінхранізацыю, і нататкі ў папцы будуць аднолькавыя на ўсіх вашых прыладах. Калі змяніць нататку ў двух месцах, застануцца абедзве версіі.",
-      },
-      {
-        illustration: "document",
-        title: "Нататкі — гэта файлы",
-        text: "Праграма працуе проста ў вашай папцы і пакідае файлы .md звычайнымі. Адкрывайце іх у любым іншым рэдактары: змены відаць і там, і тут.",
       },
       {
         illustration: "links",
@@ -124,11 +139,6 @@ export const messages: Record<Locale, Messages> = {
         illustration: "table",
         title: "Табліцы з нататак",
         text: "На Mac нататкі збіраюцца ў табліцу з фільтрамі па ўласцівасцях, тэгах і папках. Файлы .base адкрывае і Obsidian.",
-      },
-      {
-        illustration: "code",
-        title: "Адкрыты код",
-        text: "Код сэрвісу і праграмы адкрыты па ліцэнзіі Apache 2.0.",
       },
     ],
     cookies: {
@@ -223,19 +233,34 @@ export const messages: Record<Locale, Messages> = {
     ornament: "Орнамент «Дрэва» из белых крестиков",
     features: [
       {
-        illustration: "keyboard",
-        title: "Всё с клавиатуры",
-        text: "Создать заметку, найти, связать, переименовать, перенести в папку: для всего главного мышь не нужна. Список сочетаний открывается по ?.",
+        illustration: "code",
+        title: "Открытый код",
+        text: "Код приложения и сервиса лежит на GitHub по лицензии Apache 2.0.",
       },
       {
-        illustration: "devices",
-        title: "Бесплатный синк",
-        text: "Войдите, включите синк, и заметки в папке будут одинаковыми на всех ваших устройствах. Если изменить заметку в двух местах, останутся обе версии.",
+        illustration: "keyboard",
+        title: "Всё с клавиатуры",
+        text: "Создать заметку, найти, связать и перенести в папку можно без мыши. Список сочетаний открывается по ?.",
+      },
+      {
+        illustration: "light",
+        title: "Мало весит",
+        text: "Приложение для Mac занимает 12 МБ на диске.",
+      },
+      {
+        illustration: "fast",
+        title: "Работает мгновенно",
+        text: "Поиск по тексту тысячи заметок занимает около 0,1 секунды. Измерили на Mac с чипом M4.",
       },
       {
         illustration: "document",
         title: "Заметки — это файлы",
-        text: "Приложение работает прямо в вашей папке и оставляет файлы .md обычными. Открывайте их в любом другом редакторе: изменения видны и там, и тут.",
+        text: "Приложение работает прямо в вашей папке, без интернета и аккаунта. Файлы .md остаются обычными: открывайте их в любом другом редакторе.",
+      },
+      {
+        illustration: "devices",
+        title: "Бесплатная синхронизация",
+        text: "Войдите, включите синхронизацию, и заметки в папке будут одинаковыми на всех ваших устройствах. Если изменить заметку в двух местах, останутся обе версии.",
       },
       {
         illustration: "links",
@@ -251,11 +276,6 @@ export const messages: Record<Locale, Messages> = {
         illustration: "table",
         title: "Таблицы из заметок",
         text: "На Mac заметки собираются в таблицу с фильтрами по свойствам, тегам и папкам. Файлы .base открывает и Obsidian.",
-      },
-      {
-        illustration: "code",
-        title: "Открытый код",
-        text: "Код сервиса и приложения открыт по лицензии Apache 2.0.",
       },
     ],
     cookies: {
@@ -350,19 +370,34 @@ export const messages: Record<Locale, Messages> = {
     ornament: "The “Dreva” ornament: a tree of white cross-stitches",
     features: [
       {
+        illustration: "code",
+        title: "Open source",
+        text: "The code of the app and the service is on GitHub under the Apache 2.0 license.",
+      },
+      {
         illustration: "keyboard",
         title: "Keyboard friendly",
-        text: "Create a note, find it, link it, rename it, move it to a folder: nothing essential needs a mouse. Press ? to see all shortcuts.",
+        text: "Create a note, find it, link it and move it to a folder without a mouse. Press ? to see all shortcuts.",
+      },
+      {
+        illustration: "light",
+        title: "Lightweight",
+        text: "The Mac app takes 12 MB on disk.",
+      },
+      {
+        illustration: "fast",
+        title: "Blazing fast",
+        text: "Searching the text of a thousand notes takes about 0.1 seconds. Measured on a Mac with an M4 chip.",
+      },
+      {
+        illustration: "document",
+        title: "Your notes are files",
+        text: "The app works right in your folder, with no internet and no account. The .md files stay plain: open them in any other editor.",
       },
       {
         illustration: "devices",
         title: "Free sync",
         text: "Sign in, turn on the sync, and the notes in your folder will be the same on all your devices. If you edit a note in two places, both versions stay.",
-      },
-      {
-        illustration: "document",
-        title: "Your notes are files",
-        text: "The app works right in your folder and keeps the .md files plain. Open them in any other editor: changes appear in both.",
       },
       {
         illustration: "links",
@@ -378,11 +413,6 @@ export const messages: Record<Locale, Messages> = {
         illustration: "table",
         title: "Tables of notes",
         text: "On a Mac, notes gather in a table with filters by properties, tags and folders. Obsidian opens the .base files too.",
-      },
-      {
-        illustration: "code",
-        title: "Open source",
-        text: "The code of the service and the app is open under the Apache 2.0 license.",
       },
     ],
     cookies: {
