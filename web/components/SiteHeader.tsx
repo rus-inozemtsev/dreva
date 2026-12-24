@@ -9,6 +9,7 @@ import { StudioLink } from "@/components/StudioLink";
 import { DOCS_URLS } from "@/lib/docs";
 import { appLink, type Locale, localePath } from "@/lib/locales";
 import { messages } from "@/lib/messages";
+import { TOUCH_AREA } from "@/lib/styles";
 
 /** Properties of the header. */
 interface SiteHeaderProps {
@@ -47,7 +48,7 @@ export function SiteHeader({ locale, page, isLanding }: SiteHeaderProps) {
       <div className="flex items-center justify-between max-md:w-full md:ml-8 md:flex-1">
         <a
           href={DOCS_URLS[locale]}
-          className="lowercase underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-foreground/30"
+          className={`lowercase underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-foreground/30 ${TOUCH_AREA}`}
         >
           {docs}
         </a>
