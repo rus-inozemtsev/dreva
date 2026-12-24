@@ -24,7 +24,7 @@ function moveBetweenButtons(event: KeyboardEvent<HTMLElement>): void {
   }
 }
 
-/** Modal dialog that closes with Escape. */
+/** Modal dialog that closes with Escape. The focus goes to the first control or to the one marked with data-focused. */
 export function Dialog({
   title,
   isWide,
@@ -37,6 +37,7 @@ export function Dialog({
   useEffect(() => {
     const dialog = ref.current;
     dialog?.showModal();
+    dialog?.querySelector<HTMLElement>("[data-focused=true]")?.focus();
     return () => dialog?.close();
   }, []);
 

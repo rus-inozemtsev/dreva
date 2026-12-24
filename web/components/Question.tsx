@@ -19,7 +19,6 @@ export function Question() {
       <div className="ui-dialog-buttons">
         <button
           type="button"
-          autoFocus={!isDangerous}
           onClick={() => onAnswer(true)}
           className={
             isDangerous
@@ -40,7 +39,7 @@ export function Question() {
         )}
         <button
           type="button"
-          autoFocus={isDangerous}
+          data-focused={isDangerous}
           onClick={() => onAnswer(null)}
           className="ui-button ui-button-quiet"
         >
