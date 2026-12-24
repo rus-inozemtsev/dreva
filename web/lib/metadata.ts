@@ -4,11 +4,8 @@
  * @see https://nextjs.org/docs/app/getting-started/images#local-images
  */
 import type { Metadata, Viewport } from "next";
-import type { StaticImageData } from "next/image";
 import { notFound } from "next/navigation";
-import previewBe from "@/images/preview-be.png";
-import previewEn from "@/images/preview-en.png";
-import previewRu from "@/images/preview-ru.png";
+import preview from "@/images/preview.png";
 import { publicUrl } from "@/lib/env";
 import { isLegalSlug, legal, legalPage } from "@/lib/legal";
 import { type Locale, localePaths } from "@/lib/locales";
@@ -24,13 +21,6 @@ export const viewport: Viewport = { themeColor: THEME_COLOR };
 export const APP_VIEWPORT: Viewport = {
   themeColor: THEME_COLOR,
   viewportFit: "cover",
-};
-
-/** Preview pictures of the website by language. */
-const PREVIEWS: Record<Locale, StaticImageData> = {
-  en: previewEn,
-  be: previewBe,
-  ru: previewRu,
 };
 
 /** Texts of a page for search engines and the preview card. */
@@ -52,7 +42,7 @@ function pageMetadata(
 ): Metadata {
   const paths = localePaths(page);
   const url = paths[locale];
-  const { src, width, height } = PREVIEWS[locale];
+  const { src, width, height } = preview;
   return {
     metadataBase: publicUrl(),
     title,
@@ -67,7 +57,7 @@ function pageMetadata(
       url,
       title,
       description,
-      images: [{ url: src, width, height }],
+      images: [{ url: src, width, height, alt: "Dreva by Plotno" }],
     },
     twitter: { card: "summary_large_image" },
   };
