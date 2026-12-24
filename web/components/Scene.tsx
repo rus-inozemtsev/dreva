@@ -1,11 +1,9 @@
 /**
- * @see https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/g
+ * @see https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/transform-origin
  */
 import { drawRow, THREAD_WIDTH } from "@/lib/cross-stitch";
+import { LEAF, type Leaf } from "@/lib/leaves";
 import { SCENE_COLORS } from "@/lib/scene";
-
-/** Delay between the appearance of adjacent rows, in milliseconds. */
-const ROW_DELAY = 14;
 
 /** Properties of the picture. */
 interface SceneProps {
@@ -14,11 +12,14 @@ interface SceneProps {
   className: string;
   /** Description for screen readers. Without it the picture is decorative. */
   label?: string;
-  isAnimated?: boolean;
+  /** Leaves that appear one after another. The pattern shows everything else at once. */
+  leaves?: Leaf[];
 }
 
-/** Large picture made of cross-stitches. The rows of an animated picture appear from the bottom to the top. */
-export function Scene({ rows, className, label, isAnimated }: SceneProps) {
+/** Large picture made of cross-stitches. */
+export function Scene({ rows, className, label, leaves }: SceneProps) {
+  const colors = SCENE_COLORS.filter(({ mark }) => !leaves || mark !== LEAF);
+  const leafColor = SCENE_COLORS.find(({ mark }) => mark === LEAF);
   return (
     <svg
       viewBox={`-0.5 -0.5 ${rows[0].length} ${rows.length}`}
@@ -29,27 +30,30 @@ export function Scene({ rows, className, label, isAnimated }: SceneProps) {
       aria-label={label}
       aria-hidden={label ? undefined : true}
     >
-      {rows.map((row, y) => (
-        <g
-          key={`${y} ${row}`}
-          className={isAnimated ? "animate-stitch" : undefined}
-          style={
-            isAnimated
-              ? { animationDelay: `${(rows.length - y) * ROW_DELAY}ms` }
-              : undefined
-          }
-        >
-          {SCENE_COLORS.filter(({ mark }) => row.includes(mark)).map(
-            ({ mark, className }) => (
-              <path
-                key={mark}
-                d={drawRow(row, y, mark)}
-                className={className}
-              />
-            ),
-          )}
+      {colors
+        .filter(({ mark }) => rows.some((row) => row.includes(mark)))
+        .map(({ mark, className }) => (
+          <path
+            key={mark}
+            d={rows.map((row, y) => drawRow(row, y, mark)).join("")}
+            className={className}
+          />
+        ))}
+      {leaves && (
+        <g className={leafColor?.className}>
+          {leaves.map(({ path, stem, delay }) => (
+            <path
+              key={path}
+              d={path}
+              className="animate-grow"
+              style={{
+                animationDelay: `${delay}ms`,
+                transformOrigin: `${stem.x}px ${stem.y}px`,
+              }}
+            />
+          ))}
         </g>
-      ))}
+      )}
     </svg>
   );
 }

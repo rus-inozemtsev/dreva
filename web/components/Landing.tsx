@@ -7,6 +7,7 @@ import { Scene } from "@/components/Scene";
 import { SiteHeader } from "@/components/SiteHeader";
 import { DOWNLOAD_URL } from "@/lib/download";
 import { authPageUrl } from "@/lib/env";
+import { findLeaves } from "@/lib/leaves";
 import { type Locale, localePath } from "@/lib/locales";
 import { type Messages, messages } from "@/lib/messages";
 import { PAGES, TREE } from "@/lib/scene";
@@ -22,6 +23,9 @@ interface LandingProps {
 
 /** Size of the tree. On a wide screen its crown goes over the edge of the column. */
 const TREE_SIZE = "w-92.5 max-w-none sm:w-111 md:w-92.5 lg:w-129.5 xl:w-148";
+
+/** Leaves of the tree. */
+const LEAVES = findLeaves(TREE);
 
 /** Number of the advantages that stand next to the tree. */
 const COMMON_COUNT = 4;
@@ -87,7 +91,7 @@ export function Landing({ locale, isSignedIn, page }: LandingProps) {
                 rows={TREE}
                 className={TREE_SIZE}
                 label={texts.ornament}
-                isAnimated
+                leaves={LEAVES}
               />
             </div>
             <ul className="border-b border-brand-line">
