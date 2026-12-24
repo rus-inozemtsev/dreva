@@ -71,7 +71,7 @@ export const ru: LegalDocuments = {
 
 ## Сервис
 
-Dreva бесплатная. Исходный код [сервиса](https://github.com/rus-inozemtsev/dreva) и [приложения](https://github.com/rus-inozemtsev/dreva-desktop) открыт по [лицензии PolyForm Strict 1.0.0](https://polyformproject.org/licenses/strict/1.0.0).
+Dreva бесплатная. Исходный код [сервиса](https://github.com/rus-inozemtsev/dreva) и [приложения](https://github.com/rus-inozemtsev/dreva-desktop) открыт по [лицензии PolyForm Strict 1.0.0](https://polyformproject.org/licenses/strict/1.0.0) с [дополнительными разрешениями](https://github.com/rus-inozemtsev/dreva/blob/main/ADDITIONAL-PERMISSIONS.md).
 
 Сайт и приложение для Mac работают без аккаунта. Аккаунт plotno нужен, чтобы синхронизировать заметки. Никому не сообщайте пароль: любой, кто его знает, может открыть ваши заметки.
 

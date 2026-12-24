@@ -71,7 +71,7 @@ These terms cover the Dreva site, its server and the Mac app. By using them, you
 
 ## The service
 
-Dreva is free. The source code of [the service](https://github.com/rus-inozemtsev/dreva) and of [the app](https://github.com/rus-inozemtsev/dreva-desktop) is open under the [PolyForm Strict 1.0.0 license](https://polyformproject.org/licenses/strict/1.0.0).
+Dreva is free. The source code of [the service](https://github.com/rus-inozemtsev/dreva) and of [the app](https://github.com/rus-inozemtsev/dreva-desktop) is open under the [PolyForm Strict 1.0.0 license](https://polyformproject.org/licenses/strict/1.0.0) with [additional permissions](https://github.com/rus-inozemtsev/dreva/blob/main/ADDITIONAL-PERMISSIONS.md).
 
 The site and the Mac app work without an account. You need a plotno account to sync the notes. Keep your password to yourself: everyone who knows it can open your notes.
 

@@ -112,4 +112,4 @@ Compose `dreva` in Dokploy, project plotno.by, branch `main`. The variables are 
 
 ## License
 
-[PolyForm Strict License 1.0.0](LICENSE).
+[PolyForm Strict License 1.0.0](LICENSE) with [additional permissions](ADDITIONAL-PERMISSIONS.md).
