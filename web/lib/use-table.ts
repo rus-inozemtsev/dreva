@@ -94,7 +94,7 @@ export function useTable(path: string, contents: Contents): Table {
     setFile((current) => (current?.version === next.version ? current : next));
   };
 
-  const readFile = async () => showFile(await currentNotes().vault.read(path));
+  const readFile = async () => showFile(await currentNotes().files.read(path));
 
   const reload = useEffectEvent(() => {
     queue.current = queue.current.then(() => run(readFile));
@@ -110,9 +110,9 @@ export function useTable(path: string, contents: Contents): Table {
           return;
         }
         const next = updateView(current.content, position, changes);
-        const { vault } = currentNotes();
+        const { files } = currentNotes();
         try {
-          const version = await vault.write(path, next, current.version);
+          const version = await files.write(path, next, current.version);
           showFile({ content: next, version });
         } catch (cause) {
           if (codeOf(cause) !== "changed") {

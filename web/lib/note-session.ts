@@ -2,19 +2,13 @@
  * @see https://react.dev/reference/react/useSyncExternalStore
  */
 import { codeOf } from "@/lib/app-error";
-import type { Vault } from "@/lib/vault/vault";
+import type { NoteFile, NoteFiles } from "@/lib/note-files";
 
 /** Pause in typing after which the text is saved, in milliseconds. */
 const SAVE_DELAY = 400;
 
 /** Pause before a failed save is repeated, in milliseconds. */
 const RETRY_DELAY = 5000;
-
-/** Text of a file with the hash of the file. */
-interface NoteFile {
-  content: string;
-  version: string;
-}
 
 /** State of the text: saved, waiting to be saved, not saved because of an error, changed by another app, or without a file. */
 type SaveState = "saved" | "saving" | "failed" | "conflict" | "missing";
@@ -44,15 +38,20 @@ let openedCount = 0;
 export class NoteSession {
   /** Number that stays the same when the file moves. */
   readonly id: number;
-  #vault: Vault;
+  #files: NoteFiles;
   #enqueue: Enqueue;
   #snapshot: NoteSnapshot;
   #listeners = new Set<() => void>();
   #wasEdited = false;
   #timer: ReturnType<typeof setTimeout> | undefined;
 
-  constructor(vault: Vault, enqueue: Enqueue, path: string, file: NoteFile) {
-    this.#vault = vault;
+  constructor(
+    files: NoteFiles,
+    enqueue: Enqueue,
+    path: string,
+    file: NoteFile,
+  ) {
+    this.#files = files;
     this.#enqueue = enqueue;
     openedCount += 1;
     this.id = openedCount;
@@ -122,7 +121,7 @@ export class NoteSession {
       return;
     }
     try {
-      const version = await this.#vault.write(path, draft, file.version);
+      const version = await this.#files.write(path, draft, file.version);
       this.update({ file: { content: draft, version } });
       this.update({ state: this.isDirty ? "saving" : "saved" });
     } catch (error) {
@@ -146,7 +145,7 @@ export class NoteSession {
   async check(): Promise<void> {
     let file: NoteFile;
     try {
-      file = await this.#vault.read(this.#snapshot.path);
+      file = await this.#files.read(this.#snapshot.path);
     } catch (error) {
       if (codeOf(error) === "notFound") {
         this.update({ state: "missing" });
@@ -182,19 +181,19 @@ export class NoteSession {
     return this.#enqueue(async () => {
       const { path, draft, state } = this.#snapshot;
       if (state === "missing") {
-        const version = await this.#vault.restore(path, draft);
+        const version = await this.#files.restore(path, draft);
         this.update({ file: { content: draft, version }, state: "saving" });
         await this.save();
         return;
       }
-      const file = await this.#vault.read(path);
+      const file = await this.#files.read(path);
       if (resolution === "mine") {
         this.update({ file, state: "saving" });
         await this.save();
         return;
       }
       if (resolution === "both") {
-        await this.#vault.duplicate(path, this.#snapshot.draft);
+        await this.#files.duplicate(path, this.#snapshot.draft);
       }
       this.#replace(file);
     });

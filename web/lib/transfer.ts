@@ -3,13 +3,14 @@
  * @see https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL_static
  */
 import { codeOf } from "@/lib/app-error";
+import { currentStorage } from "@/lib/open-storage";
 import { fileName, isTable, joinPath } from "@/lib/paths";
 import { finishRemoval } from "@/lib/removal";
 import { notice, selectedFolder } from "@/lib/state";
 import { isNote } from "@/lib/vault/links";
 import type { Vault } from "@/lib/vault/vault";
 import { isPicture } from "@/lib/vault/vault";
-import { currentNotes, getTexts, refresh } from "@/lib/workspace";
+import { getTexts, refresh } from "@/lib/workspace";
 import { createZip } from "@/lib/zip";
 
 /** Time after which the address of a downloaded file is released, in milliseconds. */
@@ -26,8 +27,8 @@ function download(name: string, content: Blob): void {
 
 /** Downloads one file of the open storage. */
 export async function downloadFile(path: string): Promise<void> {
-  const { vault } = currentNotes();
-  await currentNotes().saveAll();
+  const { vault, notes } = currentStorage();
+  await notes.saveAll();
   download(fileName(path), await vault.storage.readBlob(path));
 }
 
@@ -38,10 +39,10 @@ export async function downloadFile(path: string): Promise<void> {
  * - keeps the folders and the times of the changes
  */
 export async function exportAll(): Promise<void> {
-  const notes = currentNotes();
+  const { vault, notes } = currentStorage();
   await finishRemoval();
   await notes.saveAll();
-  const { storage } = notes.vault;
+  const { storage } = vault;
   const { files } = await storage.list();
   const contents = await Promise.all(
     files.map(async ({ path, modified }) => ({
@@ -96,7 +97,7 @@ async function importFile(vault: Vault, file: File): Promise<boolean> {
  * - shows the number of the added and of the skipped files
  */
 export async function importFiles(files: File[]): Promise<void> {
-  const { vault } = currentNotes();
+  const { vault } = currentStorage();
   let added = 0;
   try {
     for (const file of files) {

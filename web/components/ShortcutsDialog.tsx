@@ -1,7 +1,7 @@
 /**
  * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog#usage_notes
  */
-import { Keys } from "@/components/Keys";
+import { ShortcutRows } from "@/components/ShortcutRows";
 import type { AppMessages } from "@/lib/app-messages";
 import { SHORTCUTS_LIST } from "@/lib/element-ids";
 import { listKeys } from "@/lib/shortcuts";
@@ -46,22 +46,7 @@ export function ShortcutsDialog({ texts }: { texts: AppMessages }) {
       className="ui-dialog ui-dialog-wide"
     >
       <h2 className="ui-dialog-title">{texts.keyboard}</h2>
-      <dl
-        tabIndex={0}
-        autoFocus
-        className="ui-keys -mx-2 max-h-[calc(100dvh-13rem)] overflow-y-auto rounded-control px-2 py-1 outline-none focus-visible:ring-3 focus-visible:ring-foreground/30"
-      >
-        {(Object.keys(ROWS) as (keyof typeof ROWS)[]).map((name) => (
-          <div key={name}>
-            <dt>
-              {ROWS[name].map((key) => (
-                <Keys key={key}>{key}</Keys>
-              ))}
-            </dt>
-            <dd>{texts.shortcuts[name]}</dd>
-          </div>
-        ))}
-      </dl>
+      <ShortcutRows rows={ROWS} names={texts.shortcuts} />
       <form method="dialog" className="ui-dialog-buttons">
         <button type="submit" className="ui-button ui-button-primary">
           {texts.done}

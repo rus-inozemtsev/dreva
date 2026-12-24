@@ -1,4 +1,5 @@
 import type { Ref } from "react";
+import { FileActions } from "@/components/FileActions";
 import { FolderPicker } from "@/components/FolderPicker";
 import { ToolButton } from "@/components/ToolButton";
 import { removeNote } from "@/lib/note-actions";
@@ -6,9 +7,7 @@ import type { NoteSession, NoteSnapshot } from "@/lib/note-session";
 import { isEditing } from "@/lib/state";
 import { useStore } from "@/lib/store";
 import { useTexts } from "@/lib/texts";
-import { downloadFile } from "@/lib/transfer";
 import type { Folder } from "@/lib/types";
-import { run } from "@/lib/workspace";
 
 /** Properties of the toolbar. */
 interface NoteToolbarProps {
@@ -61,12 +60,7 @@ export function NoteToolbar({
         hasLabel
         onClick={() => isEditing.set(!isWriting)}
       />
-      <ToolButton
-        icon="download"
-        label={texts.downloadNote}
-        shortcut="downloadNote"
-        onClick={() => void run(() => downloadFile(path))}
-      />
+      <FileActions path={path} />
       <ToolButton
         icon="trash"
         label={texts.remove}

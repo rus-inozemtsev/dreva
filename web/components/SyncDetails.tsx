@@ -3,12 +3,14 @@
 import type { ReactNode } from "react";
 import { SyncReport } from "@/components/SyncReport";
 import { account } from "@/lib/account";
-import { openPlace } from "@/lib/state";
+import { openPlace } from "@/lib/places";
 import { useStore } from "@/lib/store";
-import { describeSync, describeTime } from "@/lib/sync-text";
+import { describeSync } from "@/lib/sync-text";
+import { describeTime } from "@/lib/time";
 import { syncedAt, syncStatus } from "@/lib/sync/syncer";
 import { errorText, useTexts } from "@/lib/texts";
-import { currentWorkspace, run, setSync } from "@/lib/workspace";
+import { currentStorage, setSync } from "@/lib/open-storage";
+import { run } from "@/lib/workspace";
 
 /** Section of the settings about the synchronization of the open storage. */
 export function SyncDetails({ server }: { server: string }) {
@@ -80,7 +82,7 @@ export function SyncDetails({ server }: { server: string }) {
           <button
             type="button"
             disabled={status.state === "syncing"}
-            onClick={() => void currentWorkspace().syncer?.run()}
+            onClick={() => void currentStorage().syncer?.run()}
             className="ui-button ui-button-secondary"
           >
             {status.state === "failed" ? texts.retry : texts.syncNow}

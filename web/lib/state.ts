@@ -1,5 +1,4 @@
 import type { NoteSession } from "@/lib/note-session";
-import type { Place } from "@/lib/places";
 import { createStore } from "@/lib/store";
 import type { Contents, Folder } from "@/lib/types";
 
@@ -42,9 +41,6 @@ export const NO_CONTENTS: Contents = {
 
 /** State of the open storage. */
 export const stage = createStore<Stage>("loading");
-
-/** Open storage. */
-export const openPlace = createStore<Place | null>(null);
 
 /** Files of the open storage. */
 export const allContents = createStore<Contents>(NO_CONTENTS);

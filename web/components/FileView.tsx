@@ -1,18 +1,16 @@
 /**
- * @see https://nextjs.org/docs/app/guides/lazy-loading
+ * @see https://react.dev/reference/react/lazy
  */
 "use client";
 
-import dynamic from "next/dynamic";
-import type { ReactNode } from "react";
+import { type ReactNode, Suspense, lazy } from "react";
 import { NoteView } from "@/components/NoteView";
-import { StageMessage } from "@/components/StageMessage";
 import { useContents } from "@/lib/contents";
 import { loadTableView } from "@/lib/lazy-parts";
 import { openFile, stage } from "@/lib/state";
 import { useStore } from "@/lib/store";
 
-const TableView = dynamic(loadTableView, { ssr: false });
+const TableView = lazy(loadTableView);
 
 /** Properties of the open file. */
 interface FileViewProps {
@@ -20,10 +18,12 @@ interface FileViewProps {
   empty: ReactNode;
   /** Message for a storage without an open file. */
   closed: ReactNode;
+  /** Message for a storage that cannot be opened. */
+  blocked?: ReactNode;
 }
 
 /** Open note or table, or a message in place of it. */
-export function FileView({ empty, closed }: FileViewProps) {
+export function FileView({ empty, closed, blocked }: FileViewProps) {
   const contents = useContents();
   const current = useStore(stage);
   const file = useStore(openFile);
@@ -31,7 +31,7 @@ export function FileView({ empty, closed }: FileViewProps) {
     return null;
   }
   if (current !== "ready") {
-    return <StageMessage stage={current} />;
+    return blocked;
   }
   if (file?.session) {
     return (
@@ -43,7 +43,11 @@ export function FileView({ empty, closed }: FileViewProps) {
     );
   }
   if (file) {
-    return <TableView path={file.path} contents={contents} />;
+    return (
+      <Suspense>
+        <TableView path={file.path} contents={contents} />
+      </Suspense>
+    );
   }
   return contents.notes.length + contents.tables.length === 0 ? empty : closed;
 }

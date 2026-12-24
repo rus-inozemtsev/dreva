@@ -19,7 +19,7 @@ export function Backlinks({ path, contents }: BacklinksProps) {
   useEffect(() => {
     let isCurrent = true;
     currentNotes()
-      .vault.findBacklinks(path)
+      .files.findBacklinks(path)
       .then(
         (found) => {
           if (isCurrent) {

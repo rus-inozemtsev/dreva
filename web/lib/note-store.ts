@@ -1,18 +1,18 @@
 import { AppError } from "@/lib/app-error";
+import type { NoteFiles } from "@/lib/note-files";
 import { NoteSession } from "@/lib/note-session";
 import { isInside, movedPath } from "@/lib/paths";
-import type { Vault } from "@/lib/vault/vault";
 
 /** Open notes of one storage. */
 export class NoteStore {
-  readonly vault: Vault;
+  readonly files: NoteFiles;
   /** Notes that are open or have unsaved text, by their paths. */
   #sessions = new Map<string, NoteSession>();
   /** End of the latest operation with files. */
   #queue: Promise<unknown> = Promise.resolve();
 
-  constructor(vault: Vault) {
-    this.vault = vault;
+  constructor(files: NoteFiles) {
+    this.files = files;
   }
 
   /** Runs an operation with files after all previous ones. */
@@ -29,8 +29,8 @@ export class NoteStore {
       if (opened) {
         return opened;
       }
-      const file = await this.vault.read(path);
-      const session = new NoteSession(this.vault, this.#enqueue, path, file);
+      const file = await this.files.read(path);
+      const session = new NoteSession(this.files, this.#enqueue, path, file);
       this.#sessions.set(path, session);
       return session;
     });
@@ -108,7 +108,7 @@ export class NoteStore {
         await session.save();
       }
       const inside = await this.#saveInside(from);
-      await this.vault.move(from, to, updatesLinks);
+      await this.files.move(from, to, updatesLinks);
       for (const session of inside) {
         const { path } = session.getSnapshot();
         this.#sessions.delete(path);
@@ -138,7 +138,7 @@ export class NoteStore {
       if (state !== "saved" && state !== "saving") {
         return null;
       }
-      const next = await this.vault.rename(path, title);
+      const next = await this.files.rename(path, title);
       if (this.#sessions.get(path) === session) {
         this.#sessions.delete(path);
         this.#sessions.set(next, session);
@@ -155,7 +155,7 @@ export class NoteStore {
   remove(path: string): Promise<void> {
     return this.#enqueue(async () => {
       const inside = await this.#saveInside(path);
-      await this.vault.remove(path);
+      await this.files.remove(path);
       for (const session of inside) {
         session.stop();
         this.#sessions.delete(session.getSnapshot().path);

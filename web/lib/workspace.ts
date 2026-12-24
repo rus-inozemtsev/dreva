@@ -1,40 +1,32 @@
 /**
  * @see https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage
  */
-import { account } from "@/lib/account";
-import { writeAddress } from "@/lib/address";
 import type { AppMessages } from "@/lib/app-messages";
-import { NoteStore } from "@/lib/note-store";
+import type { NoteStore } from "@/lib/note-store";
 import { revealItem } from "@/lib/open-folders";
 import { isTable } from "@/lib/paths";
-import {
-  browserPlace,
-  createStorage,
-  folderPlaces,
-  hasAccess,
-  type Place,
-  updatePlace,
-} from "@/lib/places";
 import { finishRemoval } from "@/lib/removal";
 import {
   allContents,
   NO_CONTENTS,
   notice,
   openFile,
-  openPlace,
   type Question,
   question,
   searchText,
   selectedFolder,
   stage,
 } from "@/lib/state";
-import { DatabaseStore } from "@/lib/sync/store";
-import { syncedAt, Syncer } from "@/lib/sync/syncer";
 import { errorText } from "@/lib/texts";
-import { Vault } from "@/lib/vault/vault";
 
-/** Key under which the identifier of the open storage is stored. */
-const PLACE_KEY = "place";
+/** Open storage. */
+export interface Workspace {
+  /** Identifier under which the open file is remembered. */
+  id: string;
+  notes: NoteStore;
+  /** Shows the path of the open file outside the page. A new entry of the history lets the user return. */
+  onShowPath?: (path: string | null, isNew: boolean) => void;
+}
 
 /** Start of the key under which the open file of a storage is stored. */
 const FILE_KEY = "note:";
@@ -43,15 +35,6 @@ const FILE_KEY = "note:";
 const REFRESH_DELAY = 50;
 
 /** Storage with which the page works. */
-interface Workspace {
-  place: Place;
-  notes: NoteStore;
-  syncer: Syncer | null;
-  /** Stops the watch of the files. */
-  stopWatch: () => void;
-}
-
-/** Open storage. */
 let workspace: Workspace | null = null;
 
 /** Texts of the page. */
@@ -64,7 +47,7 @@ let latestOpening = 0;
 let refreshTimer: ReturnType<typeof setTimeout> | undefined;
 
 /** Returns the open storage. */
-export function currentWorkspace(): Workspace {
+function currentWorkspace(): Workspace {
   if (!workspace) {
     throw new Error("No storage is open");
   }
@@ -122,16 +105,20 @@ export function askUser(
 /** Loads the list of the files and compares the open notes with their files. */
 export async function refresh(): Promise<void> {
   const { notes } = currentWorkspace();
-  notes.vault.invalidate();
-  const contents = await notes.vault.list();
+  notes.files.invalidate();
+  const contents = await notes.files.list();
   if (workspace?.notes === notes) {
     allContents.set(contents);
+    const folder = selectedFolder.get();
+    if (folder && !contents.folders.some(({ id }) => id === folder)) {
+      selectedFolder.set(null);
+    }
     await notes.checkAll();
   }
 }
 
 /** Updates the list after a pause. */
-function scheduleRefresh(): void {
+export function scheduleRefresh(): void {
   clearTimeout(refreshTimer);
   refreshTimer = setTimeout(
     () => void refresh().catch(showError),
@@ -140,8 +127,8 @@ function scheduleRefresh(): void {
 }
 
 /** Stores the open file, so that the next visit starts with it. */
-export function rememberFile(path: string | null): void {
-  const key = `${FILE_KEY}${currentWorkspace().place.id}`;
+function rememberFile(path: string | null): void {
+  const key = `${FILE_KEY}${currentWorkspace().id}`;
   if (path === null) {
     localStorage.removeItem(key);
   } else {
@@ -151,7 +138,25 @@ export function rememberFile(path: string | null): void {
 
 /** Returns the file that was open during the previous visit. */
 export function rememberedFile(): string | null {
-  return localStorage.getItem(`${FILE_KEY}${currentWorkspace().place.id}`);
+  return localStorage.getItem(`${FILE_KEY}${currentWorkspace().id}`);
+}
+
+/** Shows the path of the open file outside the page, remembers it and opens the folders around it. */
+function followFile(path: string | null, isNew: boolean): void {
+  currentWorkspace().onShowPath?.(path, isNew);
+  rememberFile(path);
+  if (path !== null) {
+    revealItem(path);
+  }
+}
+
+/** Gives the open file its new path. */
+export function moveOpenFile(path: string): void {
+  const file = openFile.get();
+  if (file) {
+    openFile.set({ ...file, path });
+    followFile(path, false);
+  }
 }
 
 /**
@@ -159,7 +164,7 @@ export function rememberedFile(): string | null {
  *
  * - ignores the file if another one was opened later
  * - saves and closes the previous note
- * - writes the path into the address, as a new entry of the history if it is asked to
+ * - shows the path outside the page, as a new entry of the history if it is asked to
  */
 export async function showFile(
   path: string | null,
@@ -178,11 +183,7 @@ export async function showFile(
     void notes.close(previous);
   }
   openFile.set(path === null ? null : { path, session });
-  writeAddress(path, isNew);
-  rememberFile(path);
-  if (path !== null) {
-    revealItem(path);
-  }
+  followFile(path, isNew);
 }
 
 /** Opens a file and shows an error if it cannot be opened. */
@@ -190,101 +191,33 @@ export function open(path: string | null, isNew = true): Promise<void> {
   return run(() => showFile(path, isNew));
 }
 
-/** Closes the open storage and saves its notes. */
-export async function closeWorkspace(): Promise<void> {
+/** Starts the work with a storage. */
+export function setWorkspace(next: Workspace): void {
+  workspace = next;
+}
+
+/**
+ * Ends the work with the open storage.
+ *
+ * - finishes the deletion that can be undone and saves the notes
+ * - runs the given action before the notes are forgotten
+ */
+export async function leaveWorkspace(
+  onSaved?: () => Promise<void>,
+): Promise<void> {
   if (!workspace) {
     return;
   }
-  const { notes, syncer, stopWatch } = workspace;
+  const { notes } = workspace;
   stage.set("loading");
   await finishRemoval();
   await notes.saveAll();
-  stopWatch();
-  await syncer?.stop();
+  clearTimeout(refreshTimer);
+  await onSaved?.();
   notes.forgetAll();
   workspace = null;
   openFile.set(null);
   allContents.set(NO_CONTENTS);
   selectedFolder.set(null);
   searchText.set("");
-}
-
-/** Starts the synchronization of the open storage if it is turned on. */
-function startSync(): void {
-  const current = currentWorkspace();
-  if (!current.syncer && current.place.isSynced && account.get()) {
-    current.syncer = new Syncer(current.place.id, current.notes);
-    current.syncer.start();
-  }
-}
-
-/**
- * Turns the synchronization of the open storage on or off.
- *
- * - forgets the previous synchronization if it was made with another account
- */
-export async function setSync(isOn: boolean): Promise<void> {
-  const current = currentWorkspace();
-  await current.syncer?.stop();
-  current.syncer = null;
-  const user = account.get();
-  let place = await updatePlace(current.place.id, { isSynced: isOn });
-  if (isOn && user && place.userId !== user.id) {
-    await new DatabaseStore(place.id).reset(null);
-    place = await updatePlace(place.id, { syncedAt: null });
-    syncedAt.set(null);
-  }
-  current.place = place;
-  openPlace.set(place);
-  startSync();
-}
-
-/**
- * Opens a storage.
- *
- * - closes the previous one
- * - stops at a storage of another account and at a folder without access
- * - shows the files and starts the synchronization
- */
-export async function openStorage(place: Place): Promise<void> {
-  stage.set("loading");
-  await closeWorkspace();
-  localStorage.setItem(PLACE_KEY, place.id);
-  openPlace.set(place);
-  syncedAt.set(place.syncedAt);
-  const user = account.get();
-  if (!place.handle && place.userId && user && user.id !== place.userId) {
-    stage.set("foreign");
-    return;
-  }
-  if (!(await hasAccess(place))) {
-    stage.set("locked");
-    return;
-  }
-  const vault = new Vault(createStorage(place));
-  const stopStorage = vault.storage.watch(() => {
-    vault.invalidate();
-    scheduleRefresh();
-  });
-  const stopVault = vault.subscribe(scheduleRefresh);
-  workspace = {
-    place,
-    notes: new NoteStore(vault),
-    syncer: null,
-    stopWatch: () => {
-      stopStorage();
-      stopVault();
-      clearTimeout(refreshTimer);
-    },
-  };
-  await refresh();
-  stage.set("ready");
-  startSync();
-}
-
-/** Returns the storage that was open during the previous visit, or the storage of the browser. */
-export async function previousPlace(): Promise<Place> {
-  const id = localStorage.getItem(PLACE_KEY);
-  const folders = await folderPlaces();
-  return folders.find((place) => place.id === id) ?? browserPlace();
 }

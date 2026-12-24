@@ -8,13 +8,15 @@ import { describeKeys, isApple, isCommand } from "@/lib/keys";
 import {
   listKeys,
   type Modifiers,
-  type Shortcut,
-  SHORTCUTS,
   type ShortcutName,
+  shortcutOf,
 } from "@/lib/shortcuts";
 
 /** Action of a key combination. Returns false if there is nothing to do. */
 type Action = () => boolean | void;
+
+/** Actions by the names of their key combinations. */
+export type ShortcutActions = Partial<Record<ShortcutName, Action>>;
 
 /** Returns true if an element takes typed text. */
 function isField(target: EventTarget | null): boolean {
@@ -42,6 +44,9 @@ function hasModifiers(event: KeyboardEvent, modifiers: Modifiers): boolean {
   if (modifiers === "command") {
     return !shiftKey && isCommand(event);
   }
+  if (modifiers === "shift-command") {
+    return shiftKey && isCommand(event);
+  }
   if (modifiers === "control-option") {
     const isCharacter = !isApple() && event.getModifierState("AltGraph");
     return ctrlKey && altKey && !metaKey && !shiftKey && !isCharacter;
@@ -57,9 +62,10 @@ function hasModifiers(event: KeyboardEvent, modifiers: Modifiers): boolean {
  * - compares the key and the modifiers with each combination
  * - in a field skips the keys that type or change text
  */
-function matches(event: KeyboardEvent, shortcut: Shortcut): boolean {
+function matches(event: KeyboardEvent, name: ShortcutName): boolean {
+  const shortcut = shortcutOf(name);
   const isTyping = isField(event.target);
-  return shortcut.combinations.some(({ code, modifiers }) => {
+  return !!shortcut?.combinations.some(({ code, modifiers }) => {
     const isText =
       modifiers === "none" ||
       modifiers === "shift" ||
@@ -76,22 +82,24 @@ function matches(event: KeyboardEvent, shortcut: Shortcut): boolean {
  * Runs actions on their key combinations while the component is on the page.
  *
  * - finds the action of the pressed combination
- * - does nothing while a dialog is open, a word is being composed or the key is held
+ * - does nothing while a dialog is open, unless the actions belong to the dialog
+ * - does nothing while a word is being composed or the key is held
  * - keeps a handled event from the editor and the browser
  */
 export function useShortcuts(
-  actions: Partial<Record<ShortcutName, Action>>,
+  actions: ShortcutActions,
+  { isInDialog = false } = {},
 ): void {
   const press = useEffectEvent((event: KeyboardEvent) => {
     if (
       event.repeat ||
       event.isComposing ||
-      document.querySelector("dialog[open]")
+      (!isInDialog && document.querySelector("dialog[open]"))
     ) {
       return;
     }
     const names = Object.keys(actions) as ShortcutName[];
-    const name = names.find((item) => matches(event, SHORTCUTS[item]));
+    const name = names.find((item) => actions[item] && matches(event, item));
     if (name && actions[name]?.() !== false) {
       event.preventDefault();
       event.stopImmediatePropagation();

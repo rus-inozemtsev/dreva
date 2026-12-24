@@ -18,6 +18,7 @@ import { Question } from "@/components/Question";
 import { SettingsDialog } from "@/components/SettingsDialog";
 import { ShortcutsDialog } from "@/components/ShortcutsDialog";
 import { Sidebar } from "@/components/Sidebar";
+import { StageMessage } from "@/components/StageMessage";
 import { StudioLink } from "@/components/StudioLink";
 import { TextsProvider } from "@/components/TextsProvider";
 import { UpdateNotice } from "@/components/UpdateNotice";
@@ -75,6 +76,7 @@ export function Workspace({ locale, visitor }: WorkspaceProps) {
                 <EmptyState text={texts.emptyTitle} texts={texts} isMain />
               }
               closed={<EmptyState text={texts.empty} texts={texts} />}
+              blocked={<StageMessage />}
             />
           </div>
         </main>

@@ -32,7 +32,7 @@ export function useSearch(contents: Contents): Search {
     }
     let isCurrent = true;
     currentNotes()
-      .vault.search(query)
+      .files.search(query)
       .then(
         (notes) => {
           if (isCurrent) {

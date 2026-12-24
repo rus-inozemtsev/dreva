@@ -1,6 +1,6 @@
 import type { SyncStatus } from "@/lib/sync/syncer";
 import { useTexts } from "@/lib/texts";
-import { currentWorkspace } from "@/lib/workspace";
+import { currentStorage } from "@/lib/open-storage";
 
 /** Properties of the report. */
 interface SyncReportProps {
@@ -41,14 +41,14 @@ export function SyncReport({ status }: SyncReportProps) {
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
-              onClick={() => void currentWorkspace().syncer?.reset()}
+              onClick={() => void currentStorage().syncer?.reset()}
               className="ui-button ui-button-secondary"
             >
               {texts.syncRestore}
             </button>
             <button
               type="button"
-              onClick={() => void currentWorkspace().syncer?.run(true)}
+              onClick={() => void currentStorage().syncer?.run(true)}
               className="ui-button ui-button-danger"
             >
               {texts.syncDelete}

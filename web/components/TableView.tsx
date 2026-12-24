@@ -4,14 +4,13 @@ import { FileTitle } from "@/components/FileTitle";
 import { FilterForm } from "@/components/FilterForm";
 import { TableRows } from "@/components/TableRows";
 import { TableToolbar } from "@/components/TableToolbar";
+import { useFileShortcuts } from "@/lib/file-actions";
 import { moveItem, removeItem } from "@/lib/note-actions";
 import { useTexts } from "@/lib/texts";
-import { downloadFile } from "@/lib/transfer";
 import type { Contents } from "@/lib/types";
 import { useRows } from "@/lib/use-rows";
 import { useShortcuts } from "@/lib/use-shortcuts";
 import { useTable } from "@/lib/use-table";
-import { run } from "@/lib/workspace";
 
 /** Properties of the open table. */
 interface TableViewProps {
@@ -29,12 +28,14 @@ export function TableView({ path, contents }: TableViewProps) {
   const titleRef = useRef<HTMLInputElement>(null);
   const { base, view, position, error, showError, change } = table;
 
+  const fileShortcuts = useFileShortcuts(path, true);
+
   useShortcuts({
     filters: () => setHasFilters(!hasFilters),
     columns: () => setHasColumns(true),
     rename: () => titleRef.current?.select(),
     remove: () => void removeItem({ kind: "note", id: path }),
-    downloadNote: () => void run(() => downloadFile(path)),
+    ...fileShortcuts,
   });
 
   return (

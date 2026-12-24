@@ -1,11 +1,8 @@
 /**
- * @see https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL_static
+ * @see https://developer.mozilla.org/en-US/docs/Web/API/URL/revokeObjectURL_static
  */
 import { useEffect, useState } from "react";
 import { currentNotes } from "@/lib/workspace";
-
-/** Types of the pictures whose contents do not reveal their type to the browser. */
-const TYPES: Record<string, string> = { svg: "image/svg+xml" };
 
 /** Properties of the picture. */
 interface PictureProps {
@@ -19,23 +16,19 @@ export function Picture({ path, alt }: PictureProps) {
   const [address, setAddress] = useState<string>();
 
   useEffect(() => {
-    let url = "";
     let isCurrent = true;
-    const type = TYPES[path.split(".").at(-1)?.toLowerCase() ?? ""];
-    currentNotes()
-      .vault.storage.readBlob(path)
-      .then(
-        (blob) => {
-          if (isCurrent) {
-            url = URL.createObjectURL(new Blob([blob], { type }));
-            setAddress(url);
-          }
-        },
-        () => undefined,
-      );
+    const loading = currentNotes().files.pictureUrl(path);
+    loading.then(
+      (url) => {
+        if (isCurrent) {
+          setAddress(url);
+        }
+      },
+      () => undefined,
+    );
     return () => {
       isCurrent = false;
-      URL.revokeObjectURL(url);
+      loading.then(URL.revokeObjectURL, () => undefined);
     };
   }, [path]);
 

@@ -1,7 +1,7 @@
 /**
- * @see https://nextjs.org/docs/app/guides/lazy-loading
+ * @see https://react.dev/reference/react/lazy
  */
-import dynamic from "next/dynamic";
+import { Suspense, lazy } from "react";
 import { loadEditor, loadPreview } from "@/lib/lazy-parts";
 import { nameNote } from "@/lib/note-naming";
 import type { NoteSession, NoteSnapshot } from "@/lib/note-session";
@@ -11,9 +11,9 @@ import { useStore } from "@/lib/store";
 import { useTexts } from "@/lib/texts";
 import type { Contents } from "@/lib/types";
 
-const Editor = dynamic(loadEditor, { ssr: false });
+const Editor = lazy(loadEditor);
 
-const Preview = dynamic(loadPreview, { ssr: false });
+const Preview = lazy(loadPreview);
 
 /** Properties of the text. */
 interface NoteTextProps {
@@ -39,18 +39,24 @@ export function NoteText({ session, snapshot, contents }: NoteTextProps) {
   const texts = useTexts();
   const { path, draft, revision } = snapshot;
   if (!useStore(isEditing)) {
-    return <Preview path={path} text={draft} contents={contents} />;
+    return (
+      <Suspense>
+        <Preview path={path} text={draft} contents={contents} />
+      </Suspense>
+    );
   }
   return (
-    <Editor
-      key={revision}
-      initialText={draft}
-      label={titleOf(path)}
-      hint={texts.placeholder}
-      takesFocus={revision === 0}
-      titles={listTargets(contents, path)}
-      onChange={(text) => session.edit(text)}
-      onLeaveLine={() => nameNote(session)}
-    />
+    <Suspense>
+      <Editor
+        key={revision}
+        initialText={draft}
+        label={titleOf(path)}
+        hint={texts.placeholder}
+        takesFocus={revision === 0}
+        titles={listTargets(contents, path)}
+        onChange={(text) => session.edit(text)}
+        onLeaveLine={() => nameNote(session)}
+      />
+    </Suspense>
   );
 }

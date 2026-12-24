@@ -10,10 +10,10 @@ import {
   canOpenFolders,
   chooseFolder,
   folderPlaces,
+  openPlace,
   type Place,
 } from "@/lib/places";
 import { switchPlace } from "@/lib/start";
-import { openPlace } from "@/lib/state";
 import { useStore } from "@/lib/store";
 import { run } from "@/lib/workspace";
 

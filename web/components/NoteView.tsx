@@ -7,14 +7,13 @@ import { FileTitle } from "@/components/FileTitle";
 import { NoteChoices } from "@/components/NoteChoices";
 import { NoteText } from "@/components/NoteText";
 import { NoteToolbar } from "@/components/NoteToolbar";
+import { useFileShortcuts } from "@/lib/file-actions";
 import { moveItem, removeNote } from "@/lib/note-actions";
 import type { NoteSession } from "@/lib/note-session";
 import { isEditing } from "@/lib/state";
 import { errorText, useTexts } from "@/lib/texts";
-import { downloadFile } from "@/lib/transfer";
 import type { Contents } from "@/lib/types";
 import { useShortcuts } from "@/lib/use-shortcuts";
-import { run } from "@/lib/workspace";
 
 /** Properties of the open note. */
 interface NoteViewProps {
@@ -48,6 +47,8 @@ export function NoteView({ session, contents }: NoteViewProps) {
     (content?.querySelector<HTMLElement>(".cm-content") ?? content)?.focus();
   };
 
+  const fileShortcuts = useFileShortcuts(path);
+
   useShortcuts({
     toggleEditing: () => {
       isEditing.set(!isEditing.get());
@@ -56,7 +57,7 @@ export function NoteView({ session, contents }: NoteViewProps) {
     rename: () => titleRef.current?.select(),
     move: () => folderRef.current?.focus(),
     remove: () => void removeNote(session),
-    downloadNote: () => void run(() => downloadFile(path)),
+    ...fileShortcuts,
   });
 
   return (

@@ -29,14 +29,13 @@ import {
   askUser,
   currentNotes,
   getTexts,
+  moveOpenFile,
   open,
   refresh,
-  rememberFile,
   run,
   showError,
   showFile,
 } from "@/lib/workspace";
-import { writeAddress } from "@/lib/address";
 
 /** Creates a note and opens it in the editor. */
 export function createNote(
@@ -45,7 +44,7 @@ export function createNote(
 ): Promise<void> {
   return run(async () => {
     await finishRemoval();
-    const path = await currentNotes().vault.create(parent, title, "");
+    const path = await currentNotes().files.create(parent, title, "");
     searchText.set("");
     isEditing.set(true);
     await refresh();
@@ -57,7 +56,7 @@ export function createNote(
 export function createTable(): Promise<void> {
   return run(async () => {
     await finishRemoval();
-    const path = await currentNotes().vault.createTable(
+    const path = await currentNotes().files.createTable(
       selectedFolder.get(),
       getTexts().tableTitle,
       NEW_TABLE,
@@ -97,7 +96,7 @@ export async function moveItem(from: string, to: string): Promise<boolean> {
   const texts = getTexts();
   await finishRemoval();
   await notes.saveAll();
-  const count = await notes.vault.countLinkUpdates(from, to);
+  const count = await notes.files.countLinkUpdates(from, to);
   const answer =
     count > 0
       ? await askUser({
@@ -115,11 +114,7 @@ export async function moveItem(from: string, to: string): Promise<boolean> {
   selectedFolder.set(folder && movedPath(folder, from, to));
   const file = openFile.get();
   if (file) {
-    const path = movedPath(file.path, from, to);
-    openFile.set({ ...file, path });
-    writeAddress(path, false);
-    rememberFile(path);
-    revealItem(path);
+    moveOpenFile(movedPath(file.path, from, to));
   }
   await refresh();
   return true;
@@ -211,7 +206,7 @@ export async function saveFolder(
     await moveItem(edited.id, joinPath(parentId, name));
     return;
   }
-  const path = await currentNotes().vault.createFolder(parentId, name);
+  const path = await currentNotes().files.createFolder(parentId, name);
   revealItem(path);
   selectedFolder.set(path);
   await refresh();

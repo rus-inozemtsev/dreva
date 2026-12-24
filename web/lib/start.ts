@@ -10,12 +10,12 @@ import { readAddress, writeAddress } from "@/lib/address";
 import type { AppMessages } from "@/lib/app-messages";
 import { restoreFolders } from "@/lib/open-folders";
 import { CREATE_PARAMETER } from "@/lib/locales";
+import { openStorage, previousPlace } from "@/lib/open-storage";
 import { openFile, stage } from "@/lib/state";
+import { addWebActions } from "@/lib/web-actions";
 import {
   currentNotes,
   open,
-  openStorage,
-  previousPlace,
   refresh,
   rememberedFile,
   setTexts,
@@ -29,7 +29,7 @@ const WIDE_SCREEN = "(width >= 48rem)";
 async function openFirst(): Promise<void> {
   const isWide = window.matchMedia(WIDE_SCREEN).matches;
   const path = readAddress() ?? (isWide ? rememberedFile() : null);
-  const { notes, tables } = await currentNotes().vault.list();
+  const { notes, tables } = await currentNotes().files.list();
   if (path && [...notes, ...tables].some(({ id }) => id === path)) {
     await open(path, false);
   }
@@ -82,6 +82,7 @@ export function startWork(visitor: Visitor, texts: AppMessages): () => void {
   const controller = new AbortController();
   const { signal } = controller;
   setTexts(texts);
+  addWebActions(texts);
   openFirstPlace(visitor).catch((error) => {
     console.error("Failed to open the notes:", error);
     if (stage.get() === "loading") {

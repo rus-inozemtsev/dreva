@@ -1,57 +1,36 @@
-/**
- * @see https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/showModal
- */
-import { SEARCH_FIELD, SETTINGS, SHORTCUTS_LIST } from "@/lib/element-ids";
 import { createNote, createTable } from "@/lib/note-actions";
-import { folderForm, openFile, searchText, stage } from "@/lib/state";
-import { exportAll } from "@/lib/transfer";
-import { currentWorkspace, open, run } from "@/lib/workspace";
+import { folderForm, stage } from "@/lib/state";
 
-/** Screens on which an open file covers the list. */
-const NARROW_SCREEN = "(width < 48rem)";
-
-/** Actions of the buttons that have no state of their own. */
-const ACTIONS = {
-  createNote: () => void createNote(),
-  createTable: () => void createTable(),
-  createFolder: () => folderForm.set({}),
-  exportAll: () => void run(exportAll),
-  openSettings: () => openDialog(SETTINGS),
-  openShortcuts: () => openDialog(SHORTCUTS_LIST),
-  search: () => {
-    if (openFile.get() && window.matchMedia(NARROW_SCREEN).matches) {
-      void open(null);
-    }
-    setTimeout(() => {
-      const field = document.getElementById(SEARCH_FIELD) as HTMLInputElement;
-      field.focus();
-      field.select();
-    });
-  },
-  showList: () => {
-    searchText.set("");
-    void open(null);
-  },
-  sync: () => void currentWorkspace().syncer?.run(),
-} as const;
-
-/** Name of an action. */
-export type Action = keyof typeof ACTIONS;
+/** Name of an action that has no state of its own. */
+export type Action =
+  | "createNote"
+  | "createTable"
+  | "createFolder"
+  | "exportAll"
+  | "openSettings"
+  | "openShortcuts"
+  | "search"
+  | "showList"
+  | "sync";
 
 /** Actions that work without an open storage. */
 const FREE_ACTIONS: Action[] = ["openSettings", "openShortcuts"];
 
-/** Opens a window that the page already has. */
-function openDialog(id: string): void {
-  const dialog = document.getElementById(id);
-  if (dialog instanceof HTMLDialogElement && !dialog.open) {
-    dialog.showModal();
-  }
+/** Known actions. The browser and the Mac app add their own ones at the start. */
+const actions: Partial<Record<Action, () => void>> = {
+  createNote: () => void createNote(),
+  createTable: () => void createTable(),
+  createFolder: () => folderForm.set({}),
+};
+
+/** Adds actions or replaces the known ones. */
+export function addActions(more: Partial<Record<Action, () => void>>): void {
+  Object.assign(actions, more);
 }
 
 /** Runs an action by its name. Before the storage opens, only the windows work. */
 export function runAction(action: Action): void {
   if (stage.get() === "ready" || FREE_ACTIONS.includes(action)) {
-    ACTIONS[action]();
+    actions[action]?.();
   }
 }

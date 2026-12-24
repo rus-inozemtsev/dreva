@@ -1,20 +1,22 @@
+"use client";
+
 import { deleteData, switchAccount } from "@/lib/erase";
-import { browserPlace, requestAccess } from "@/lib/places";
+import { browserPlace, openPlace, requestAccess } from "@/lib/places";
 import { switchPlace } from "@/lib/start";
-import { openPlace, type Stage } from "@/lib/state";
+import { stage } from "@/lib/state";
 import { useStore } from "@/lib/store";
 import { useTexts } from "@/lib/texts";
 import { run } from "@/lib/workspace";
 
-/** Properties of the message. */
-interface StageMessageProps {
-  stage: Exclude<Stage, "loading" | "ready">;
-}
-
 /** Message about a storage that cannot be opened, with the ways to continue. */
-export function StageMessage({ stage }: StageMessageProps) {
+export function StageMessage() {
+  const current = useStore(stage);
   const texts = useTexts();
   const place = useStore(openPlace);
+
+  if (current === "loading" || current === "ready") {
+    return null;
+  }
 
   const allow = async () => {
     if (place && (await requestAccess(place))) {
@@ -40,7 +42,7 @@ export function StageMessage({ stage }: StageMessageProps) {
       ],
     },
     unsupported: { title: "", text: texts.unsupportedStorage, actions: [] },
-  }[stage] as {
+  }[current] as {
     title: string;
     text: string;
     actions: [string, () => Promise<unknown>][];

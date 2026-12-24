@@ -1,10 +1,9 @@
+import { FileActions } from "@/components/FileActions";
 import { Icon } from "@/components/Icon";
 import { ToolButton } from "@/components/ToolButton";
 import { removeItem } from "@/lib/note-actions";
 import { useTexts } from "@/lib/texts";
-import { downloadFile } from "@/lib/transfer";
 import type { Table } from "@/lib/use-table";
-import { run } from "@/lib/workspace";
 
 /** Properties of the toolbar. */
 interface TableToolbarProps {
@@ -64,12 +63,7 @@ export function TableToolbar({
         </>
       )}
       <span className="flex-1" />
-      <ToolButton
-        icon="download"
-        label={texts.downloadNote}
-        shortcut="downloadNote"
-        onClick={() => void run(() => downloadFile(path))}
-      />
+      <FileActions path={path} isTable />
       <ToolButton
         icon="trash"
         label={texts.remove}

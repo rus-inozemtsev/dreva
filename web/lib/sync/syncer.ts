@@ -10,6 +10,7 @@ import { createStore } from "@/lib/store";
 import { Engine, type Report } from "@/lib/sync/engine";
 import { type Remote, Service } from "@/lib/sync/remote";
 import { DatabaseStore } from "@/lib/sync/store";
+import type { Vault } from "@/lib/vault/vault";
 
 /** Pause after a change before the synchronization, in milliseconds. */
 const CHANGE_DELAY = 2000;
@@ -48,6 +49,7 @@ export async function withLock<T>(
 /** Regular synchronization of one place with the account. */
 export class Syncer {
   #place: string;
+  #vault: Vault;
   #notes: NoteStore;
   #store: DatabaseStore;
   #engine: Engine;
@@ -59,11 +61,17 @@ export class Syncer {
   /** True if something has changed since the latest start. */
   #isChanged = false;
 
-  constructor(place: string, notes: NoteStore, remote: Remote = new Service()) {
+  constructor(
+    place: string,
+    vault: Vault,
+    notes: NoteStore,
+    remote: Remote = new Service(),
+  ) {
     this.#place = place;
+    this.#vault = vault;
     this.#notes = notes;
     this.#store = new DatabaseStore(place);
-    this.#engine = new Engine(notes.vault, this.#store, remote);
+    this.#engine = new Engine(vault, this.#store, remote);
   }
 
   /**
@@ -87,7 +95,7 @@ export class Syncer {
     );
     signal.addEventListener(
       "abort",
-      this.#notes.vault.subscribe(() => {
+      this.#vault.subscribe(() => {
         this.#isChanged = true;
         this.#schedule();
       }),

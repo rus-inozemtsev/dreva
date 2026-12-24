@@ -1,15 +1,9 @@
-import { writeAddress } from "@/lib/address";
-import { skipProperties } from "@/lib/front-matter";
 import type { NoteSession } from "@/lib/note-session";
-import { revealItem } from "@/lib/open-folders";
-import { deriveTitle, titleOf } from "@/lib/paths";
-import { plainText } from "@/lib/plain-text";
+import { titleOf } from "@/lib/paths";
 import { isRemoved } from "@/lib/removal";
 import { openFile, stage } from "@/lib/state";
-import { currentNotes, getTexts, refresh, rememberFile } from "@/lib/workspace";
-
-/** Characters that some file systems do not allow in a name, and dots at its end. */
-const UNSUPPORTED = /[<>"?*]|[.\s]+$/g;
+import { titleFromText } from "@/lib/title-from-text";
+import { currentNotes, getTexts, moveOpenFile, refresh } from "@/lib/workspace";
 
 /** Number that is added to a taken name. */
 const NUMBER = / \d+$/;
@@ -19,19 +13,6 @@ const takenTitles = new WeakMap<NoteSession, string>();
 
 /** End of the latest naming. */
 let latest: Promise<void> = Promise.resolve();
-
-/**
- * Takes the title of a note from its first line with text.
- *
- * - skips the block of properties
- * - removes the marks of Markdown and the characters that a file name cannot have
- * - returns null if the line has no suitable characters
- */
-export function titleFromText(text: string): string | null {
-  const [line = ""] = skipProperties(text).trim().split("\n", 1);
-  const title = deriveTitle(plainText(line))?.title;
-  return title?.replace(UNSUPPORTED, "").trim() || null;
-}
 
 /** Returns true if the user has chosen the title of a note. */
 function hasOwnTitle(session: NoteSession): boolean {
@@ -74,10 +55,7 @@ async function applyName(session: NoteSession): Promise<void> {
     return;
   }
   if (openFile.get()?.session === session) {
-    openFile.set({ path: next, session });
-    writeAddress(next, false);
-    rememberFile(next);
-    revealItem(next);
+    moveOpenFile(next);
   }
   await refresh();
 }

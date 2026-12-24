@@ -2,6 +2,7 @@
  * @see https://developer.mozilla.org/en-US/docs/Web/API/IDBFactory/deleteDatabase
  */
 import { forgetAccount } from "@/lib/account";
+import { closeStorage, openStorage, previousPlace } from "@/lib/open-storage";
 import { browserPlace, createStorage } from "@/lib/places";
 import { Engine } from "@/lib/sync/engine";
 import { Service } from "@/lib/sync/remote";
@@ -10,18 +11,12 @@ import { withLock } from "@/lib/sync/syncer";
 import { APP_PATH, SIGN_IN_PATH } from "@/lib/locales";
 import { eraseDatabase } from "@/lib/vault/database";
 import { Vault } from "@/lib/vault/vault";
-import {
-  askUser,
-  closeWorkspace,
-  getTexts,
-  openStorage,
-  previousPlace,
-} from "@/lib/workspace";
+import { askUser, getTexts } from "@/lib/workspace";
 import { COOKIE_NOTICE_KEY } from "@/lib/visitor";
 
 /** Deletes everything that the product keeps in this browser, except the mark of the closed notice. */
 async function eraseAll(): Promise<void> {
-  await closeWorkspace();
+  await closeStorage();
   await eraseDatabase();
   const mark = localStorage.getItem(COOKIE_NOTICE_KEY);
   forgetAccount();
@@ -68,7 +63,7 @@ async function endSession(): Promise<void> {
  * - opens the given page, or the notes again if the user cancels the action or it fails
  */
 export async function signOut(page: string): Promise<void> {
-  await closeWorkspace();
+  await closeStorage();
   const texts = getTexts();
   const isConfirmed =
     (await sendAll()) ||

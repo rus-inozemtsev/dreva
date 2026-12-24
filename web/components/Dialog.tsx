@@ -7,6 +7,8 @@ import { type KeyboardEvent, type ReactNode, useEffect, useRef } from "react";
 interface DialogProps {
   title: string;
   isWide?: boolean;
+  /** True if the title receives the focus when the dialog opens. */
+  focusesTitle?: boolean;
   onClose: () => void;
   children: ReactNode;
 }
@@ -23,7 +25,13 @@ function moveBetweenButtons(event: KeyboardEvent<HTMLElement>): void {
 }
 
 /** Modal dialog that closes with Escape. */
-export function Dialog({ title, isWide, onClose, children }: DialogProps) {
+export function Dialog({
+  title,
+  isWide,
+  focusesTitle,
+  onClose,
+  children,
+}: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -43,7 +51,12 @@ export function Dialog({ title, isWide, onClose, children }: DialogProps) {
       onKeyDown={moveBetweenButtons}
       className={`ui-dialog ${isWide ? "ui-dialog-wide" : ""}`}
     >
-      <h2 className="ui-dialog-title">{title}</h2>
+      <h2
+        tabIndex={focusesTitle ? -1 : undefined}
+        className="ui-dialog-title outline-none"
+      >
+        {title}
+      </h2>
       {children}
     </dialog>
   );

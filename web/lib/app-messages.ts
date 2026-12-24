@@ -1,6 +1,6 @@
 import type { Relation } from "@/lib/conditions";
 import type { Locale } from "@/lib/locales";
-import type { ShortcutName } from "@/lib/shortcuts";
+import type { WebShortcutName } from "@/lib/shortcuts";
 
 /** Keys that work inside lists, forms and tables. */
 type ExtraKey =
@@ -150,7 +150,7 @@ export interface AppMessages {
   deleteTitle: string;
   deleteText: string;
   done: string;
-  shortcuts: Record<ShortcutName | ExtraKey, string>;
+  shortcuts: Record<WebShortcutName | ExtraKey, string>;
   relations: Record<Relation, string>;
   fileProperties: Record<string, string>;
 }

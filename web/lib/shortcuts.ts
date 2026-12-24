@@ -2,8 +2,9 @@
  * @see https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/code
  */
 
-/** Modifier keys: Command on a Mac and Control on other systems, Control with Option (Alt), Shift, or none. */
-export type Modifiers = "command" | "control-option" | "shift" | "none";
+/** Modifier keys: Command on a Mac and Control on other systems, alone or with Shift, Control with Option (Alt), Shift, or none. */
+export type Modifiers =
+  "command" | "shift-command" | "control-option" | "shift" | "none";
 
 /** Key combination. */
 interface Combination {
@@ -21,8 +22,8 @@ export interface Shortcut {
   isTextCommand?: boolean;
 }
 
-/** Key combinations of the notes page. */
-export const SHORTCUTS = {
+/** Key combinations of the notes in the browser. */
+const WEB_SHORTCUTS = {
   search: {
     combinations: [
       { code: "KeyK", key: "K", modifiers: "command" },
@@ -108,12 +109,63 @@ export const SHORTCUTS = {
   },
 } as const satisfies Record<string, Shortcut>;
 
+/** Key combinations that only the Mac app has, and those that differ there from the browser. */
+const MAC_SHORTCUTS = {
+  newNote: {
+    combinations: [
+      { code: "KeyN", key: "N", modifiers: "command" },
+      { code: "KeyN", key: "N", modifiers: "none" },
+    ],
+  },
+  reveal: {
+    combinations: [{ code: "KeyO", key: "O", modifiers: "control-option" }],
+  },
+  openDefaultFolder: {
+    combinations: [{ code: "KeyD", key: "D", modifiers: "command" }],
+  },
+  upload: {
+    combinations: [{ code: "KeyU", key: "U", modifiers: "control-option" }],
+  },
+  settings: {
+    combinations: [{ code: "Comma", key: ",", modifiers: "command" }],
+  },
+  account: {
+    combinations: [{ code: "KeyL", key: "L", modifiers: "shift-command" }],
+  },
+  update: {
+    combinations: [
+      { code: "KeyU", key: "U", modifiers: "command" },
+      { code: "KeyV", modifiers: "control-option" },
+    ],
+  },
+  site: {
+    combinations: [{ code: "KeyO", key: "O", modifiers: "shift-command" }],
+  },
+} as const satisfies Record<string, Shortcut>;
+
+/** Action that has a key combination in the browser. */
+export type WebShortcutName = keyof typeof WEB_SHORTCUTS;
+
 /** Action that has a key combination. */
-export type ShortcutName = keyof typeof SHORTCUTS;
+export type ShortcutName = WebShortcutName | keyof typeof MAC_SHORTCUTS;
+
+/** Key combinations of the page. */
+let shortcuts: Partial<Record<ShortcutName, Shortcut>> = WEB_SHORTCUTS;
+
+/** Replaces the key combinations of the browser with those of the Mac app. */
+export function takeMacShortcuts(): void {
+  shortcuts = { ...WEB_SHORTCUTS, ...MAC_SHORTCUTS };
+}
+
+/** Returns the key combinations of an action. */
+export function shortcutOf(name: ShortcutName): Shortcut | undefined {
+  return shortcuts[name];
+}
 
 /** Signs of the modifier keys. A key with Shift is named by its character. */
 const SIGNS: Record<Modifiers, string> = {
   command: "⌘",
+  "shift-command": "⇧⌘",
   "control-option": "⌃⌥",
   shift: "",
   none: "",
@@ -121,7 +173,7 @@ const SIGNS: Record<Modifiers, string> = {
 
 /** Returns the key combinations of an action with the signs of macOS. */
 export function listKeys(name: ShortcutName): string[] {
-  const { combinations }: Shortcut = SHORTCUTS[name];
+  const { combinations = [] } = shortcutOf(name) ?? {};
   return combinations.flatMap(({ key, modifiers }) =>
     key ? [`${SIGNS[modifiers]}${key}`] : [],
   );

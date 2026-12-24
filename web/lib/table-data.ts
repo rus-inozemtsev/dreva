@@ -8,10 +8,10 @@ import {
   parseColumn,
 } from "@/lib/expressions";
 import { type PropertyValue, setProperty } from "@/lib/front-matter";
+import type { NoteFiles } from "@/lib/note-files";
 import type { NoteStore } from "@/lib/note-store";
 import { fileName } from "@/lib/paths";
-import { describeTime } from "@/lib/sync-text";
-import type { Vault } from "@/lib/vault/vault";
+import { describeTime } from "@/lib/time";
 
 /** Property that occurs in the notes. */
 export interface KnownProperty {
@@ -98,7 +98,7 @@ export function listProperties(known: KnownProperty[]): Property[] {
 
 /** Loads the notes of a table. Columns with formulas get no values. */
 export async function loadRows(
-  vault: Vault,
+  files: NoteFiles,
   filter: Filter,
   sort: SortKey[],
   columns: Property[],
@@ -106,7 +106,7 @@ export async function loadRows(
 ): Promise<TableRows> {
   const isKnown = ({ scope }: Property) => scope !== "formula";
   const requested = columns.filter(isKnown);
-  const { rows, total } = await vault.query({
+  const { rows, total } = await files.query({
     filter,
     sort: sort.filter(({ property }) => isKnown(property)),
     columns: requested,

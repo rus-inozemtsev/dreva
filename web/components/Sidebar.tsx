@@ -1,36 +1,24 @@
-import { ActionButton } from "@/components/ActionButton";
 import { CreateButton } from "@/components/CreateButton";
+import { CreateTools } from "@/components/CreateTools";
 import { EmptyList } from "@/components/EmptyList";
 import { EmptyState } from "@/components/EmptyState";
 import { FolderTools } from "@/components/FolderTools";
 import { Icon } from "@/components/Icon";
-import { Keys } from "@/components/Keys";
 import { ListArea } from "@/components/ListArea";
-import { ListButton } from "@/components/ListButton";
 import { PlaceName } from "@/components/PlaceName";
-import { SearchField } from "@/components/SearchField";
+import { SearchBox } from "@/components/SearchBox";
+import { SidebarFooter } from "@/components/SidebarFooter";
 import { StorageState } from "@/components/StorageState";
 import type { AppMessages } from "@/lib/app-messages";
 import { PLACE_MENU } from "@/lib/element-ids";
 import { SIGN_IN_PATH } from "@/lib/locales";
-import { HINT, LINK_BUTTON } from "@/lib/styles";
+import { LINK_BUTTON } from "@/lib/styles";
 
 /** Panel with the search, the folders and the notes. On a narrow screen it takes the whole width. */
 export function Sidebar({ texts }: { texts: AppMessages }) {
   const search = (
     <div className="flex gap-2 pt-3">
-      <div className="relative min-w-0 flex-1">
-        <SearchField label={texts.search} />
-        <Icon
-          name="search"
-          className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-muted"
-        />
-        <Keys
-          className={`pointer-events-none absolute top-1/2 right-2 hidden -translate-y-1/2 text-muted peer-placeholder-shown:md:block peer-focus:hidden! ${HINT}`}
-        >
-          /
-        </Keys>
-      </div>
+      <SearchBox label={texts.search} />
       <CreateButton
         aria-label={texts.newNote}
         title={texts.newNote}
@@ -55,18 +43,7 @@ export function Sidebar({ texts }: { texts: AppMessages }) {
           <Icon name="expand" />
         </button>
         <span className="flex-1" />
-        <ListButton
-          action="createFolder"
-          icon="newFolder"
-          label={texts.newFolder}
-          shortcut="newFolder"
-        />
-        <ListButton
-          action="createTable"
-          icon="table"
-          label={texts.newTable}
-          shortcut="newTable"
-        />
+        <CreateTools texts={texts} />
       </div>
       <FolderTools />
       <EmptyList>
@@ -90,23 +67,7 @@ export function Sidebar({ texts }: { texts: AppMessages }) {
           }
         />
       </div>
-      <div className="flex flex-col border-t border-line p-2 max-md:hidden">
-        <ActionButton
-          action="openShortcuts"
-          className="ui-button ui-button-quiet justify-start"
-        >
-          <Icon name="keys" />
-          {texts.keyboard}
-          <Keys className={`ml-auto ${HINT}`}>?</Keys>
-        </ActionButton>
-        <ActionButton
-          action="openSettings"
-          className="ui-button ui-button-quiet justify-start"
-        >
-          <Icon name="settings" />
-          {texts.settings}
-        </ActionButton>
-      </div>
+      <SidebarFooter texts={texts} className="max-md:hidden" />
     </aside>
   );
 }

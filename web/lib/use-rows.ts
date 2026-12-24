@@ -25,12 +25,12 @@ interface Rows {
 
 /** Loads the notes of a view and the properties that occur in all notes. */
 async function load(base: BaseFile, view: View, limit: number) {
-  const { vault } = currentNotes();
+  const { files } = currentNotes();
   const sort = view.group ? [view.group, ...view.sort] : view.sort;
   const count = Math.min(limit, view.limit ?? limit);
   const [rows, known] = await Promise.all([
-    loadRows(vault, viewFilter(base, view), sort, view.columns, count),
-    vault.listProperties(),
+    loadRows(files, viewFilter(base, view), sort, view.columns, count),
+    files.listProperties(),
   ]);
   return { rows, known };
 }

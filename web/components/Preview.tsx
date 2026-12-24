@@ -35,7 +35,7 @@ export function Preview({ path, text, contents }: PreviewProps) {
   };
 
   return (
-    <div className="markdown">
+    <div className="markdown select-text">
       <Markdown
         remarkPlugins={[remarkGfm, remarkWikiLinks]}
         components={{

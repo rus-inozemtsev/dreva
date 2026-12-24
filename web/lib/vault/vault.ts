@@ -28,6 +28,7 @@ import {
   readNoteData,
   type TableQuery,
 } from "@/lib/vault/note-index";
+import type { NoteFiles } from "@/lib/note-files";
 import type {
   FileContent,
   Listing,
@@ -45,6 +46,9 @@ const RESERVED = /[[\]|#^/\\:\p{Cc}]/u;
 
 /** Name of a picture that notes can show. */
 const PICTURE = /\.(?:png|jpe?g|gif|webp|svg|avif|heic)$/i;
+
+/** Types of the pictures whose contents do not reveal their type to the browser. */
+const PICTURE_TYPES: Record<string, string> = { svg: "image/svg+xml" };
 
 /** Returns true if a file is a picture that notes can show. */
 export function isPicture(path: string): boolean {
@@ -130,7 +134,7 @@ function buildExcerpt(text: string, words: string[]): string {
 }
 
 /** Notes, tables and pictures of one storage. */
-export class Vault {
+export class Vault implements NoteFiles {
   readonly storage: Storage;
   #notes = new Map<string, CachedNote>();
   #listing: Promise<Listing> | null = null;
@@ -289,6 +293,15 @@ export class Vault {
       ? content.replaceAll("\n", "\r\n")
       : content;
     return this.replaceExact(path, text, version);
+  }
+
+  /** Returns the address of a picture in the memory of the page. The page releases it when the picture is not shown. */
+  async pictureUrl(path: string): Promise<string> {
+    const extension = path.split(".").at(-1)?.toLowerCase() ?? "";
+    const blob = await this.storage.readBlob(path);
+    return URL.createObjectURL(
+      new Blob([blob], { type: PICTURE_TYPES[extension] }),
+    );
   }
 
   /** Creates a file with the given path. Fails if the path is taken. */

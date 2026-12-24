@@ -3,6 +3,7 @@
  * @see https://developer.mozilla.org/en-US/docs/Web/API/FileSystemHandle/isSameEntry
  * @see https://developer.mozilla.org/en-US/docs/Web/API/FileSystemHandle/requestPermission
  */
+import { createStore } from "@/lib/store";
 import { BrowserStorage } from "@/lib/vault/browser-storage";
 import { ask, transact } from "@/lib/vault/database";
 import { FolderStorage } from "@/lib/vault/folder-storage";
@@ -26,6 +27,9 @@ export interface Place {
   /** False if the user has not turned the synchronization on. */
   isSynced: boolean;
 }
+
+/** Open storage. */
+export const openPlace = createStore<Place | null>(null);
 
 /** Returns a known place. */
 async function findPlace(id: string): Promise<Place | undefined> {

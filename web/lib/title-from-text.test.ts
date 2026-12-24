@@ -2,7 +2,7 @@
  * @see https://bun.sh/docs/test/writing
  */
 import { expect, test } from "bun:test";
-import { titleFromText } from "@/lib/note-naming";
+import { titleFromText } from "@/lib/title-from-text";
 
 test("takes the title from the first line with text", () => {
   expect(titleFromText("\n## What to **buy**?\n\nMilk")).toBe("What to buy");
