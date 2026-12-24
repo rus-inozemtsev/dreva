@@ -20,7 +20,7 @@ const LINK =
 /**
  * Footer of the website in one language.
  *
- * - shows the title of the product with a link to the home page
+ * - shows the short title of the product with a link to the home page
  * - shows links to the Mac app, to the legal pages and to the GitHub account
  * - shows the years of the product
  */
@@ -30,7 +30,7 @@ export function Footer({ locale }: { locale: Locale }) {
     <footer className="flex flex-col gap-4 text-base text-muted lg:flex-row lg:flex-wrap lg:justify-between lg:gap-x-5">
       <p>
         <Link href={localePath(locale)} className={LINK}>
-          {messages[locale].title}
+          {messages[locale].shortTitle}
         </Link>
       </p>
       <div className="flex flex-col gap-4 whitespace-nowrap lg:flex-row lg:gap-5">

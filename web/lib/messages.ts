@@ -58,6 +58,8 @@ interface WorkspaceMessages {
 /** Texts of the website in one language. */
 export interface Messages {
   title: string;
+  /** Title for the footer. */
+  shortTitle: string;
   description: string;
   headline: string;
   lead: string;
@@ -78,6 +80,7 @@ export interface Messages {
 export const messages: Record<Locale, Messages> = {
   be: {
     title: "Dreva — ваша персанальная база ведаў",
+    shortTitle: "Dreva — база ведаў",
     description:
       "Нататкі ў Markdown у папцы на вашым камп’ютары: як Obsidian, з папкамі, пошукам і спасылкамі. Без інтэрнэту і акаўнта.",
     headline: "Ваша персанальная база ведаў, як\u00a0Obsidian",
@@ -196,6 +199,7 @@ export const messages: Record<Locale, Messages> = {
   },
   ru: {
     title: "Dreva — ваша персональная база знаний",
+    shortTitle: "Dreva — база знаний",
     description:
       "Заметки в Markdown в папке на вашем компьютере: как Obsidian, с папками, поиском и ссылками. Без интернета и аккаунта.",
     headline: "Ваша персональная база знаний, как\u00a0Obsidian",
@@ -314,6 +318,7 @@ export const messages: Record<Locale, Messages> = {
   },
   en: {
     title: "Dreva — your personal knowledge base",
+    shortTitle: "Dreva — knowledge base",
     description:
       "Markdown notes in a folder on your computer: like Obsidian, with folders, search and links. No internet or account needed.",
     headline: "Your personal knowledge base, like\u00a0Obsidian",
