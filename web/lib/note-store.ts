@@ -42,9 +42,17 @@ export class NoteStore {
       await session.save();
       if (!session.isDirty) {
         session.stop();
-        this.#sessions.delete(session.getSnapshot().path);
+        this.#forget(session);
       }
     });
+  }
+
+  /** Removes a note from the open ones if its path does not belong to another session. */
+  #forget(session: NoteSession): void {
+    const { path } = session.getSnapshot();
+    if (this.#sessions.get(path) === session) {
+      this.#sessions.delete(path);
+    }
   }
 
   /** Returns true if a note has a text that is not saved. */
@@ -79,6 +87,14 @@ export class NoteStore {
       session.stop();
     }
     this.#sessions.clear();
+  }
+
+  /** Runs an operation after which the files are not available and forgets all notes. If it fails, the notes stay. */
+  release(task: () => Promise<void>): Promise<void> {
+    return this.#enqueue(async () => {
+      await task();
+      this.forgetAll();
+    });
   }
 
   /** Saves the notes inside an item. Fails if one of them cannot be saved. */
@@ -127,7 +143,8 @@ export class NoteStore {
    *
    * - saves all notes, because the links in them can change
    * - returns null if the note cannot be saved
-   * - moves the file, keeps the text that is typed during the move and returns the new path
+   * - moves the file and keeps the text that is typed during the move
+   * - gives the new path also to the session that has opened the file again and returns the path
    */
   rename(session: NoteSession, title: string): Promise<string | null> {
     return this.#enqueue(async () => {
@@ -139,9 +156,11 @@ export class NoteStore {
         return null;
       }
       const next = await this.files.rename(path, title);
-      if (this.#sessions.get(path) === session) {
+      const opened = this.#sessions.get(path);
+      if (opened) {
         this.#sessions.delete(path);
-        this.#sessions.set(next, session);
+        this.#sessions.set(next, opened);
+        opened.update({ path: next });
       }
       session.update({ path: next });
       for (const item of this.#sessions.values()) {
@@ -158,7 +177,7 @@ export class NoteStore {
       await this.files.remove(path);
       for (const session of inside) {
         session.stop();
-        this.#sessions.delete(session.getSnapshot().path);
+        this.#forget(session);
       }
     });
   }

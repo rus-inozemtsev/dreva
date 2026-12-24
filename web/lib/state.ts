@@ -3,7 +3,7 @@ import { createStore } from "@/lib/store";
 import type { Contents, Folder } from "@/lib/types";
 
 /** Message over the notes. */
-interface Notice {
+export interface Notice {
   text: string;
   isError?: boolean;
 }

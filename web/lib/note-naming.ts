@@ -54,7 +54,7 @@ async function applyName(session: NoteSession): Promise<void> {
   if (stage.get() !== "ready" || currentNotes() !== notes) {
     return;
   }
-  if (openFile.get()?.session === session) {
+  if (openFile.get()?.path === path) {
     moveOpenFile(next);
   }
   await refresh();

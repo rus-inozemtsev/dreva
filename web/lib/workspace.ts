@@ -54,6 +54,11 @@ function currentWorkspace(): Workspace {
   return workspace;
 }
 
+/** Returns the open notes, or null if no storage is open. */
+export function openNotes(): NoteStore | null {
+  return workspace?.notes ?? null;
+}
+
 /** Returns the open notes. */
 export function currentNotes(): NoteStore {
   return currentWorkspace().notes;
@@ -201,6 +206,7 @@ export function setWorkspace(next: Workspace): void {
  *
  * - finishes the deletion that can be undone and saves the notes
  * - runs the given action before the notes are forgotten
+ * - keeps the storage open if the action fails
  */
 export async function leaveWorkspace(
   onSaved?: () => Promise<void>,
@@ -210,10 +216,15 @@ export async function leaveWorkspace(
   }
   const { notes } = workspace;
   stage.set("loading");
-  await finishRemoval();
-  await notes.saveAll();
-  clearTimeout(refreshTimer);
-  await onSaved?.();
+  try {
+    await finishRemoval();
+    await notes.saveAll();
+    clearTimeout(refreshTimer);
+    await onSaved?.();
+  } catch (error) {
+    stage.set("ready");
+    throw error;
+  }
   notes.forgetAll();
   workspace = null;
   openFile.set(null);
