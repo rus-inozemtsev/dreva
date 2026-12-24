@@ -13,19 +13,6 @@ export function findLinks(content: string): string[] {
   return [...new Set(titles.filter(Boolean))];
 }
 
-/**
- * Replaces a title in the links of a text.
- *
- * - compares the titles without regard to case
- * - keeps the headings and the texts of the links
- */
-export function renameLinks(content: string, from: string, to: string): string {
-  const target = from.toLowerCase();
-  return content.replace(LINK, (link, title: string, rest: string) =>
-    title.trim().toLowerCase() === target ? `[[${to}${rest}]]` : link,
-  );
-}
-
 /** Checks that a title can be used in a link. */
 export function isValidTitle(title: string): boolean {
   return title.trim() !== "" && title.search(RESERVED) === -1;

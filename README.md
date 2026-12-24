@@ -21,21 +21,12 @@ Accounts belong to [plotno-auth](https://github.com/rus-inozemtsev/plotno-auth).
 
 ## API
 
-| Request                    | Action                                                                                                                        |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `GET /api/me`              | Identifier, name, email and language of the user                                                                              |
-| `POST /api/language`       | Changes the language of the account: `language`                                                                               |
-| `POST /api/sign-out`       | Ends the session on all sites of `*.plotno.by`                                                                                |
-| `GET /api/folders`         | All folders of the user                                                                                                       |
-| `POST /api/folders`        | Creates a folder: `name`, `parentId`                                                                                          |
-| `PATCH /api/folders/:id`   | Renames or moves a folder                                                                                                     |
-| `DELETE /api/folders/:id`  | Deletes a folder. Its contents move one level up                                                                              |
-| `GET /api/notes`           | All notes of the user without their contents                                                                                  |
-| `GET /api/notes/search?q=` | Notes that contain all words of the query, with excerpts                                                                      |
-| `GET /api/notes/:id`       | A note with its content and the notes that link to it                                                                         |
-| `POST /api/notes`          | Creates a note: `title`, `content`, `folderId`. Without a title, takes it from the first line. Adds a number to a taken title |
-| `PATCH /api/notes/:id`     | Changes the title, the folder or the content. A new title is also written to the links in other notes                         |
-| `DELETE /api/notes/:id`    | Deletes a note                                                                                                                |
+| Request              | Action                                                                                                                                                                                       |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/me`        | Identifier, name, email and language of the user                                                                                                                                             |
+| `POST /api/language` | Changes the language of the account: `language`                                                                                                                                              |
+| `POST /api/sign-out` | Ends the session on all sites of `*.plotno.by`                                                                                                                                               |
+| `POST /api/notes`    | Creates a note at the top of the tree: `title`, `content`. Without a title, takes it from the first line. Adds a number to a taken title. The Mac app calls it to copy a note to the account |
 
 | Request of the synchronization        | Action                                                                           |
 | ------------------------------------- | -------------------------------------------------------------------------------- |
