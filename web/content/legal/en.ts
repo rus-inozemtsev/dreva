@@ -12,7 +12,7 @@ Dreva has no ads and no analytics. Without an account your notes stay with you: 
 
 ## Account
 
-You sign in through auth.plotno.by. The account is shared by all plotno services. It stores:
+You sign in through auth.plotno.by. The account is shared by all Plotno services. It stores:
 
 - your name and email address
 - your password as a hash, not as text
@@ -71,9 +71,11 @@ These terms cover the Dreva site, its server and the Mac app. By using them, you
 
 ## The service
 
-Dreva is free. The source code of [the service](https://github.com/rus-inozemtsev/dreva) and of [the app](https://github.com/rus-inozemtsev/dreva-desktop) is open under the [PolyForm Strict 1.0.0 license](https://polyformproject.org/licenses/strict/1.0.0) with [additional permissions](https://github.com/rus-inozemtsev/dreva/blob/main/ADDITIONAL-PERMISSIONS.md).
+All features of Dreva are free. A Plotno account includes 500 MB of storage for all products together, and you can get more space with a [plan](https://plotno.by/pricing).
 
-The site and the Mac app work without an account. You need a plotno account to sync the notes. Keep your password to yourself: everyone who knows it can open your notes.
+The source code of [the service](https://github.com/rus-inozemtsev/dreva) and of [the app](https://github.com/rus-inozemtsev/dreva-desktop) is open under the [PolyForm Strict 1.0.0 license](https://polyformproject.org/licenses/strict/1.0.0) with [additional permissions](https://github.com/rus-inozemtsev/dreva/blob/main/ADDITIONAL-PERMISSIONS.md).
+
+The site and the Mac app work without an account. You need a Plotno account to sync the notes. Keep your password to yourself: everyone who knows it can open your notes.
 
 ## Your notes
 

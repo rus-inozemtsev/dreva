@@ -12,7 +12,7 @@ export const ru: LegalDocuments = {
 
 ## Аккаунт
 
-Вход работает через auth.plotno.by. Аккаунт общий для всех сервисов plotno. В нём хранятся:
+Вход работает через auth.plotno.by. Аккаунт общий для всех сервисов Plotno. В нём хранятся:
 
 - ваше имя и адрес почты
 - пароль в виде хеша, а не текста
@@ -71,9 +71,11 @@ export const ru: LegalDocuments = {
 
 ## Сервис
 
-Dreva бесплатная. Исходный код [сервиса](https://github.com/rus-inozemtsev/dreva) и [приложения](https://github.com/rus-inozemtsev/dreva-desktop) открыт по [лицензии PolyForm Strict 1.0.0](https://polyformproject.org/licenses/strict/1.0.0) с [дополнительными разрешениями](https://github.com/rus-inozemtsev/dreva/blob/main/ADDITIONAL-PERMISSIONS.md).
+Все функции Dreva бесплатные. В аккаунте Plotno есть 500 МБ хранилища на все продукты вместе, больше места можно получить по [тарифу](https://plotno.by/ru/pricing).
 
-Сайт и приложение для Mac работают без аккаунта. Аккаунт plotno нужен, чтобы синхронизировать заметки. Никому не сообщайте пароль: любой, кто его знает, может открыть ваши заметки.
+Исходный код [сервиса](https://github.com/rus-inozemtsev/dreva) и [приложения](https://github.com/rus-inozemtsev/dreva-desktop) открыт по [лицензии PolyForm Strict 1.0.0](https://polyformproject.org/licenses/strict/1.0.0) с [дополнительными разрешениями](https://github.com/rus-inozemtsev/dreva/blob/main/ADDITIONAL-PERMISSIONS.md).
+
+Сайт и приложение для Mac работают без аккаунта. Аккаунт Plotno нужен, чтобы синхронизировать заметки. Никому не сообщайте пароль: любой, кто его знает, может открыть ваши заметки.
 
 ## Ваши заметки
 

@@ -12,7 +12,7 @@ export const be: LegalDocuments = {
 
 ## Акаўнт
 
-Уваход працуе праз auth.plotno.by. Акаўнт агульны для ўсіх сэрвісаў plotno. У ім захоўваюцца:
+Уваход працуе праз auth.plotno.by. Акаўнт агульны для ўсіх сэрвісаў Plotno. У ім захоўваюцца:
 
 - ваша імя і адрас пошты
 - пароль у выглядзе хэша, а не тэксту
@@ -71,9 +71,11 @@ export const be: LegalDocuments = {
 
 ## Сэрвіс
 
-Dreva бясплатная. Зыходны код [сэрвісу](https://github.com/rus-inozemtsev/dreva) і [праграмы](https://github.com/rus-inozemtsev/dreva-desktop) адкрыты паводле [ліцэнзіі PolyForm Strict 1.0.0](https://polyformproject.org/licenses/strict/1.0.0) з [дадатковымі дазволамі](https://github.com/rus-inozemtsev/dreva/blob/main/ADDITIONAL-PERMISSIONS.md).
+Усе функцыі Dreva бясплатныя. У акаўнце Plotno ёсць 500 МБ сховішча на ўсе прадукты разам, больш месца можна атрымаць паводле [тарыфу](https://plotno.by/be/pricing).
 
-Сайт і праграма для Mac працуюць без акаўнта. Акаўнт plotno патрэбны, каб сінхранізаваць нататкі. Нікому не паведамляйце пароль: любы, хто яго ведае, можа адкрыць вашы нататкі.
+Зыходны код [сэрвісу](https://github.com/rus-inozemtsev/dreva) і [праграмы](https://github.com/rus-inozemtsev/dreva-desktop) адкрыты паводле [ліцэнзіі PolyForm Strict 1.0.0](https://polyformproject.org/licenses/strict/1.0.0) з [дадатковымі дазволамі](https://github.com/rus-inozemtsev/dreva/blob/main/ADDITIONAL-PERMISSIONS.md).
+
+Сайт і праграма для Mac працуюць без акаўнта. Акаўнт Plotno патрэбны, каб сінхранізаваць нататкі. Нікому не паведамляйце пароль: любы, хто яго ведае, можа адкрыць вашы нататкі.
 
 ## Вашы нататкі
 

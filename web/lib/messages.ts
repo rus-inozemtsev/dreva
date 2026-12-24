@@ -67,7 +67,7 @@ export const messages: Record<Locale, Messages> = {
       {
         illustration: "devices",
         title: "Бясплатная сінхранізацыя",
-        text: "Увайдзіце, і нататкі з браўзера і з Mac будуць аднолькавыя на ўсіх прыладах. Калі змяніць нататку ў двух месцах, застануцца абедзве.",
+        text: "Увайдзіце, і нататкі з браўзера і з Mac будуць аднолькавыя на ўсіх прыладах. Калі змяніць нататку ў двух месцах, застануцца абедзве. Бясплатна 500 МБ на ўсе прадукты Plotno. Малюнкі пакуль не сінхранізуюцца.",
       },
       {
         illustration: "links",
@@ -87,7 +87,7 @@ export const messages: Record<Locale, Messages> = {
     ],
     cookies: {
       title: "Паведамленне пра cookie",
-      text: "Мы не ставім cookie для рэкламы і аналітыкі. Калі вы ўвойдзеце, браўзер захавае cookie ўваходу, а яшчэ запомніць, што вы закрылі гэта паведамленне.",
+      text: "Захоўваем толькі патрэбныя cookie, без рэкламы і аналітыкі.",
       more: "Падрабязней",
       close: "Зразумела",
     },
@@ -140,7 +140,7 @@ export const messages: Record<Locale, Messages> = {
       {
         illustration: "devices",
         title: "Бесплатная синхронизация",
-        text: "Войдите, и заметки из браузера и с Mac будут одинаковыми на всех устройствах. Если изменить заметку в двух местах, останутся обе.",
+        text: "Войдите, и заметки из браузера и с Mac будут одинаковыми на всех устройствах. Если изменить заметку в двух местах, останутся обе. Бесплатно 500 МБ на все продукты Plotno. Картинки пока не синхронизируются.",
       },
       {
         illustration: "links",
@@ -160,7 +160,7 @@ export const messages: Record<Locale, Messages> = {
     ],
     cookies: {
       title: "Сообщение о cookie",
-      text: "Мы не ставим cookie для рекламы и аналитики. Если вы войдёте, браузер сохранит cookie входа, а ещё запомнит, что вы закрыли это сообщение.",
+      text: "Храним только нужные cookie, без рекламы и аналитики.",
       more: "Подробнее",
       close: "Понятно",
     },
@@ -213,7 +213,7 @@ export const messages: Record<Locale, Messages> = {
       {
         illustration: "devices",
         title: "Free sync",
-        text: "Sign in, and your notes from the browser and the Mac are the same on all your devices. If you edit a note in two places, both versions stay.",
+        text: "Sign in, and your notes from the browser and the Mac are the same on all your devices. If you edit a note in two places, both versions stay. 500 MB for all Plotno products is free. Pictures are not synced yet.",
       },
       {
         illustration: "links",
@@ -233,7 +233,7 @@ export const messages: Record<Locale, Messages> = {
     ],
     cookies: {
       title: "Cookie notice",
-      text: "We do not set cookies for ads or analytics. If you sign in, your browser keeps a sign-in cookie. It also remembers that you closed this message.",
+      text: "We only keep the cookies we need, none for ads or analytics.",
       more: "Learn more",
       close: "Got it",
     },
