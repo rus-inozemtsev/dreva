@@ -88,6 +88,10 @@ function keepCarriageReturns(text: string): Extension {
     : [];
 }
 
+/** Returns the number of the line with the cursor. */
+const lineOf = ({ doc, selection }: EditorState) =>
+  doc.lineAt(selection.main.head).number;
+
 /** Properties of the editor. */
 interface EditorProps {
   initialText: string;
@@ -98,6 +102,8 @@ interface EditorProps {
   /** Titles that are suggested in links. */
   titles: string[];
   onChange: (text: string) => void;
+  /** Runs when the cursor moves to another line and when the editor loses the focus or closes. */
+  onLeaveLine: () => void;
 }
 
 /** Markdown editor that suggests titles after two opening brackets. */
@@ -108,10 +114,13 @@ export function Editor({
   takesFocus,
   titles,
   onChange,
+  onLeaveLine,
 }: EditorProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   const change = useEffectEvent((text: string) => onChange(text));
+
+  const leaveLine = useEffectEvent(() => onLeaveLine());
 
   const suggest = useEffectEvent(
     (context: CompletionContext): CompletionResult | null => {
@@ -167,6 +176,11 @@ export function Editor({
             if (update.docChanged) {
               change(update.state.doc.toString());
             }
+            const hasLeftLine =
+              lineOf(update.state) !== lineOf(update.startState);
+            if (hasLeftLine || (update.focusChanged && !update.view.hasFocus)) {
+              leaveLine();
+            }
           }),
           THEME,
         ],
@@ -183,7 +197,10 @@ export function Editor({
       return;
     }
     const view = create(ref.current);
-    return () => view.destroy();
+    return () => {
+      leaveLine();
+      view.destroy();
+    };
   }, []);
 
   return <div ref={ref} />;

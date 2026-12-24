@@ -4,6 +4,8 @@
 import { NEW_TABLE } from "@/lib/base-file";
 import type { DroppedItem } from "@/lib/drag";
 import { focusTreeItem, leaveTreeItem } from "@/lib/list-keys";
+import { finishNaming } from "@/lib/note-naming";
+import type { NoteSession } from "@/lib/note-session";
 import { revealItem } from "@/lib/open-folders";
 import {
   deriveTitle,
@@ -191,6 +193,12 @@ export async function removeItem(item: DroppedItem): Promise<void> {
   if (openPath) {
     await open(null, false);
   }
+}
+
+/** Deletes an open note after it has received its name. */
+export async function removeNote(session: NoteSession): Promise<void> {
+  await finishNaming();
+  await removeItem({ kind: "note", id: session.getSnapshot().path });
 }
 
 /** Saves the form of a folder: renames or moves the edited one, or creates a new one. */

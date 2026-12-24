@@ -122,6 +122,35 @@ export class NoteStore {
     });
   }
 
+  /**
+   * Gives an open note another title and updates the links to it.
+   *
+   * - saves all notes, because the links in them can change
+   * - returns null if the note cannot be saved
+   * - moves the file, keeps the text that is typed during the move and returns the new path
+   */
+  rename(session: NoteSession, title: string): Promise<string | null> {
+    return this.#enqueue(async () => {
+      for (const item of this.#sessions.values()) {
+        await item.save();
+      }
+      const { path, state } = session.getSnapshot();
+      if (state !== "saved" && state !== "saving") {
+        return null;
+      }
+      const next = await this.vault.rename(path, title);
+      if (this.#sessions.get(path) === session) {
+        this.#sessions.delete(path);
+        this.#sessions.set(next, session);
+      }
+      session.update({ path: next });
+      for (const item of this.#sessions.values()) {
+        await item.check();
+      }
+      return next;
+    });
+  }
+
   /** Deletes a note or a folder and forgets the notes inside it. */
   remove(path: string): Promise<void> {
     return this.#enqueue(async () => {

@@ -37,8 +37,8 @@ export const DANGER_BUTTON = `bg-danger! hover:bg-danger/85! ${ACTION_BUTTON}`;
 export const LINK_BUTTON =
   "rounded-sm border-b border-foreground/25 text-sm outline-none hover:border-foreground focus-visible:ring-3 focus-visible:ring-foreground/30 pointer-coarse:min-h-touch";
 
-/** Styles of the name of a key next to an action. It is hidden on touch screens. */
-export const HINT = `${KEY} pointer-coarse:hidden`;
+/** Styles of the name of a key next to an action. It is hidden on touch and narrow screens. */
+export const HINT = `${KEY} max-md:hidden pointer-coarse:hidden`;
 
 /** Styles of a menu over the page. */
 export const MENU =

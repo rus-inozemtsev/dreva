@@ -7,7 +7,7 @@ import { FileTitle } from "@/components/FileTitle";
 import { NoteChoices } from "@/components/NoteChoices";
 import { NoteText } from "@/components/NoteText";
 import { NoteToolbar } from "@/components/NoteToolbar";
-import { moveItem, removeItem } from "@/lib/note-actions";
+import { moveItem, removeNote } from "@/lib/note-actions";
 import type { NoteSession } from "@/lib/note-session";
 import { isEditing } from "@/lib/state";
 import { errorText, useTexts } from "@/lib/texts";
@@ -55,7 +55,7 @@ export function NoteView({ session, contents }: NoteViewProps) {
     },
     rename: () => titleRef.current?.select(),
     move: () => folderRef.current?.focus(),
-    remove: () => void removeItem({ kind: "note", id: path }),
+    remove: () => void removeNote(session),
     downloadNote: () => void run(() => downloadFile(path)),
   });
 
@@ -63,6 +63,7 @@ export function NoteView({ session, contents }: NoteViewProps) {
     <article className="flex min-w-0 flex-col gap-4">
       <NoteToolbar
         folderRef={folderRef}
+        session={session}
         path={path}
         state={state}
         folders={contents.folders}

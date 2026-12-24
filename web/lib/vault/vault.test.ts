@@ -36,6 +36,15 @@ for (const [name, open] of STORAGES) {
       vault = new Vault(storage);
     });
 
+    test("renames a note, keeps the links to it and numbers a taken name", async () => {
+      await put("New note 2.md", "Milk");
+      await put("Milk.md", "taken");
+      await put("Plan.md", "See [[New note 2]].");
+      expect(await vault.rename("New note 2.md", "Milk")).toBe("Milk 2.md");
+      expect(await get("Plan.md")).toBe("See [[Milk 2]].");
+      expect(await vault.rename("Milk 2.md", "Milk")).toBe("Milk 2.md");
+    });
+
     test("lists notes, tables and pictures", async () => {
       for (const path of ["b.md", "A.MD", "x/c.md", "x/p.PNG", "x/t.txt"]) {
         await put(path, "");

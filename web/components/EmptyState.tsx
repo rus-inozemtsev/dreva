@@ -19,7 +19,7 @@ export function EmptyState({ text, texts }: EmptyStateProps) {
       <p className="text-pretty">{text}</p>
       <ActionButton action="createNote" className={ACTION_BUTTON}>
         {texts.newNote}
-        <Keys className="font-sans text-xs font-normal opacity-70 pointer-coarse:hidden">
+        <Keys className="font-sans text-xs font-normal opacity-70 max-md:hidden pointer-coarse:hidden">
           N
         </Keys>
       </ActionButton>

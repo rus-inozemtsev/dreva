@@ -1,8 +1,8 @@
 import type { Ref } from "react";
 import { FolderPicker } from "@/components/FolderPicker";
 import { ToolButton } from "@/components/ToolButton";
-import { removeItem } from "@/lib/note-actions";
-import type { NoteSnapshot } from "@/lib/note-session";
+import { removeNote } from "@/lib/note-actions";
+import type { NoteSession, NoteSnapshot } from "@/lib/note-session";
 import { isEditing } from "@/lib/state";
 import { useStore } from "@/lib/store";
 import { useTexts } from "@/lib/texts";
@@ -13,6 +13,7 @@ import { run } from "@/lib/workspace";
 /** Properties of the toolbar. */
 interface NoteToolbarProps {
   folderRef: Ref<HTMLSelectElement>;
+  session: NoteSession;
   path: string;
   state: NoteSnapshot["state"];
   folders: Folder[];
@@ -22,6 +23,7 @@ interface NoteToolbarProps {
 /** Folder and state of the open note with the buttons that change it. */
 export function NoteToolbar({
   folderRef,
+  session,
   path,
   state,
   folders,
@@ -69,7 +71,7 @@ export function NoteToolbar({
         icon="trash"
         label={texts.remove}
         shortcut="remove"
-        onClick={() => void removeItem({ kind: "note", id: path })}
+        onClick={() => void removeNote(session)}
       />
     </div>
   );

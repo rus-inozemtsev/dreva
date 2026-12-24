@@ -48,6 +48,7 @@ export class NoteSession {
   #enqueue: Enqueue;
   #snapshot: NoteSnapshot;
   #listeners = new Set<() => void>();
+  #wasEdited = false;
   #timer: ReturnType<typeof setTimeout> | undefined;
 
   constructor(vault: Vault, enqueue: Enqueue, path: string, file: NoteFile) {
@@ -78,11 +79,17 @@ export class NoteSession {
     return this.#snapshot.draft !== this.#snapshot.file.content;
   }
 
+  /** Returns true if the user has changed the text since the note was opened. */
+  get wasEdited(): boolean {
+    return this.#wasEdited;
+  }
+
   /** Replaces the text and saves it after a pause. */
   edit(draft: string): void {
     if (draft === this.#snapshot.draft) {
       return;
     }
+    this.#wasEdited = true;
     const { state } = this.#snapshot;
     const isBlocked = state === "conflict" || state === "missing";
     this.update({ draft, state: isBlocked ? state : "saving" });

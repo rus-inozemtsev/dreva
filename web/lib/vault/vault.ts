@@ -2,7 +2,14 @@
  * @see https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map
  */
 import { AppError, codeOf } from "@/lib/app-error";
-import { fileName, folderOf, isTable, joinPath, movedPath } from "@/lib/paths";
+import {
+  fileName,
+  folderOf,
+  isTable,
+  joinPath,
+  movedPath,
+  withTitle,
+} from "@/lib/paths";
 import type { KnownProperty, TableRows } from "@/lib/table-data";
 import type { Contents, FoundNote } from "@/lib/types";
 import {
@@ -397,6 +404,17 @@ export class Vault {
           console.error("Failed to update the links of a note", error);
         }
       }
+    });
+  }
+
+  /** Changes the title of a note, updates the links to it and returns its path. Adds a number to a taken name. */
+  rename(path: string, title: string): Promise<string> {
+    return withNumber(async (number) => {
+      const target = numbered(withTitle(path, title), number);
+      if (target !== path) {
+        await this.move(path, target, true);
+      }
+      return target;
     });
   }
 

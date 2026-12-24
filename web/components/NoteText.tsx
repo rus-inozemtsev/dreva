@@ -3,6 +3,7 @@
  */
 import dynamic from "next/dynamic";
 import { loadEditor, loadPreview } from "@/lib/lazy-parts";
+import { nameNote } from "@/lib/note-naming";
 import type { NoteSession, NoteSnapshot } from "@/lib/note-session";
 import { findByLink, titleOf } from "@/lib/paths";
 import { isEditing } from "@/lib/state";
@@ -49,6 +50,7 @@ export function NoteText({ session, snapshot, contents }: NoteTextProps) {
       takesFocus={revision === 0}
       titles={listTargets(contents, path)}
       onChange={(text) => session.edit(text)}
+      onLeaveLine={() => nameNote(session)}
     />
   );
 }

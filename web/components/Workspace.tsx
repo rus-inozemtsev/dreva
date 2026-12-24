@@ -18,6 +18,7 @@ import { Question } from "@/components/Question";
 import { SettingsDialog } from "@/components/SettingsDialog";
 import { ShortcutsDialog } from "@/components/ShortcutsDialog";
 import { Sidebar } from "@/components/Sidebar";
+import { StudioLink } from "@/components/StudioLink";
 import { TextsProvider } from "@/components/TextsProvider";
 import { UpdateNotice } from "@/components/UpdateNotice";
 import { WorkStart } from "@/components/WorkStart";
@@ -41,9 +42,12 @@ export function Workspace({ locale, visitor }: WorkspaceProps) {
     <TextsProvider texts={texts}>
       <div className="group grid h-dvh grid-cols-[1fr_auto] grid-rows-[auto_1fr_auto] text-sm md:grid-cols-[var(--spacing-sidebar)_1fr] md:grid-rows-[auto_1fr]">
         <div className="flex h-[calc(var(--spacing-bar)+env(safe-area-inset-top))] items-center border-line pt-[env(safe-area-inset-top)] pl-[calc(env(safe-area-inset-left)+1rem)] max-md:border-b md:border-r md:bg-hover/40">
-          <a href={APP_PATH} className="max-md:file-open:hidden">
-            <Brand />
-          </a>
+          <span className="inline-flex items-center gap-2 max-md:file-open:hidden">
+            <a href={APP_PATH}>
+              <Brand />
+            </a>
+            <StudioLink locale={locale} />
+          </span>
           <BackButton label={texts.notes} />
         </div>
         <header className="flex items-center justify-end gap-3 border-b border-line pt-[env(safe-area-inset-top)] pr-[calc(env(safe-area-inset-right)+1rem)]">

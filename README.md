@@ -67,6 +67,7 @@ The addresses of the web app do not depend on the language. It takes the languag
 
 - **Storage.** The notes are in IndexedDB of the browser. Chrome and Edge can also open a folder of the computer. `web/lib/vault` gives both the same interface.
 - **Address of a note.** The path of the open note is after `#`, so the browser does not send it to the server.
+- **Title of a new note.** It comes from the first line of the text when the cursor leaves the line or the note, until the user names the note. The links to the note are updated. The code is in `web/lib/note-naming.ts`.
 - **Synchronization.** After the sign-in, the notes of the browser are synchronized with the account. An opened folder is synchronized only if the user turns it on. The code is in `web/lib/sync`.
 - **Without a connection.** `web/pwa/sw.js` keeps the frame of the app in each language, served from `/app/offline/*`, and the build files. It keeps no notes.
 - **Sign-out.** It sends the last changes, asks if something would be lost, and erases the data of the browser.
