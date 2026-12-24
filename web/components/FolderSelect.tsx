@@ -26,7 +26,7 @@ export function FolderSelect({
   excludedId,
 }: FolderSelectProps) {
   return (
-    <label className="block space-y-1.5">
+    <label className="block space-y-1.5 text-sm">
       <span className="block">{label}</span>
       <select name={name} defaultValue={value ?? ""} className={FIELD}>
         <option value="">{emptyLabel}</option>

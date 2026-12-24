@@ -1,10 +1,8 @@
 /**
  * @see https://tailwindcss.com/docs/responsive-design
  */
-import { Brand } from "@/components/Brand";
 import { Footer } from "@/components/Footer";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { StudioLink } from "@/components/StudioLink";
+import { SiteHeader } from "@/components/SiteHeader";
 import { Tree } from "@/components/Tree";
 import { DOWNLOAD_URL } from "@/lib/download";
 import { authPageUrl } from "@/lib/env";
@@ -25,25 +23,9 @@ export function Landing({ locale, isSignedIn, page }: LandingProps) {
   const texts = messages[locale];
   const home = localePath(locale);
   return (
-    <div className="mx-auto flex min-h-svh w-full max-w-5xl flex-col px-6 py-6">
-      <header className="flex flex-wrap items-center gap-x-6 gap-y-2">
-        <span className="mr-auto inline-flex items-center gap-2">
-          <Brand />
-          <StudioLink locale={locale} />
-        </span>
-        <LanguageSwitcher
-          current={locale}
-          label={texts.languages}
-          page={page}
-        />
-        <a
-          href={isSignedIn ? home : authPageUrl(locale, "/sign-in")}
-          className={TEXT_BUTTON}
-        >
-          {isSignedIn ? texts.openNotes : texts.signIn}
-        </a>
-      </header>
-      <main className="flex flex-1 flex-col justify-center gap-16 py-14">
+    <div className="mx-auto flex min-h-svh w-full max-w-page flex-col p-gutter">
+      <SiteHeader locale={locale} page={page} />
+      <main className="flex flex-1 flex-col justify-center gap-16 py-16">
         <section className="grid items-center gap-10 md:grid-cols-[1fr_auto] md:gap-16">
           <div className="flex flex-col items-start gap-6">
             <h1 className="text-4xl leading-tight text-balance sm:text-5xl sm:leading-tight">

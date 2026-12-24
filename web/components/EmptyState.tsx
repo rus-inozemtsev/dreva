@@ -6,7 +6,7 @@ import { DOWNLOAD_URL } from "@/lib/download";
 import type { Locale } from "@/lib/locales";
 import type { Messages } from "@/lib/messages";
 import { useShortcutText } from "@/lib/shortcuts";
-import { OUTLINE_BUTTON, PRIMARY_BUTTON } from "@/lib/styles";
+import { ACTION_BUTTON, OUTLINE_BUTTON } from "@/lib/styles";
 import type { NoteSummary } from "@/lib/types";
 
 /** Number of the notes in the list of recent ones. */
@@ -21,7 +21,7 @@ interface EmptyStateProps {
   onCreate: () => void;
 }
 
-/** Page without an open note: the first steps, or the notes that changed last. */
+/** Page without an open note: the first step, or the notes that changed last. */
 export function EmptyState({
   locale,
   notes,
@@ -31,21 +31,25 @@ export function EmptyState({
 }: EmptyStateProps) {
   const keys = useShortcutText("newNote");
   const create = (
-    <button type="button" onClick={onCreate} className={PRIMARY_BUTTON}>
-      {texts.newNote}
-      {keys && <span className="ml-2 font-normal opacity-60">{keys}</span>}
+    <button type="button" onClick={onCreate} className={ACTION_BUTTON}>
+      {texts.create}
+      <kbd
+        aria-hidden="true"
+        className="font-sans text-xs font-normal opacity-70 pointer-coarse:hidden"
+      >
+        {keys}
+      </kbd>
     </button>
   );
 
   if (notes.length === 0) {
     return (
-      <section className="mx-auto flex max-w-md flex-col items-center gap-4 py-12 text-center md:py-24">
+      <section className="m-auto flex max-w-sm flex-col items-center gap-5 py-16 text-center">
         <Tree className="size-20" />
-        <h1 className="text-2xl">{texts.emptyTitle}</h1>
-        <p className="text-pretty text-muted">{texts.emptyText}</p>
-        <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
+        <p className="text-base">{texts.emptyTitle}</p>
+        <div className="flex flex-wrap items-center justify-center gap-3">
           {create}
-          <a href={DOWNLOAD_URL} className={`${OUTLINE_BUTTON} py-2`}>
+          <a href={DOWNLOAD_URL} className={OUTLINE_BUTTON}>
             <Icon name="download" />
             {texts.download}
           </a>
@@ -65,7 +69,7 @@ export function EmptyState({
     timeZone: "Europe/Minsk",
   });
   return (
-    <section className="mx-auto max-w-2xl md:py-10">
+    <section className="mx-auto w-full max-w-text md:py-10">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-2xl">{texts.recent}</h1>
         {create}
@@ -81,7 +85,10 @@ export function EmptyState({
               <span className="min-w-0 flex-1 truncate font-medium">
                 {title}
               </span>
-              <time dateTime={updatedAt} className="text-sm text-muted">
+              <time
+                dateTime={updatedAt}
+                className="text-sm text-muted tabular-nums"
+              >
                 {format.format(new Date(updatedAt))}
               </time>
             </button>

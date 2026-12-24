@@ -13,7 +13,8 @@ import {
 } from "react";
 import { ApiError } from "@/lib/api";
 import { errorText, type Messages } from "@/lib/messages";
-import { PRIMARY_BUTTON, TEXT_BUTTON } from "@/lib/styles";
+import { isCommand } from "@/lib/shortcuts";
+import { ACTION_BUTTON, TOOL_BUTTON } from "@/lib/styles";
 
 /** Properties of the dialog. */
 interface DialogProps {
@@ -57,31 +58,37 @@ export function Dialog({
       ref={ref}
       onClose={onClose}
       aria-label={title}
-      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl bg-background p-6 text-foreground backdrop:bg-foreground/30"
+      className="m-auto w-[calc(100%-2rem)] max-w-dialog rounded-panel bg-background p-5 text-sm text-foreground shadow-xl backdrop:bg-foreground/30 sm:p-6"
     >
       <form
-        className="flex flex-col gap-5"
+        className="flex flex-col gap-4"
+        onKeyDown={(event) => {
+          if (event.key === "Enter" && isCommand(event)) {
+            event.preventDefault();
+            event.currentTarget.requestSubmit();
+          }
+        }}
         onSubmit={(event) => {
           event.preventDefault();
           const data = new FormData(event.currentTarget);
           startTransition(() => submit(data));
         }}
       >
-        <h2 className="text-xl">{title}</h2>
+        <h2 className="text-lg">{title}</h2>
         {children}
         {error && (
           <p role="alert" className="text-danger">
             {error}
           </p>
         )}
-        <div className="flex items-center gap-5">
-          <button type="submit" disabled={isPending} className={PRIMARY_BUTTON}>
+        <div className="mt-2 flex items-center gap-2">
+          <button type="submit" disabled={isPending} className={ACTION_BUTTON}>
             {texts.save}
           </button>
           <button
             type="button"
             onClick={() => ref.current?.close()}
-            className={TEXT_BUTTON}
+            className={TOOL_BUTTON}
           >
             {texts.cancel}
           </button>

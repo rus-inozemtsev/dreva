@@ -4,6 +4,7 @@ import type { LegalDocuments } from "@/lib/legal";
 export const be: LegalDocuments = {
   privacy: {
     title: "Палітыка прыватнасці",
+    shortTitle: "Прыватнасць",
     description: "Якія даныя атрымлівае Dreva і што з імі адбываецца.",
     text: `
 Дзейнічае з 24 снежня 2026 года.
@@ -59,6 +60,7 @@ export const be: LegalDocuments = {
   },
   terms: {
     title: "Умовы выкарыстання",
+    shortTitle: "Умовы",
     description: "Правілы выкарыстання Dreva і яе праграмы для Mac.",
     text: `
 Дзейнічаюць з 24 снежня 2026 года.

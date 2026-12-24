@@ -45,7 +45,7 @@ export function FolderDialog({
         })
       }
     >
-      <label className="block space-y-1.5">
+      <label className="block space-y-1.5 text-sm">
         <span className="block">{texts.name}</span>
         <input
           name="name"

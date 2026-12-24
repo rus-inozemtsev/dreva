@@ -12,10 +12,11 @@ import { Preview } from "@/components/Preview";
 import { ToolButton } from "@/components/ToolButton";
 import { ApiError, load } from "@/lib/api";
 import { flattenTree } from "@/lib/folders";
+import { focusedTreeItem } from "@/lib/list-keys";
 import { errorText, type Messages } from "@/lib/messages";
 import type { NoteSession } from "@/lib/note-session";
 import { useShortcuts } from "@/lib/shortcuts";
-import { TEXT_BUTTON, TOOL_BUTTON } from "@/lib/styles";
+import { OUTLINE_BUTTON, TOOL_BUTTON } from "@/lib/styles";
 import type { Backlink, Folder, NoteSummary } from "@/lib/types";
 
 const Editor = dynamic(
@@ -111,6 +112,9 @@ export function NoteView({
 
   useShortcuts({
     toggleEditing: () => {
+      if (focusedTreeItem()?.kind === "folder") {
+        return false;
+      }
       onToggleEditing();
       contentRef.current?.focus();
     },
@@ -148,7 +152,7 @@ export function NoteView({
   }[state];
 
   return (
-    <article className="mx-auto flex max-w-3xl min-w-0 flex-col gap-4">
+    <article className="mx-auto flex w-full max-w-3xl min-w-0 flex-col gap-4">
       <div className="-mx-2 flex items-center sm:gap-1">
         <label className={`min-w-0 ${TOOL_BUTTON}`}>
           <Icon name="folder" />
@@ -212,7 +216,7 @@ export function NoteView({
             focusContent();
           }
         }}
-        className="w-full bg-transparent font-heading text-3xl font-semibold tracking-tight outline-none"
+        className="w-full bg-transparent text-3xl font-semibold tracking-tight outline-none"
       />
 
       {error && (
@@ -223,20 +227,20 @@ export function NoteView({
       {state === "conflict" && (
         <div
           role="alert"
-          className="flex flex-wrap items-baseline gap-x-5 gap-y-2 rounded-xl border border-danger/40 p-4"
+          className="flex flex-wrap items-center gap-2 text-sm rounded-panel border border-danger/40 p-4"
         >
           <p className="w-full">{texts.changedElsewhere}</p>
           <button
             type="button"
             onClick={() => void run(() => session.resolve(true))}
-            className={TEXT_BUTTON}
+            className={OUTLINE_BUTTON}
           >
             {texts.keepMine}
           </button>
           <button
             type="button"
             onClick={() => void run(() => session.resolve(false))}
-            className={TEXT_BUTTON}
+            className={OUTLINE_BUTTON}
           >
             {texts.takeOther}
           </button>

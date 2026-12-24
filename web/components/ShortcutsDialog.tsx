@@ -6,11 +6,12 @@
 import { useEffect, useRef } from "react";
 import type { Messages } from "@/lib/messages";
 import {
+  describeKeys,
   describeShortcut,
   SHORTCUTS,
   type ShortcutName,
 } from "@/lib/shortcuts";
-import { PRIMARY_BUTTON } from "@/lib/styles";
+import { ACTION_BUTTON, KEY } from "@/lib/styles";
 
 /** Properties of the list of key combinations. */
 interface ShortcutsDialogProps {
@@ -28,14 +29,15 @@ export function ShortcutsDialog({ texts, onClose }: ShortcutsDialogProps) {
     return () => dialog?.close();
   }, []);
 
-  const rows = [
+  const rows: { keys: string[]; text: string }[] = [
     ...(Object.keys(SHORTCUTS) as ShortcutName[]).map((name) => ({
       keys: describeShortcut(name),
       text: texts.shortcuts[name],
     })),
-    { keys: "↑ ↓ ← →", text: texts.shortcuts.arrows },
-    { keys: "[[", text: texts.shortcuts.link },
-    { keys: "Esc, Tab", text: texts.shortcuts.leaveEditor },
+    { keys: ["↑", "↓", "←", "→"], text: texts.shortcuts.arrows },
+    { keys: ["[["], text: texts.shortcuts.link },
+    { keys: [describeKeys("⌘↩")], text: texts.shortcuts.submit },
+    { keys: ["Esc", "Tab"], text: texts.shortcuts.leaveEditor },
   ];
 
   return (
@@ -43,26 +45,28 @@ export function ShortcutsDialog({ texts, onClose }: ShortcutsDialogProps) {
       ref={ref}
       onClose={onClose}
       aria-label={texts.keyboard}
-      className="m-auto w-[calc(100%-2rem)] max-w-2xl rounded-2xl bg-background p-6 text-foreground backdrop:bg-foreground/30"
+      className="m-auto w-[calc(100%-2rem)] max-w-dialog-wide rounded-panel bg-background p-5 text-sm text-foreground shadow-xl backdrop:bg-foreground/30 sm:p-6"
     >
-      <h2 className="text-xl">{texts.keyboard}</h2>
-      <dl className="mt-4 gap-x-8 text-sm sm:columns-2">
+      <h2 className="text-lg">{texts.keyboard}</h2>
+      <dl className="my-5 grid grid-cols-[auto_1fr] items-baseline gap-x-5 gap-y-2">
         {rows.map(({ keys, text }) => (
-          <div key={keys} className="flex break-inside-avoid gap-3 py-1">
-            <dt className="w-24 shrink-0 font-semibold whitespace-nowrap">
-              {keys}
+          <div key={text} className="contents">
+            <dt className="flex gap-1">
+              {keys.map((key) => (
+                <kbd key={key} className={KEY}>
+                  {key}
+                </kbd>
+              ))}
             </dt>
             <dd>{text}</dd>
           </div>
         ))}
       </dl>
-      <button
-        type="button"
-        onClick={() => ref.current?.close()}
-        className={`mt-6 ${PRIMARY_BUTTON}`}
-      >
-        {texts.close}
-      </button>
+      <form method="dialog">
+        <button type="submit" className={ACTION_BUTTON}>
+          {texts.close}
+        </button>
+      </form>
     </dialog>
   );
 }

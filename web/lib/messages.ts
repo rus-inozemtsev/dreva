@@ -6,15 +6,15 @@ interface WorkspaceMessages {
   about: string;
   removeFolder: string;
   emptyTitle: string;
-  emptyText: string;
   recent: string;
   account: string;
   backlinks: string;
   cancel: string;
   changedElsewhere: string;
   close: string;
-  deleteFolder: string;
-  deleteNote: string;
+  create: string;
+  /** Message about a deletion that can be undone. */
+  deleted: string;
   download: string;
   edit: string;
   editFolder: string;
@@ -25,6 +25,7 @@ interface WorkspaceMessages {
   keyboard: string;
   keepMine: string;
   loading: string;
+  menu: string;
   name: string;
   newFolder: string;
   newNote: string;
@@ -41,12 +42,16 @@ interface WorkspaceMessages {
   saveFailed: string;
   saving: string;
   search: string;
-  shortcuts: Record<ShortcutName | "arrows" | "link" | "leaveEditor", string>;
+  shortcuts: Record<
+    ShortcutName | "arrows" | "link" | "submit" | "leaveEditor",
+    string
+  >;
   signOut: string;
   takeOther: string;
   title: string;
   titleExists: string;
   topLevel: string;
+  undo: string;
   untitled: string;
 }
 
@@ -64,6 +69,8 @@ export interface Messages {
   ornament: string;
   features: { title: string; text: string }[];
   cookies: { title: string; text: string; more: string; close: string };
+  /** Page for an address that does not exist. */
+  missing: { title: string; text: string; home: string };
   workspace: WorkspaceMessages;
 }
 
@@ -84,7 +91,7 @@ export const messages: Record<Locale, Messages> = {
     features: [
       {
         title: "Усё з клавіятуры",
-        text: "Стварыць нататку, знайсці, звязаць, перайменаваць, перанесці ў папку: для ўсяго галоўнага мыш не патрэбная. Спіс спалучэнняў адкрываецца праз ⌘/ або Ctrl+/.",
+        text: "Стварыць нататку, знайсці, звязаць, перайменаваць, перанесці ў папку: для ўсяго галоўнага мыш не патрэбная. Спіс спалучэнняў адкрываецца праз ?.",
       },
       {
         title: "Бясплатны сінк",
@@ -106,6 +113,10 @@ export const messages: Record<Locale, Messages> = {
         title: "Табліцы з нататак",
         text: "На Mac нататкі збіраюцца ў табліцу з фільтрамі па ўласцівасцях, тэгах і папках. Файлы .base адкрывае і Obsidian.",
       },
+      {
+        title: "Адкрыты код",
+        text: "Код сэрвісу і праграмы адкрыты па ліцэнзіі Apache 2.0.",
+      },
     ],
     cookies: {
       title: "Паведамленне пра cookie",
@@ -113,12 +124,19 @@ export const messages: Record<Locale, Messages> = {
       more: "Падрабязней",
       close: "Зразумела",
     },
+    missing: {
+      title: "Старонка не знойдзена",
+      text: "Магчыма, у адрасе памылка або старонкі больш няма.",
+      home: "На галоўную",
+    },
     workspace: {
+      create: "Стварыць",
+      deleted: "Выдалена",
+      undo: "Вярнуць",
+      menu: "Паказаць спіс",
       about: "Пра Dreva",
       removeFolder: "Выдаліць папку",
       emptyTitle: "Тут будуць вашы нататкі",
-      emptyText:
-        "Пішыце ў Markdown і звязвайце нататкі спасылкамі [[назва]]. У праграме для Mac тыя ж нататкі ляжаць файламі ў вашай папцы, а сінк бясплатны.",
       recent: "Нядаўнія нататкі",
       account: "Акаўнт",
       backlinks: "Спасылаюцца сюды",
@@ -126,9 +144,6 @@ export const messages: Record<Locale, Messages> = {
       changedElsewhere:
         "Нататка змянілася ў іншым акне. Ваш тэкст яшчэ не захаваны.",
       close: "Закрыць",
-      deleteFolder:
-        "Выдаліць папку? Нататкі і папкі з яе пяройдуць на ўзровень вышэй.",
-      deleteNote: "Выдаліць нататку? Вярнуць яе будзе нельга.",
       download: "Спампаваць для Mac",
       edit: "Правіць",
       editFolder: "Змяніць папку",
@@ -136,7 +151,7 @@ export const messages: Record<Locale, Messages> = {
       failed: "Не атрымалася. Паспрабуйце яшчэ раз.",
       folder: "Папка",
       invalidTitle: "У назве нельга выкарыстоўваць [ ] | #.",
-      keyboard: "Спалучэнні клавіш",
+      keyboard: "Клавішы",
       keepMine: "Пакінуць мой тэкст",
       loading: "Загрузка…",
       name: "Назва",
@@ -144,7 +159,7 @@ export const messages: Record<Locale, Messages> = {
       newNote: "Новая нататка",
       noFolder: "Без папкі",
       noteGone: "Гэтай нататкі больш няма.",
-      notFound: "Нічога не знайшлося.",
+      notFound: "Нічога не знайшлося",
       notes: "Нататкі",
       parent: "Унутры папкі",
       placeholder: "Пішыце ў Markdown. Спасылка на нататку: [[назва]]",
@@ -152,16 +167,19 @@ export const messages: Record<Locale, Messages> = {
       remove: "Выдаліць",
       save: "Захаваць",
       saved: "Захавана",
-      saveFailed: "Не захавана, спрабуем яшчэ раз",
-      saving: "Захоўваем…",
-      search: "Пошук па нататках",
+      saveFailed: "Няма сувязі, захаваем пазней",
+      saving: "Захоўваем",
+      search: "Пошук",
       shortcuts: {
         search: "Пошук",
         newNote: "Новая нататка",
-        toggleEditing: "Правіць або чытаць",
+        toggleEditing: "Правіць або чытаць, змяніць вылучаную папку",
         rename: "Змяніць назву",
         move: "Перанесці ў папку",
-        remove: "Выдаліць нататку",
+        remove: "Выдаліць адкрытую нататку",
+        removeSelected: "Выдаліць вылучаную нататку або папку",
+        undo: "Вярнуць выдаленае",
+        submit: "Захаваць форму",
         newFolder: "Новая папка",
         help: "Гэты спіс",
         arrows: "Рухацца па спісе, адкрываць і закрываць папкі",
@@ -191,7 +209,7 @@ export const messages: Record<Locale, Messages> = {
     features: [
       {
         title: "Всё с клавиатуры",
-        text: "Создать заметку, найти, связать, переименовать, перенести в папку: для всего главного мышь не нужна. Список сочетаний открывается по ⌘/ или Ctrl+/.",
+        text: "Создать заметку, найти, связать, переименовать, перенести в папку: для всего главного мышь не нужна. Список сочетаний открывается по ?.",
       },
       {
         title: "Бесплатный синк",
@@ -213,6 +231,10 @@ export const messages: Record<Locale, Messages> = {
         title: "Таблицы из заметок",
         text: "На Mac заметки собираются в таблицу с фильтрами по свойствам, тегам и папкам. Файлы .base открывает и Obsidian.",
       },
+      {
+        title: "Открытый код",
+        text: "Код сервиса и приложения открыт по лицензии Apache 2.0.",
+      },
     ],
     cookies: {
       title: "Сообщение о cookie",
@@ -220,12 +242,19 @@ export const messages: Record<Locale, Messages> = {
       more: "Подробнее",
       close: "Понятно",
     },
+    missing: {
+      title: "Страница не найдена",
+      text: "Возможно, в адресе опечатка или страницы больше нет.",
+      home: "На главную",
+    },
     workspace: {
+      create: "Создать",
+      deleted: "Удалено",
+      undo: "Вернуть",
+      menu: "Показать список",
       about: "О Dreva",
       removeFolder: "Удалить папку",
       emptyTitle: "Здесь будут ваши заметки",
-      emptyText:
-        "Пишите в Markdown и связывайте заметки ссылками [[название]]. В приложении для Mac те же заметки лежат файлами в вашей папке, а синк бесплатный.",
       recent: "Недавние заметки",
       account: "Аккаунт",
       backlinks: "Ссылаются сюда",
@@ -233,9 +262,6 @@ export const messages: Record<Locale, Messages> = {
       changedElsewhere:
         "Заметка изменилась в другом окне. Ваш текст ещё не сохранён.",
       close: "Закрыть",
-      deleteFolder:
-        "Удалить папку? Заметки и папки из неё перейдут на уровень выше.",
-      deleteNote: "Удалить заметку? Вернуть её будет нельзя.",
       download: "Скачать для Mac",
       edit: "Править",
       editFolder: "Изменить папку",
@@ -243,7 +269,7 @@ export const messages: Record<Locale, Messages> = {
       failed: "Не получилось. Попробуйте ещё раз.",
       folder: "Папка",
       invalidTitle: "В названии нельзя использовать [ ] | #.",
-      keyboard: "Сочетания клавиш",
+      keyboard: "Клавиши",
       keepMine: "Оставить мой текст",
       loading: "Загрузка…",
       name: "Название",
@@ -251,7 +277,7 @@ export const messages: Record<Locale, Messages> = {
       newNote: "Новая заметка",
       noFolder: "Без папки",
       noteGone: "Этой заметки больше нет.",
-      notFound: "Ничего не нашлось.",
+      notFound: "Ничего не нашлось",
       notes: "Заметки",
       parent: "Внутри папки",
       placeholder: "Пишите в Markdown. Ссылка на заметку: [[название]]",
@@ -259,16 +285,19 @@ export const messages: Record<Locale, Messages> = {
       remove: "Удалить",
       save: "Сохранить",
       saved: "Сохранено",
-      saveFailed: "Не сохранено, пробуем ещё раз",
-      saving: "Сохраняем…",
-      search: "Поиск по заметкам",
+      saveFailed: "Нет связи, сохраним позже",
+      saving: "Сохраняем",
+      search: "Поиск",
       shortcuts: {
         search: "Поиск",
         newNote: "Новая заметка",
-        toggleEditing: "Править или читать",
+        toggleEditing: "Править или читать, изменить выбранную папку",
         rename: "Изменить название",
         move: "Перенести в папку",
-        remove: "Удалить заметку",
+        remove: "Удалить открытую заметку",
+        removeSelected: "Удалить выбранную заметку или папку",
+        undo: "Вернуть удалённое",
+        submit: "Сохранить форму",
         newFolder: "Новая папка",
         help: "Этот список",
         arrows: "Двигаться по списку, открывать и закрывать папки",
@@ -298,7 +327,7 @@ export const messages: Record<Locale, Messages> = {
     features: [
       {
         title: "Keyboard friendly",
-        text: "Create a note, find it, link it, rename it, move it to a folder: nothing essential needs a mouse. Press ⌘/ or Ctrl+/ to see all shortcuts.",
+        text: "Create a note, find it, link it, rename it, move it to a folder: nothing essential needs a mouse. Press ? to see all shortcuts.",
       },
       {
         title: "Free sync",
@@ -320,6 +349,10 @@ export const messages: Record<Locale, Messages> = {
         title: "Tables of notes",
         text: "On a Mac, notes gather in a table with filters by properties, tags and folders. Obsidian opens the .base files too.",
       },
+      {
+        title: "Open source",
+        text: "The code of the service and the app is open under the Apache 2.0 license.",
+      },
     ],
     cookies: {
       title: "Cookie notice",
@@ -327,12 +360,19 @@ export const messages: Record<Locale, Messages> = {
       more: "Learn more",
       close: "Got it",
     },
+    missing: {
+      title: "Page not found",
+      text: "The address may have a typo, or the page is gone.",
+      home: "Go to the home page",
+    },
     workspace: {
+      create: "Create",
+      deleted: "Deleted",
+      undo: "Undo",
+      menu: "Show the list",
       about: "About Dreva",
       removeFolder: "Delete folder",
       emptyTitle: "Your notes will be here",
-      emptyText:
-        "Write in Markdown and connect notes with [[title]] links. In the Mac app the same notes are files in your folder, and the sync is free.",
       recent: "Recent notes",
       account: "Account",
       backlinks: "Linked from",
@@ -340,9 +380,6 @@ export const messages: Record<Locale, Messages> = {
       changedElsewhere:
         "This note was changed in another window. Your text is not saved yet.",
       close: "Close",
-      deleteFolder:
-        "Delete this folder? Its notes and folders will move one level up.",
-      deleteNote: "Delete this note? You cannot undo this.",
       download: "Download for Mac",
       edit: "Edit",
       editFolder: "Edit folder",
@@ -350,7 +387,7 @@ export const messages: Record<Locale, Messages> = {
       failed: "Something went wrong. Please try again.",
       folder: "Folder",
       invalidTitle: "A title cannot contain [ ] | #.",
-      keyboard: "Keyboard shortcuts",
+      keyboard: "Keys",
       keepMine: "Keep my text",
       loading: "Loading…",
       name: "Name",
@@ -358,7 +395,7 @@ export const messages: Record<Locale, Messages> = {
       newNote: "New note",
       noFolder: "No folder",
       noteGone: "This note no longer exists.",
-      notFound: "Nothing found.",
+      notFound: "Nothing found",
       notes: "Notes",
       parent: "Inside folder",
       placeholder: "Write in Markdown. Link to a note: [[title]]",
@@ -366,16 +403,19 @@ export const messages: Record<Locale, Messages> = {
       remove: "Delete",
       save: "Save",
       saved: "Saved",
-      saveFailed: "Not saved, trying again",
-      saving: "Saving…",
-      search: "Search notes",
+      saveFailed: "No connection, will save later",
+      saving: "Saving",
+      search: "Search",
       shortcuts: {
         search: "Search",
         newNote: "New note",
-        toggleEditing: "Edit or read",
+        toggleEditing: "Edit or read, or change the selected folder",
         rename: "Rename the note",
         move: "Move to a folder",
-        remove: "Delete the note",
+        remove: "Delete the open note",
+        removeSelected: "Delete the selected note or folder",
+        undo: "Undo the deletion",
+        submit: "Save a form",
         newFolder: "New folder",
         help: "This list",
         arrows: "Move through the list, open and close folders",

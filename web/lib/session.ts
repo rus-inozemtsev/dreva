@@ -1,7 +1,9 @@
 /**
  * @see https://nextjs.org/docs/app/api-reference/functions/headers
+ * @see https://react.dev/reference/react/cache
  */
 import { headers } from "next/headers";
+import { cache } from "react";
 import { apiUrl } from "@/lib/env";
 import type { Account, Folder, NoteSummary } from "@/lib/types";
 
@@ -50,3 +52,21 @@ export async function getSession(): Promise<Session | null> {
   ]);
   return account && folders && notes && { account, folders, notes };
 }
+
+/**
+ * Returns the account of the visitor for the pages without notes.
+ *
+ * - asks the API once per page
+ * - returns null if the visitor is not signed in or the API does not answer
+ */
+export const getAccount = cache(async (): Promise<Account | null> => {
+  const cookie = (await headers()).get("cookie");
+  if (!cookie) {
+    return null;
+  }
+  try {
+    return await request<Account>("/api/me", cookie);
+  } catch {
+    return null;
+  }
+});
