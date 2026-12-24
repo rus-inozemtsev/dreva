@@ -60,7 +60,7 @@ English pages have no prefix, Belarusian pages start with `/be`, Russian pages w
 
 ## Keyboard
 
-All main actions of the website have key combinations. They are listed in `web/lib/shortcuts.ts`, and `⌘/` (`Ctrl+/`) shows them on the page.
+All main actions of the website have key combinations. They are listed in `web/lib/shortcuts.ts`, and `?` or `⌘/` (`Ctrl+/`) shows them on the page.
 
 ## Run locally
 

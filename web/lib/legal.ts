@@ -12,8 +12,6 @@ export type LegalSlug = (typeof LEGAL_SLUGS)[number];
 /** Legal document in one language. The text is in Markdown. */
 interface LegalDocument {
   title: string;
-  /** Title for the footer. */
-  shortTitle: string;
   description: string;
   text: string;
 }

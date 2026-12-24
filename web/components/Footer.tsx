@@ -27,26 +27,28 @@ const LINK =
 export function Footer({ locale }: { locale: Locale }) {
   const year = new Date().getFullYear();
   return (
-    <footer className="flex flex-col gap-4 text-base text-muted lg:flex-row lg:items-baseline lg:gap-5">
+    <footer className="flex flex-col gap-4 text-base text-muted lg:flex-row lg:flex-wrap lg:justify-between lg:gap-x-5">
       <p>
         <Link href={localePath(locale)} className={LINK}>
           {messages[locale].title}
         </Link>
       </p>
-      <nav className="flex flex-col items-start gap-3 sm:flex-row sm:gap-5 lg:ml-auto">
-        <a href={DOWNLOAD_URL} className={`hidden sm:inline ${LINK}`}>
-          {messages[locale].download}
-        </a>
-        {LEGAL_SLUGS.map((slug) => (
-          <Link key={slug} href={legalPath(locale, slug)} className={LINK}>
-            {legal[locale][slug].shortTitle}
-          </Link>
-        ))}
-        <a href={GITHUB_URL} className={LINK}>
-          GitHub
-        </a>
-      </nav>
-      <p>{year > START_YEAR ? `${START_YEAR}–${year}` : START_YEAR}</p>
+      <div className="flex flex-col gap-4 whitespace-nowrap lg:flex-row lg:gap-5">
+        <nav className="flex flex-col items-start gap-3 sm:flex-row sm:gap-5">
+          <a href={DOWNLOAD_URL} className={`hidden sm:inline ${LINK}`}>
+            {messages[locale].download}
+          </a>
+          {LEGAL_SLUGS.map((slug) => (
+            <Link key={slug} href={legalPath(locale, slug)} className={LINK}>
+              {legal[locale][slug].title}
+            </Link>
+          ))}
+          <a href={GITHUB_URL} className={LINK}>
+            GitHub
+          </a>
+        </nav>
+        <p>{year > START_YEAR ? `${START_YEAR}–${year}` : START_YEAR}</p>
+      </div>
     </footer>
   );
 }

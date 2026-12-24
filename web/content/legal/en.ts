@@ -4,7 +4,6 @@ import type { LegalDocuments } from "@/lib/legal";
 export const en: LegalDocuments = {
   privacy: {
     title: "Privacy Policy",
-    shortTitle: "Privacy",
     description: "What data Dreva receives and what happens to it.",
     text: `
 Effective from 24 December 2026.
@@ -60,7 +59,6 @@ If the way we handle data changes, we will update this page and the date at the 
   },
   terms: {
     title: "Terms of Use",
-    shortTitle: "Terms",
     description: "The rules for using Dreva and its Mac app.",
     text: `
 Effective from 24 December 2026.
