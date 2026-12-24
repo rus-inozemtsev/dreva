@@ -25,7 +25,7 @@ import { appMessages } from "@/lib/app-messages";
 import { DOWNLOAD_URL } from "@/lib/download";
 import { INSTALL_STEPS } from "@/lib/element-ids";
 import type { Locale } from "@/lib/locales";
-import { LINK_BUTTON } from "@/lib/styles";
+import { TEXT_BUTTON } from "@/lib/styles";
 
 /** Properties of the working part. */
 interface WorkspaceProps {
@@ -48,7 +48,7 @@ export function Workspace({ locale, visitor }: WorkspaceProps) {
                 <>
                   <a
                     href={DOWNLOAD_URL}
-                    className={`mx-2 shrink-0 whitespace-nowrap max-md:hidden ${LINK_BUTTON}`}
+                    className={`mx-2 shrink-0 text-sm! whitespace-nowrap max-md:hidden ${TEXT_BUTTON}`}
                   >
                     {texts.download}
                   </a>

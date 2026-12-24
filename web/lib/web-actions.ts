@@ -1,11 +1,12 @@
 /**
- * @see https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/showModal
+ * @see https://developer.mozilla.org/en-US/docs/Web/API/Window/matchMedia
  */
 import { addActions } from "@/lib/actions";
 import type { AppMessages } from "@/lib/app-messages";
 import { SEARCH_FIELD, SETTINGS, SHORTCUTS_LIST } from "@/lib/element-ids";
 import { fileActions } from "@/lib/file-actions";
 import { currentStorage } from "@/lib/open-storage";
+import { showDialog } from "@/lib/show-dialog";
 import { openFile, searchText } from "@/lib/state";
 import { downloadFile, exportAll } from "@/lib/transfer";
 import { open, run } from "@/lib/workspace";
@@ -17,7 +18,7 @@ const NARROW_SCREEN = "(width < 48rem)";
 function openDialog(id: string): void {
   const dialog = document.getElementById(id);
   if (dialog instanceof HTMLDialogElement && !dialog.open) {
-    dialog.showModal();
+    showDialog(dialog);
   }
 }
 

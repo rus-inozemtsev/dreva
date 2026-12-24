@@ -1,8 +1,8 @@
 /**
  * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog
- * @see https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/hidePopover
  */
 import { type KeyboardEvent, type ReactNode, useEffect, useRef } from "react";
+import { showDialog } from "@/lib/show-dialog";
 
 /** Properties of the dialog. */
 interface DialogProps {
@@ -25,12 +25,7 @@ function moveBetweenButtons(event: KeyboardEvent<HTMLElement>): void {
   }
 }
 
-/**
- * Modal dialog that closes with Escape.
- *
- * - closes the open menu, which returns the focus to its button
- * - gives the focus to the first control or to the one marked with data-focused
- */
+/** Modal dialog that closes with Escape. The focus goes to the first control or to the one marked with data-focused. */
 export function Dialog({
   title,
   isWide,
@@ -42,8 +37,9 @@ export function Dialog({
 
   useEffect(() => {
     const dialog = ref.current;
-    document.querySelector<HTMLElement>(":popover-open")?.hidePopover();
-    dialog?.showModal();
+    if (dialog) {
+      showDialog(dialog);
+    }
     dialog?.querySelector<HTMLElement>("[data-focused=true]")?.focus();
     return () => dialog?.close();
   }, []);
