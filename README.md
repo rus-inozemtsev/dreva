@@ -62,6 +62,7 @@ The addresses of the web app do not depend on the language. It takes the languag
 - **Synchronization.** After the sign-in, the notes of the browser are synchronized with the account. An opened folder is synchronized only if the user turns it on. The code is in `web/lib/sync`.
 - **Without a connection.** `web/pwa/sw.js` keeps the frame of the app in each language, served from `/app/offline/*`, and the build files. It keeps no notes.
 - **Sign-out.** It sends the last changes, asks if something would be lost, and erases the data of the browser.
+- **Mac app.** It builds its interface from `web/components`, `web/lib` and `web/app/notes.css`. `web/lib/note-files.ts` describes the files for both: `Vault` is the storage of the browser, and the Mac app has its own implementation. `lib/open-storage.ts`, `lib/start.ts`, `lib/web-actions.ts` and `lib/sync` belong only to the browser.
 - **Client components.** Only the parts that change in the browser have `"use client"`. `web/lib/state.ts` holds the state that they share. They get the texts of one language through `TextsProvider`. `Editor.tsx` is longer than 150 lines because it holds the whole configuration of CodeMirror.
 
 ## Keyboard
