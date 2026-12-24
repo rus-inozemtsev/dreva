@@ -8,7 +8,7 @@ import {
   watchServiceWorker,
 } from "@/lib/service-worker";
 import { stage } from "@/lib/state";
-import { NOTICE } from "@/lib/styles";
+import { NOTICES } from "@/lib/styles";
 import { currentNotes } from "@/lib/workspace";
 
 /** Properties of the message about a new version. */
@@ -39,15 +39,17 @@ export function UpdateNotice({ locale, text, action }: UpdateNoticeProps) {
     return null;
   }
   return (
-    <div role="status" className={NOTICE}>
-      {text}
-      <button
-        type="button"
-        onClick={() => void update(worker)}
-        className="ui-button ui-button-quiet"
-      >
-        {action}
-      </button>
+    <div className={NOTICES}>
+      <div role="status" className="ui-notice">
+        {text}
+        <button
+          type="button"
+          onClick={() => void update(worker)}
+          className="ui-button ui-button-quiet"
+        >
+          {action}
+        </button>
+      </div>
     </div>
   );
 }

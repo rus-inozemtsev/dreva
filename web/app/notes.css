@@ -5,6 +5,7 @@
  * @see https://tailwindcss.com/docs/adding-custom-styles#adding-custom-variants
  */
 @custom-variant apple (&:where([data-platform="apple"] *));
+@custom-variant in-browser (&:where(:root:not([data-app]) *));
 @custom-variant file-open (&:where([data-view="file"] *));
 @custom-variant content-open (&:where([data-view="file"] *, [data-view="message"] *));
 

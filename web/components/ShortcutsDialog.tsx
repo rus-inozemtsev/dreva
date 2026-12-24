@@ -49,7 +49,7 @@ export function ShortcutsDialog({ texts }: { texts: AppMessages }) {
       <ShortcutRows rows={ROWS} names={texts.shortcuts} />
       <form method="dialog" className="ui-dialog-buttons">
         <button type="submit" className="ui-button ui-button-primary">
-          {texts.done}
+          {texts.close}
         </button>
       </form>
     </dialog>

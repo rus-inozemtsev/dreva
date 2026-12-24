@@ -56,7 +56,7 @@ export function Preview({ path, text, contents }: PreviewProps) {
                       ? open(note)
                       : createLinked(target ?? "", folderOf(path)))
                   }
-                  className={`inline border-b text-left outline-none hover:border-foreground focus-visible:border-foreground ${note ? "border-foreground/30" : "border-dashed border-foreground/50 text-muted"}`}
+                  className={`inline rounded-sm border-b text-left outline-none hover:border-foreground focus-visible:ring-3 focus-visible:ring-foreground/30 ${note ? "border-foreground/30" : "border-dashed border-foreground/50 text-muted"}`}
                 >
                   {children}
                 </button>

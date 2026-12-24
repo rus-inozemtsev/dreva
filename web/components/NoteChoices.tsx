@@ -25,7 +25,7 @@ export function NoteChoices({ state, onResolve }: NoteChoicesProps) {
   return (
     <div
       role="alert"
-      className="flex flex-wrap items-baseline gap-x-5 gap-y-2 rounded-panel border border-danger/40 p-4 text-base"
+      className="flex flex-wrap items-baseline gap-x-5 gap-y-2 rounded-panel border border-field p-4 text-base"
     >
       <p className="w-full">
         {state === "conflict" ? texts.changedElsewhere : texts.fileGone}

@@ -34,7 +34,7 @@ export function SettingsDialog({ visitor, texts }: SettingsDialogProps) {
       <div className="ui-dialog-buttons justify-between">
         <form method="dialog">
           <button type="submit" className="ui-button ui-button-secondary">
-            {texts.done}
+            {texts.close}
           </button>
         </form>
         <DeleteDataButton>{texts.deleteData}</DeleteDataButton>

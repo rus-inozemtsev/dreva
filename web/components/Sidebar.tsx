@@ -31,7 +31,7 @@ export function Sidebar({ texts }: { texts: AppMessages }) {
 
   const toolbar = (
     <>
-      <div className="-mr-1 flex items-center">
+      <div className="flex items-center">
         <button
           type="button"
           popoverTarget={PLACE_MENU}

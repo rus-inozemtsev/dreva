@@ -6,12 +6,12 @@ export const TEXT_BUTTON =
 export const LINK_BUTTON =
   "rounded-sm border-b border-foreground/25 text-sm outline-none hover:border-foreground focus-visible:ring-3 focus-visible:ring-foreground/30 pointer-coarse:min-h-touch";
 
-/** Styles of the name of a key next to an action. It is hidden on touch and narrow screens. */
-export const HINT = "ui-key max-md:hidden pointer-coarse:hidden";
+/** Styles of the name of a key next to an action. It is hidden on touch screens and on narrow pages of the browser. */
+export const HINT = "ui-key max-md:in-browser:hidden pointer-coarse:hidden";
 
-/** Styles of a message at the bottom of the window. */
-export const NOTICE =
-  "ui-notice fixed bottom-[calc(var(--bottom-bar,0px)+1rem)] left-1/2 z-40 -translate-x-1/2";
+/** Styles of the place for messages at the bottom of the window. */
+export const NOTICES =
+  "fixed bottom-[calc(var(--bottom-bar,0px)+1rem)] left-1/2 z-40 flex w-full -translate-x-1/2 flex-col items-center gap-2 pointer-events-none *:pointer-events-auto";
 
 /** Styles of a field of a condition. */
 export const CONDITION_FIELD = "ui-field w-auto max-w-56";

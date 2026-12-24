@@ -13,7 +13,7 @@ export function SearchBox({ label }: { label: string }) {
         className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-muted"
       />
       <Keys
-        className={`pointer-events-none absolute top-1/2 right-2 hidden -translate-y-1/2 text-muted peer-placeholder-shown:md:block peer-focus:hidden! ${HINT}`}
+        className={`pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 text-muted peer-focus:hidden peer-not-placeholder-shown:hidden ${HINT}`}
       >
         /
       </Keys>

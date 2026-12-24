@@ -1,3 +1,6 @@
+/**
+ * @see https://react.dev/reference/react/useEffect
+ */
 import { useEffect, useState } from "react";
 import { titleOf } from "@/lib/paths";
 import { LINK_BUTTON } from "@/lib/styles";

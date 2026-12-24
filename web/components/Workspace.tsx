@@ -70,7 +70,7 @@ export function Workspace({ locale, visitor }: WorkspaceProps) {
         </header>
         <Sidebar texts={texts} />
         <main className="col-span-full hidden min-h-0 min-w-0 overflow-y-auto overscroll-contain content-open:block md:col-span-1 md:block">
-          <div className="mx-auto flex min-h-full max-w-3xl flex-col px-5 py-6 sm:px-8">
+          <div className="flex min-h-full flex-col px-5 py-6 sm:px-8">
             <FileView
               empty={
                 <EmptyState text={texts.emptyTitle} texts={texts} isMain />

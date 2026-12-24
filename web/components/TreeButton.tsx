@@ -37,7 +37,7 @@ export function TreeButton({
   return (
     <button
       type="button"
-      aria-current={isCurrent ? "page" : undefined}
+      aria-current={isCurrent ? "page" : isSelected ? "true" : undefined}
       aria-expanded={isExpanded}
       data-list-item
       {...treeItem(item)}
@@ -66,7 +66,7 @@ export function TreeButton({
           }
         }
       }}
-      className={`flex w-full min-w-0 items-center gap-1.5 rounded-control px-2 py-1 text-left text-sm outline-none hover:bg-hover focus-visible:ring-3 focus-visible:ring-foreground/30 focus-visible:ring-inset pointer-coarse:min-h-touch aria-[current=page]:bg-line/60 ${isSelected ? "bg-hover" : ""} ${isTarget ? "ring-2 ring-foreground" : ""}`}
+      className={`flex w-full min-w-0 items-center gap-1.5 rounded-control px-2 py-1 text-left text-sm outline-none hover:bg-hover focus-visible:ring-3 focus-visible:ring-foreground/30 focus-visible:ring-inset pointer-coarse:min-h-touch aria-[current=page]:bg-line/60 ${isSelected ? "bg-hover ring-1 ring-field ring-inset" : ""} ${isTarget ? "ring-2 ring-foreground" : ""}`}
     >
       {children}
     </button>

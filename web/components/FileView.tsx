@@ -35,11 +35,13 @@ export function FileView({ empty, closed, blocked }: FileViewProps) {
   }
   if (file?.session) {
     return (
-      <NoteView
-        key={file.session.id}
-        session={file.session}
-        contents={contents}
-      />
+      <div className="mx-auto w-full max-w-text">
+        <NoteView
+          key={file.session.id}
+          session={file.session}
+          contents={contents}
+        />
+      </div>
     );
   }
   if (file) {
