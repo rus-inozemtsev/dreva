@@ -4,7 +4,7 @@ import { Tree } from "@/components/Tree";
 export function Brand() {
   return (
     <span className="inline-flex items-center gap-2.5 text-xl font-semibold tracking-tight">
-      <Tree className="size-8" />
+      <Tree className="size-8 text-brand-text" />
       Dreva
     </span>
   );

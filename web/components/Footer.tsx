@@ -27,13 +27,13 @@ const LINK =
 export function Footer({ locale }: { locale: Locale }) {
   const year = new Date().getFullYear();
   return (
-    <footer className="flex flex-col gap-4 text-base text-muted lg:flex-row lg:flex-wrap lg:justify-between lg:gap-x-5">
+    <footer className="flex flex-col gap-6 text-base text-muted lg:flex-row lg:flex-wrap lg:justify-between lg:gap-x-5">
       <p>
         <Link href={localePath(locale)} className={LINK}>
           {messages[locale].shortTitle}
         </Link>
       </p>
-      <div className="flex flex-col gap-4 whitespace-nowrap lg:flex-row lg:gap-5">
+      <div className="flex flex-col gap-6 whitespace-nowrap lg:flex-row lg:gap-5">
         <nav className="flex flex-col items-start gap-3 sm:flex-row sm:gap-5">
           <a href={DOWNLOAD_URL} className={`hidden sm:inline ${LINK}`}>
             {messages[locale].download}

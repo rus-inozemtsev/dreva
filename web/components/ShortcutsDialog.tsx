@@ -48,7 +48,7 @@ export function ShortcutsDialog({ texts, onClose }: ShortcutsDialogProps) {
       className="m-auto w-[calc(100%-2rem)] max-w-dialog-wide rounded-panel bg-background p-5 text-sm text-foreground shadow-xl backdrop:bg-foreground/30 sm:p-6"
     >
       <h2 className="text-lg">{texts.keyboard}</h2>
-      <dl className="my-5 grid grid-cols-[auto_1fr] items-baseline gap-x-5 gap-y-2">
+      <dl className="my-6 grid grid-cols-[auto_1fr] items-baseline gap-x-5 gap-y-2">
         {rows.map(({ keys, text }) => (
           <div key={text} className="contents">
             <dt className="flex gap-1">

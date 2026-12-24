@@ -45,7 +45,7 @@ export function EmptyState({
   if (notes.length === 0) {
     return (
       <section className="m-auto flex max-w-sm flex-col items-center gap-5 py-16 text-center">
-        <Tree className="size-20" />
+        <Tree className="size-20 text-brand-text" />
         <p className="text-base">{texts.emptyTitle}</p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           {create}
@@ -69,12 +69,12 @@ export function EmptyState({
     timeZone: "Europe/Minsk",
   });
   return (
-    <section className="mx-auto w-full max-w-text md:py-10">
+    <section className="mx-auto w-full max-w-text max-md:pt-3 md:py-10">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-2xl">{texts.recent}</h1>
         {create}
       </div>
-      <ul className="mt-5 divide-y divide-line border-y border-line">
+      <ul className="mt-6 divide-y divide-line border-y border-line">
         {recent.map(({ id, title, updatedAt }) => (
           <li key={id}>
             <button

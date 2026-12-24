@@ -15,9 +15,9 @@ export function NotFoundPage({ locale }: { locale: Locale }) {
     <div className="mx-auto flex min-h-svh w-full max-w-page flex-col p-gutter">
       <title>{`${missing.title} — Dreva`}</title>
       <SiteHeader locale={locale} />
-      <main className="flex max-w-text flex-1 flex-col items-start justify-center gap-6 py-16">
+      <main className="flex max-w-text flex-1 flex-col items-start justify-center py-16">
         <h1 className="text-4xl leading-tight">{missing.title}</h1>
-        <p className="text-xl">{missing.text}</p>
+        <p className="mt-4 mb-8 text-xl">{missing.text}</p>
         <Link href={localePath(locale)} className={PRIMARY_BUTTON}>
           {missing.home}
         </Link>

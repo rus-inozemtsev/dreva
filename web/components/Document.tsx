@@ -33,6 +33,7 @@ export function Document({ locale, children }: DocumentProps) {
   return (
     <html
       lang={locale}
+      data-product="dreva"
       className={`${commissioner.variable} antialiased`}
       suppressHydrationWarning
     >
