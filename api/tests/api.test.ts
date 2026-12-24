@@ -12,6 +12,9 @@ const ISSUER = "https://auth.test/api/auth";
 
 const { publicKey, privateKey } = await generateKeyPair("EdDSA");
 
+/** Languages of the users of the auth API. */
+const languages = new Map<string, string>();
+
 /** Auth API that knows one session and one public key. */
 const authServer = Bun.serve({
   port: 0,
@@ -23,8 +26,22 @@ const authServer = Bun.serve({
     "/api/auth/get-session": (request) => {
       const user = request.headers.get("cookie")?.match(/session=(\w+)/)?.[1];
       return Response.json(
-        user ? { user: { id: user, name: "Ann", email: "a@a.test" } } : null,
+        user
+          ? {
+              user: {
+                id: user,
+                name: "Ann",
+                email: "a@a.test",
+                language: languages.get(user) ?? null,
+              },
+            }
+          : null,
       );
+    },
+    "/api/auth/update-user": async (request) => {
+      const user = request.headers.get("cookie")?.match(/session=(\w+)/)?.[1];
+      languages.set(user ?? "", (await request.json()).language);
+      return Response.json({ status: true });
     },
     "/api/auth/sign-out": (request) =>
       new Response("{}", {
@@ -225,7 +242,12 @@ test("keeps the tree valid and isolated between users", async () => {
 
 test("returns the user and passes on the cookies of the sign-out", async () => {
   const me = await call("a", "GET", "/me");
-  expect(me.body).toEqual({ name: "Ann", email: "a@a.test" });
+  expect(me.body).toEqual({
+    id: "a",
+    name: "Ann",
+    email: "a@a.test",
+    language: null,
+  });
   const response = await app.handle(
     new Request(`${ORIGIN}/api/sign-out`, {
       method: "POST",
@@ -239,6 +261,15 @@ test("returns the user and passes on the cookies of the sign-out", async () => {
     origin: "https://other.test",
   });
   expect(foreign.status).toBe(401);
+});
+
+test("changes the language of the account", async () => {
+  const change = (language: string) =>
+    call("linguist", "POST", "/language", { language });
+  expect((await change("be")).status).toBe(204);
+  expect((await change("de")).status).toBe(422);
+  const me = await call("linguist", "GET", "/me");
+  expect(me.body.language).toBe("be");
 });
 
 test("synchronizes notes by their paths", async () => {
