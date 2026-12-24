@@ -14,3 +14,6 @@ export const LOCALE_NAMES = Object.keys(LOCALES) as Locale[];
 export function localePath(locale: Locale, page = ""): string {
   return `${LOCALES[locale]}${page}` || "/";
 }
+
+/** Path of the page about the product without the prefix of a language. */
+export const ABOUT_PAGE = "/about";

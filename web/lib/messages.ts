@@ -3,6 +3,11 @@ import type { ShortcutName } from "@/lib/shortcuts";
 
 /** Texts of the notes page. */
 interface WorkspaceMessages {
+  about: string;
+  removeFolder: string;
+  emptyTitle: string;
+  emptyText: string;
+  recent: string;
   account: string;
   backlinks: string;
   cancel: string;
@@ -13,7 +18,6 @@ interface WorkspaceMessages {
   download: string;
   edit: string;
   editFolder: string;
-  empty: string;
   export: string;
   failed: string;
   folder: string;
@@ -54,6 +58,7 @@ export interface Messages {
   lead: string;
   start: string;
   signIn: string;
+  openNotes: string;
   download: string;
   languages: string;
   ornament: string;
@@ -71,6 +76,7 @@ export const messages: Record<Locale, Messages> = {
     headline: "Ваша персанальная база ведаў, як\u00a0Obsidian",
     lead: "Адкрыйце на Mac любую папку з файламі Markdown і працуйце. Нататкі застаюцца вашымі файламі, а інтэрнэт і акаўнт не патрэбныя.",
     start: "Адкрыць у браўзеры",
+    openNotes: "Адкрыць нататкі",
     signIn: "Увайсці",
     download: "Спампаваць для Mac",
     languages: "Мова",
@@ -108,6 +114,12 @@ export const messages: Record<Locale, Messages> = {
       close: "Зразумела",
     },
     workspace: {
+      about: "Пра Dreva",
+      removeFolder: "Выдаліць папку",
+      emptyTitle: "Тут будуць вашы нататкі",
+      emptyText:
+        "Пішыце ў Markdown і звязвайце нататкі спасылкамі [[назва]]. У праграме для Mac тыя ж нататкі ляжаць файламі ў вашай папцы, а сінк бясплатны.",
+      recent: "Нядаўнія нататкі",
       account: "Акаўнт",
       backlinks: "Спасылаюцца сюды",
       cancel: "Скасаваць",
@@ -120,7 +132,6 @@ export const messages: Record<Locale, Messages> = {
       download: "Спампаваць для Mac",
       edit: "Правіць",
       editFolder: "Змяніць папку",
-      empty: "Стварыце першую нататку або выберыце яе ў спісе.",
       export: "Спампаваць .md",
       failed: "Не атрымалася. Паспрабуйце яшчэ раз.",
       folder: "Папка",
@@ -172,6 +183,7 @@ export const messages: Record<Locale, Messages> = {
     headline: "Ваша персональная база знаний, как\u00a0Obsidian",
     lead: "Откройте на Mac любую папку с файлами Markdown и работайте. Заметки остаются вашими файлами, а интернет и аккаунт не нужны.",
     start: "Открыть в браузере",
+    openNotes: "Открыть заметки",
     signIn: "Войти",
     download: "Скачать для Mac",
     languages: "Язык",
@@ -209,6 +221,12 @@ export const messages: Record<Locale, Messages> = {
       close: "Понятно",
     },
     workspace: {
+      about: "О Dreva",
+      removeFolder: "Удалить папку",
+      emptyTitle: "Здесь будут ваши заметки",
+      emptyText:
+        "Пишите в Markdown и связывайте заметки ссылками [[название]]. В приложении для Mac те же заметки лежат файлами в вашей папке, а синк бесплатный.",
+      recent: "Недавние заметки",
       account: "Аккаунт",
       backlinks: "Ссылаются сюда",
       cancel: "Отмена",
@@ -221,7 +239,6 @@ export const messages: Record<Locale, Messages> = {
       download: "Скачать для Mac",
       edit: "Править",
       editFolder: "Изменить папку",
-      empty: "Создайте первую заметку или выберите её в списке.",
       export: "Скачать .md",
       failed: "Не получилось. Попробуйте ещё раз.",
       folder: "Папка",
@@ -273,6 +290,7 @@ export const messages: Record<Locale, Messages> = {
     headline: "Your personal knowledge base, like\u00a0Obsidian",
     lead: "Open any folder with Markdown files on your Mac and work. The notes stay your files, and neither the internet nor an account is needed.",
     start: "Use in the browser",
+    openNotes: "Open my notes",
     signIn: "Sign in",
     download: "Download for Mac",
     languages: "Language",
@@ -310,6 +328,12 @@ export const messages: Record<Locale, Messages> = {
       close: "Got it",
     },
     workspace: {
+      about: "About Dreva",
+      removeFolder: "Delete folder",
+      emptyTitle: "Your notes will be here",
+      emptyText:
+        "Write in Markdown and connect notes with [[title]] links. In the Mac app the same notes are files in your folder, and the sync is free.",
+      recent: "Recent notes",
       account: "Account",
       backlinks: "Linked from",
       cancel: "Cancel",
@@ -322,7 +346,6 @@ export const messages: Record<Locale, Messages> = {
       download: "Download for Mac",
       edit: "Edit",
       editFolder: "Edit folder",
-      empty: "Create your first note or choose one from the list.",
       export: "Download .md",
       failed: "Something went wrong. Please try again.",
       folder: "Folder",

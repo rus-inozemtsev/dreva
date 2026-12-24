@@ -16,6 +16,6 @@ export async function HomePage({ locale }: { locale: Locale }) {
       accountUrl={accountUrl(locale)}
     />
   ) : (
-    <Landing locale={locale} />
+    <Landing locale={locale} isSignedIn={false} />
   );
 }

@@ -8,13 +8,22 @@ import { StudioLink } from "@/components/StudioLink";
 import { Tree } from "@/components/Tree";
 import { DOWNLOAD_URL } from "@/lib/download";
 import { authPageUrl } from "@/lib/env";
-import type { Locale } from "@/lib/locales";
+import { type Locale, localePath } from "@/lib/locales";
 import { messages } from "@/lib/messages";
 import { PRIMARY_BUTTON, TEXT_BUTTON } from "@/lib/styles";
 
-/** Page for visitors who are not signed in. */
-export function Landing({ locale }: { locale: Locale }) {
+/** Properties of the landing page. */
+interface LandingProps {
+  locale: Locale;
+  isSignedIn: boolean;
+  /** Path of the page without the prefix of a language. */
+  page?: string;
+}
+
+/** Page about the product. A signed-in visitor gets a link to the notes instead of the sign-in. */
+export function Landing({ locale, isSignedIn, page }: LandingProps) {
   const texts = messages[locale];
+  const home = localePath(locale);
   return (
     <div className="mx-auto flex min-h-svh w-full max-w-5xl flex-col px-6 py-6">
       <header className="flex flex-wrap items-center gap-x-6 gap-y-2">
@@ -22,9 +31,16 @@ export function Landing({ locale }: { locale: Locale }) {
           <Brand />
           <StudioLink locale={locale} />
         </span>
-        <LanguageSwitcher current={locale} label={texts.languages} />
-        <a href={authPageUrl(locale, "/sign-in")} className={TEXT_BUTTON}>
-          {texts.signIn}
+        <LanguageSwitcher
+          current={locale}
+          label={texts.languages}
+          page={page}
+        />
+        <a
+          href={isSignedIn ? home : authPageUrl(locale, "/sign-in")}
+          className={TEXT_BUTTON}
+        >
+          {isSignedIn ? texts.openNotes : texts.signIn}
         </a>
       </header>
       <main className="flex flex-1 flex-col justify-center gap-16 py-14">
@@ -38,8 +54,11 @@ export function Landing({ locale }: { locale: Locale }) {
               <a href={DOWNLOAD_URL} className={PRIMARY_BUTTON}>
                 {texts.download}
               </a>
-              <a href={authPageUrl(locale, "/sign-up")} className={TEXT_BUTTON}>
-                {texts.start}
+              <a
+                href={isSignedIn ? home : authPageUrl(locale, "/sign-up")}
+                className={TEXT_BUTTON}
+              >
+                {isSignedIn ? texts.openNotes : texts.start}
               </a>
             </div>
           </div>
