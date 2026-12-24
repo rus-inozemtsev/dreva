@@ -3,7 +3,6 @@
 import { Dialog } from "@/components/Dialog";
 import { question } from "@/lib/state";
 import { useStore } from "@/lib/store";
-import { ACTION_BUTTON, DANGER_BUTTON, TOOL_BUTTON } from "@/lib/styles";
 import { useTexts } from "@/lib/texts";
 
 /** Window with a question that waits for an answer of the user. */
@@ -16,13 +15,17 @@ export function Question() {
   const { title, text, confirm, isDangerous, decline, onAnswer } = current;
   return (
     <Dialog title={title} onClose={() => onAnswer(null)}>
-      {text && <p className="mt-2 wrap-anywhere">{text}</p>}
-      <div className="mt-6 flex flex-wrap items-center gap-2">
+      {text && <p className="wrap-anywhere">{text}</p>}
+      <div className="ui-dialog-buttons">
         <button
           type="button"
           autoFocus
           onClick={() => onAnswer(true)}
-          className={isDangerous ? DANGER_BUTTON : ACTION_BUTTON}
+          className={
+            isDangerous
+              ? "ui-button ui-button-danger"
+              : "ui-button ui-button-primary"
+          }
         >
           {confirm}
         </button>
@@ -30,7 +33,7 @@ export function Question() {
           <button
             type="button"
             onClick={() => onAnswer(false)}
-            className={TOOL_BUTTON}
+            className="ui-button ui-button-quiet"
           >
             {decline}
           </button>
@@ -38,7 +41,7 @@ export function Question() {
         <button
           type="button"
           onClick={() => onAnswer(null)}
-          className={TOOL_BUTTON}
+          className="ui-button ui-button-quiet"
         >
           {texts.cancel}
         </button>

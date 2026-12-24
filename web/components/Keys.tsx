@@ -1,5 +1,4 @@
 import { nameKeys } from "@/lib/keys";
-import { KEY } from "@/lib/styles";
 
 /** Properties of the keys. */
 interface KeysProps {
@@ -9,7 +8,7 @@ interface KeysProps {
 }
 
 /** Name of a shortcut on the platform of the user. */
-export function Keys({ children, className = KEY }: KeysProps) {
+export function Keys({ children, className = "ui-key" }: KeysProps) {
   const name = nameKeys(children);
   return (
     <kbd className={className}>

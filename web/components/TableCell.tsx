@@ -111,7 +111,7 @@ export function TableCell({
         aria-label={label}
         checked={value === true}
         onChange={act}
-        className="block"
+        className="ui-checkbox block"
       />
     </label>
   );

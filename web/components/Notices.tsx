@@ -4,7 +4,7 @@ import { Icon } from "@/components/Icon";
 import { undoRemoval, useRemoval } from "@/lib/removal";
 import { notice } from "@/lib/state";
 import { useStore } from "@/lib/store";
-import { HINT, NOTICE, TOOL_BUTTON } from "@/lib/styles";
+import { HINT, NOTICE } from "@/lib/styles";
 import { useTexts } from "@/lib/texts";
 import { useShortcutText } from "@/lib/use-shortcuts";
 
@@ -24,7 +24,7 @@ export function Notices() {
           type="button"
           aria-label={texts.close}
           onClick={() => notice.set(null)}
-          className={TOOL_BUTTON}
+          className="ui-button ui-button-quiet ui-button-icon"
         >
           <Icon name="close" />
         </button>
@@ -40,7 +40,7 @@ export function Notices() {
       <button
         type="button"
         onClick={() => undoRemoval()}
-        className={`text-foreground! ${TOOL_BUTTON}`}
+        className="ui-button ui-button-quiet"
       >
         {texts.undo}
         <kbd className={HINT}>{undoKeys}</kbd>

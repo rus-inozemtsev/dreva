@@ -15,7 +15,6 @@ import {
 import { switchPlace } from "@/lib/start";
 import { openPlace } from "@/lib/state";
 import { useStore } from "@/lib/store";
-import { MENU_ITEM } from "@/lib/styles";
 import { run } from "@/lib/workspace";
 
 /** Properties of the list. */
@@ -71,7 +70,7 @@ export function PlaceList({ browserName, openLabel }: PlaceListProps) {
           type="button"
           aria-current={place.id === current?.id}
           onClick={() => void change(async () => place)}
-          className={`aria-[current=true]:font-semibold ${MENU_ITEM}`}
+          className="ui-menu-item aria-[current=true]:font-semibold"
         >
           <Icon name={place.handle ? "folder" : "browser"} />
           <span className="truncate">{place.handle?.name ?? browserName}</span>
@@ -80,7 +79,7 @@ export function PlaceList({ browserName, openLabel }: PlaceListProps) {
       <button
         type="button"
         onClick={() => void change(chooseFolder)}
-        className={MENU_ITEM}
+        className="ui-menu-item"
       >
         <Icon name="plus" />
         {openLabel}

@@ -2,7 +2,6 @@
  * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog
  */
 import { type KeyboardEvent, type ReactNode, useEffect, useRef } from "react";
-import { WINDOW } from "@/lib/styles";
 
 /** Properties of the dialog. */
 interface DialogProps {
@@ -42,9 +41,9 @@ export function Dialog({ title, isWide, onClose, children }: DialogProps) {
         onClose();
       }}
       onKeyDown={moveBetweenButtons}
-      className={`${WINDOW} ${isWide ? "max-w-dialog-wide" : "max-w-dialog"}`}
+      className={`ui-dialog ${isWide ? "ui-dialog-wide" : ""}`}
     >
-      <h2 className="text-lg">{title}</h2>
+      <h2 className="ui-dialog-title">{title}</h2>
       {children}
     </dialog>
   );

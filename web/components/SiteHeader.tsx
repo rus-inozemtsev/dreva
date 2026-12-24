@@ -31,13 +31,16 @@ export function SiteHeader({ locale, page }: SiteHeaderProps) {
         </Link>
         <StudioLink locale={locale} />
       </span>
-      <a href={DOCS_URLS[locale]} className={`hidden sm:inline ${TEXT_BUTTON}`}>
+      <a
+        href={DOCS_URLS[locale]}
+        className={`hidden lowercase sm:inline ${TEXT_BUTTON}`}
+      >
         {docs}
       </a>
       <LanguageSwitcher current={locale} label={languages} page={page} />
       <a
         href={appLink(locale, SIGN_IN_PATH)}
-        className={`signed-in:hidden ${TEXT_BUTTON}`}
+        className={`lowercase signed-in:hidden ${TEXT_BUTTON}`}
       >
         {signIn}
       </a>

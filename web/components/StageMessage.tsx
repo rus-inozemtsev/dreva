@@ -3,7 +3,6 @@ import { browserPlace, requestAccess } from "@/lib/places";
 import { switchPlace } from "@/lib/start";
 import { openPlace, type Stage } from "@/lib/state";
 import { useStore } from "@/lib/store";
-import { ACTION_BUTTON, TOOL_BUTTON } from "@/lib/styles";
 import { useTexts } from "@/lib/texts";
 import { run } from "@/lib/workspace";
 
@@ -57,7 +56,11 @@ export function StageMessage({ stage }: StageMessageProps) {
             key={label}
             type="button"
             onClick={() => void run(action)}
-            className={index === 0 ? ACTION_BUTTON : TOOL_BUTTON}
+            className={
+              index === 0
+                ? "ui-button ui-button-primary"
+                : "ui-button ui-button-quiet"
+            }
           >
             {label}
           </button>

@@ -1,4 +1,3 @@
-import { DANGER_BUTTON, OUTLINE_BUTTON } from "@/lib/styles";
 import type { SyncStatus } from "@/lib/sync/syncer";
 import { useTexts } from "@/lib/texts";
 import { currentWorkspace } from "@/lib/workspace";
@@ -43,14 +42,14 @@ export function SyncReport({ status }: SyncReportProps) {
             <button
               type="button"
               onClick={() => void currentWorkspace().syncer?.reset()}
-              className={OUTLINE_BUTTON}
+              className="ui-button ui-button-secondary"
             >
               {texts.syncRestore}
             </button>
             <button
               type="button"
               onClick={() => void currentWorkspace().syncer?.run(true)}
-              className={DANGER_BUTTON}
+              className="ui-button ui-button-danger"
             >
               {texts.syncDelete}
             </button>

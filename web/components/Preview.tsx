@@ -70,6 +70,18 @@ export function Preview({ path, text, contents }: PreviewProps) {
               <span>{children}</span>
             );
           },
+          input({ checked }) {
+            return (
+              <input
+                type="checkbox"
+                checked={checked === true}
+                readOnly
+                aria-readonly
+                tabIndex={-1}
+                className="ui-checkbox pointer-events-none mr-1.5 align-text-bottom"
+              />
+            );
+          },
           img({ src, alt }) {
             const address = typeof src === "string" ? src : "";
             if (EXTERNAL.test(address)) {

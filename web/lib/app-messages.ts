@@ -431,7 +431,7 @@ export const appMessages: Record<Locale, AppMessages> = {
     synced: "Сінхранізавана",
     syncWaits: "Сінхранізацыя чакае вас",
     syncFailed: "Не атрымалася сінхранізаваць",
-    syncOffline: "Без сувязі",
+    syncOffline: "Няма сувязі",
     syncNow: "Сінхранізаваць зараз",
     syncConflicts:
       "Змененыя ў двух месцах. Ваш тэкст у гэтых нататках, тэкст з сервера ў арыгіналах:",

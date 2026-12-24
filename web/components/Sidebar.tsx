@@ -1,4 +1,5 @@
 import { ActionButton } from "@/components/ActionButton";
+import { CreateButton } from "@/components/CreateButton";
 import { EmptyList } from "@/components/EmptyList";
 import { EmptyState } from "@/components/EmptyState";
 import { FolderTools } from "@/components/FolderTools";
@@ -12,7 +13,7 @@ import { StorageState } from "@/components/StorageState";
 import type { AppMessages } from "@/lib/app-messages";
 import { PLACE_MENU } from "@/lib/element-ids";
 import { SIGN_IN_PATH } from "@/lib/locales";
-import { ACTION_BUTTON, HINT, LINK_BUTTON, TOOL_BUTTON } from "@/lib/styles";
+import { HINT, LINK_BUTTON } from "@/lib/styles";
 
 /** Panel with the search, the folders and the notes. On a narrow screen it takes the whole width. */
 export function Sidebar({ texts }: { texts: AppMessages }) {
@@ -30,14 +31,13 @@ export function Sidebar({ texts }: { texts: AppMessages }) {
           /
         </Keys>
       </div>
-      <ActionButton
-        action="createNote"
+      <CreateButton
         aria-label={texts.newNote}
         title={texts.newNote}
-        className={`px-2.5! max-md:hidden ${ACTION_BUTTON}`}
+        className="ui-button-icon max-md:hidden"
       >
         <Icon name="plus" />
-      </ActionButton>
+      </CreateButton>
     </div>
   );
 
@@ -47,12 +47,12 @@ export function Sidebar({ texts }: { texts: AppMessages }) {
         <button
           type="button"
           popoverTarget={PLACE_MENU}
-          className={`-ml-0.5 min-w-0 shrink! ${TOOL_BUTTON}`}
+          className="ui-button ui-button-quiet -ml-0.5 min-w-0 shrink px-2"
         >
           <span className="truncate">
             <PlaceName browserName={texts.inBrowser} />
           </span>
-          <Icon name="chevron" className="size-3 rotate-90" />
+          <Icon name="expand" />
         </button>
         <span className="flex-1" />
         <ListButton
@@ -70,7 +70,7 @@ export function Sidebar({ texts }: { texts: AppMessages }) {
       </div>
       <FolderTools />
       <EmptyList>
-        <EmptyState text={texts.emptyTitle} texts={texts} />
+        <EmptyState text={texts.emptyTitle} texts={texts} isMain />
       </EmptyList>
     </>
   );
@@ -91,12 +91,18 @@ export function Sidebar({ texts }: { texts: AppMessages }) {
         />
       </div>
       <div className="flex flex-col border-t border-line p-2 max-md:hidden">
-        <ActionButton action="openShortcuts" className={TOOL_BUTTON}>
+        <ActionButton
+          action="openShortcuts"
+          className="ui-button ui-button-quiet justify-start"
+        >
           <Icon name="keys" />
           {texts.keyboard}
           <Keys className={`ml-auto ${HINT}`}>?</Keys>
         </ActionButton>
-        <ActionButton action="openSettings" className={TOOL_BUTTON}>
+        <ActionButton
+          action="openSettings"
+          className="ui-button ui-button-quiet justify-start"
+        >
           <Icon name="settings" />
           {texts.settings}
         </ActionButton>

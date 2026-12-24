@@ -6,7 +6,6 @@ import { Footer } from "@/components/Footer";
 import { SiteHeader } from "@/components/SiteHeader";
 import { type Locale, localePath } from "@/lib/locales";
 import { messages } from "@/lib/messages";
-import { PRIMARY_BUTTON } from "@/lib/styles";
 
 /** Page for an address that does not exist. */
 export function NotFoundPage({ locale }: { locale: Locale }) {
@@ -20,7 +19,10 @@ export function NotFoundPage({ locale }: { locale: Locale }) {
           {missing.title}
         </h1>
         <p className="mt-4 mb-8 text-xl">{missing.text}</p>
-        <Link href={localePath(locale)} className={PRIMARY_BUTTON}>
+        <Link
+          href={localePath(locale)}
+          className="ui-button ui-button-brand ui-page-size"
+        >
           {missing.home}
         </Link>
       </main>

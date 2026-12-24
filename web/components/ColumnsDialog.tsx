@@ -1,6 +1,5 @@
 import { Dialog } from "@/components/Dialog";
 import { formatColumn, type Property } from "@/lib/expressions";
-import { ACTION_BUTTON } from "@/lib/styles";
 import {
   isTitle,
   type KnownProperty,
@@ -36,7 +35,7 @@ export function ColumnsDialog({
   );
   return (
     <Dialog title={texts.columns} onClose={onClose}>
-      <ul className="mt-4 max-h-[50dvh] overflow-y-auto border-y border-line py-1 text-sm outline-none">
+      <ul className="max-h-52 overflow-y-auto border-y border-line py-1 text-sm outline-none">
         {[...options, ...others].map((option, index) => {
           const isShown = columns.some((column) => isEqual(column, option));
           return (
@@ -44,6 +43,7 @@ export function ColumnsDialog({
               <label className="flex items-center gap-3 rounded-control px-2 py-1 hover:bg-hover pointer-coarse:min-h-touch">
                 <input
                   type="checkbox"
+                  className="ui-checkbox"
                   autoFocus={index === 0}
                   checked={isShown}
                   disabled={isShown && columns.length === 1}
@@ -61,13 +61,15 @@ export function ColumnsDialog({
           );
         })}
       </ul>
-      <button
-        type="button"
-        onClick={onClose}
-        className={`mt-6 ${ACTION_BUTTON}`}
-      >
-        {texts.close}
-      </button>
+      <div className="ui-dialog-buttons">
+        <button
+          type="button"
+          onClick={onClose}
+          className="ui-button ui-button-primary"
+        >
+          {texts.close}
+        </button>
+      </div>
     </Dialog>
   );
 }

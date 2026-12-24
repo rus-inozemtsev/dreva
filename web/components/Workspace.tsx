@@ -1,9 +1,9 @@
 /**
  * @see https://nextjs.org/docs/app/getting-started/server-and-client-components#interleaving-server-and-client-components
  */
+import { AccountButton } from "@/components/AccountButton";
 import { AccountGate } from "@/components/AccountGate";
 import { AccountMenu } from "@/components/AccountMenu";
-import { AccountName } from "@/components/AccountName";
 import { BackButton } from "@/components/BackButton";
 import { BottomBar } from "@/components/BottomBar";
 import { Brand } from "@/components/Brand";
@@ -25,9 +25,9 @@ import { WorkStart } from "@/components/WorkStart";
 import type { Visitor } from "@/lib/account";
 import { appMessages } from "@/lib/app-messages";
 import { DOWNLOAD_URL } from "@/lib/download";
-import { ACCOUNT_MENU, INSTALL_STEPS } from "@/lib/element-ids";
+import { INSTALL_STEPS } from "@/lib/element-ids";
 import { APP_PATH, type Locale, SIGN_IN_PATH } from "@/lib/locales";
-import { TEXT_BUTTON, TOOL_BUTTON } from "@/lib/styles";
+import { TEXT_BUTTON } from "@/lib/styles";
 
 /** Properties of the working part. */
 interface WorkspaceProps {
@@ -65,19 +65,15 @@ export function Workspace({ locale, visitor }: WorkspaceProps) {
               {texts.signIn}
             </a>
           </AccountGate>
-          <button
-            type="button"
-            popoverTarget={ACCOUNT_MENU}
-            className={`max-w-56 pointer-coarse:min-w-touch pointer-coarse:justify-center ${TOOL_BUTTON}`}
-          >
-            <AccountName visitor={visitor} label={texts.menu} />
-          </button>
+          <AccountButton visitor={visitor} label={texts.menu} />
         </header>
         <Sidebar texts={texts} />
         <main className="col-span-full hidden min-h-0 min-w-0 overflow-y-auto overscroll-contain content-open:block md:col-span-1 md:block">
           <div className="mx-auto flex min-h-full max-w-3xl flex-col px-5 py-6 sm:px-8">
             <FileView
-              empty={<EmptyState text={texts.emptyTitle} texts={texts} />}
+              empty={
+                <EmptyState text={texts.emptyTitle} texts={texts} isMain />
+              }
               closed={<EmptyState text={texts.empty} texts={texts} />}
             />
           </div>

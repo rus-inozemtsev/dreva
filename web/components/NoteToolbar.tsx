@@ -39,7 +39,7 @@ export function NoteToolbar({
     missing: "",
   }[state];
   return (
-    <div className="-mx-2 flex items-center gap-1">
+    <div className="-mr-2 -ml-3 flex items-center gap-1">
       <FolderPicker
         ref={folderRef}
         path={path}

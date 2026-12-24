@@ -4,7 +4,6 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { MENU_ITEM } from "@/lib/styles";
 import { importFiles } from "@/lib/transfer";
 import { run } from "@/lib/workspace";
 
@@ -22,7 +21,7 @@ export function ImportButton({
 }: ImportButtonProps) {
   return (
     <label
-      className={`cursor-pointer focus-within:bg-hover ${isFolder ? "pointer-coarse:hidden" : ""} ${MENU_ITEM}`}
+      className={`ui-menu-item cursor-pointer focus-within:bg-hover focus-within:ring-3 focus-within:ring-foreground/30 focus-within:ring-inset ${isFolder ? "pointer-coarse:hidden" : ""}`}
     >
       {children}
       <input

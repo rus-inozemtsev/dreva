@@ -10,7 +10,7 @@ import { findLeaves } from "@/lib/leaves";
 import { appLink, type Locale } from "@/lib/locales";
 import { type Messages, messages } from "@/lib/messages";
 import { PAGES, TREE } from "@/lib/scene";
-import { PRIMARY_BUTTON, TEXT_BUTTON } from "@/lib/styles";
+import { TEXT_BUTTON } from "@/lib/styles";
 
 /** Properties of the landing page. */
 interface LandingProps {
@@ -18,7 +18,7 @@ interface LandingProps {
 }
 
 /** Size of the tree. On a wide screen its crown goes over the edge of the column. */
-const TREE_SIZE = "w-92.5 max-w-none sm:w-111 md:w-92.5 lg:w-129.5 xl:w-148";
+const TREE_SIZE = "w-95 max-w-none sm:w-114 md:w-95 lg:w-133 xl:w-152";
 
 /** Leaves of the tree. */
 const LEAVES = findLeaves(TREE);
@@ -34,7 +34,7 @@ interface FeatureProps {
 /** Advantage with a small picture. */
 function Feature({ feature }: FeatureProps) {
   return (
-    <li className="grid grid-cols-[auto_1fr] content-start gap-x-4 border-t border-brand-line py-5 sm:grid-rows-[auto_1fr] sm:gap-x-6">
+    <li className="grid grid-cols-[auto_1fr] content-start gap-x-4 border-t border-brand-line pt-4 pb-8 sm:grid-rows-[auto_1fr] sm:gap-x-6">
       <Illustration
         name={feature.illustration}
         className="size-16 sm:row-span-2 sm:size-18"
@@ -67,7 +67,10 @@ export function Landing({ locale }: LandingProps) {
               </h1>
               <p className="mt-4 text-xl">{texts.lead}</p>
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <a href={appLink(locale)} className={PRIMARY_BUTTON}>
+                <a
+                  href={appLink(locale)}
+                  className="ui-button ui-button-brand ui-page-size"
+                >
                   <span className="signed-in:hidden">{texts.start}</span>
                   <span className="hidden signed-in:inline">{texts.open}</span>
                 </a>

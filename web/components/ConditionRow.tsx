@@ -9,13 +9,13 @@ import {
   type Relation,
 } from "@/lib/conditions";
 import { formatColumn, parseColumn } from "@/lib/expressions";
-import { CONDITION_FIELD, TOOL_BUTTON } from "@/lib/styles";
 import {
   type KnownProperty,
   kindOf,
   labelOf,
   listProperties,
 } from "@/lib/table-data";
+import { CONDITION_FIELD } from "@/lib/styles";
 import { useTexts } from "@/lib/texts";
 import type { Folder } from "@/lib/types";
 
@@ -129,7 +129,7 @@ export function ConditionRow({
         aria-label={texts.removeFilter}
         title={texts.removeFilter}
         onClick={onRemove}
-        className={TOOL_BUTTON}
+        className="ui-button ui-button-quiet ui-button-icon"
       >
         <Icon name="close" />
       </button>

@@ -6,7 +6,6 @@
 import { SEARCH_FIELD } from "@/lib/element-ids";
 import { searchText } from "@/lib/state";
 import { useStore } from "@/lib/store";
-import { FIELD } from "@/lib/styles";
 
 /** Field of the search in the notes. */
 export function SearchField({ label }: { label: string }) {
@@ -24,7 +23,7 @@ export function SearchField({ label }: { label: string }) {
       onChange={(event) => searchText.set(event.target.value)}
       placeholder={label}
       aria-label={label}
-      className={`peer appearance-none pl-8! [&::-webkit-search-cancel-button]:grayscale ${FIELD}`}
+      className="ui-field peer appearance-none pl-8 [&::-webkit-search-cancel-button]:grayscale"
     />
   );
 }

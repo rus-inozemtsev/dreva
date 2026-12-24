@@ -3,8 +3,8 @@ import { ConditionRow } from "@/components/ConditionRow";
 import { Icon } from "@/components/Icon";
 import { describeFilter, type FilterNode, type Mode } from "@/lib/base-file";
 import { type Condition, parseCondition } from "@/lib/conditions";
-import { CONDITION_FIELD, TOOL_BUTTON } from "@/lib/styles";
 import type { KnownProperty } from "@/lib/table-data";
+import { CONDITION_FIELD } from "@/lib/styles";
 import { useTexts } from "@/lib/texts";
 import type { Folder } from "@/lib/types";
 
@@ -91,7 +91,7 @@ export function FilterForm({
                 aria-label={texts.removeFilter}
                 title={texts.removeFilter}
                 onClick={remove}
-                className={TOOL_BUTTON}
+                className="ui-button ui-button-quiet ui-button-icon"
               >
                 <Icon name="close" />
               </button>
@@ -117,7 +117,7 @@ export function FilterForm({
         <button
           type="button"
           onClick={() => setHasDraft(true)}
-          className={TOOL_BUTTON}
+          className="ui-button ui-button-quiet"
         >
           <Icon name="plus" />
           {texts.addFilter}

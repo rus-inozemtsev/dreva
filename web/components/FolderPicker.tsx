@@ -5,7 +5,6 @@ import type { Ref } from "react";
 import { Icon } from "@/components/Icon";
 import { flattenTree, INDENT } from "@/lib/folders";
 import { fileName, folderOf, joinPath } from "@/lib/paths";
-import { TOOL_BUTTON } from "@/lib/styles";
 import { useTexts } from "@/lib/texts";
 import type { Folder } from "@/lib/types";
 
@@ -27,7 +26,7 @@ export function FolderPicker({
 }: FolderPickerProps) {
   const texts = useTexts();
   return (
-    <label className={`min-w-0 shrink! ${TOOL_BUTTON}`}>
+    <label className="ui-button ui-button-quiet min-w-0 shrink has-focus-visible:ring-3 has-focus-visible:ring-foreground/30">
       <Icon name="folder" />
       <select
         ref={ref}
@@ -36,7 +35,7 @@ export function FolderPicker({
         onChange={({ target }) =>
           onMove(joinPath(target.value || null, fileName(path)))
         }
-        className="field-sizing-content max-w-40 appearance-none truncate bg-transparent outline-none focus-visible:underline pointer-coarse:text-base"
+        className="field-sizing-content max-w-40 appearance-none truncate bg-transparent outline-none pointer-coarse:text-base"
       >
         <option value="">{texts.noFolder}</option>
         {flattenTree(folders).map(({ folder, depth }) => (

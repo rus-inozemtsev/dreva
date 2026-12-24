@@ -12,7 +12,6 @@ import { DOCS_URLS } from "@/lib/docs";
 import { DOWNLOAD_URL } from "@/lib/download";
 import { ACCOUNT_MENU } from "@/lib/element-ids";
 import { ACCOUNT_PATH, type Locale, localePath } from "@/lib/locales";
-import { MENU, MENU_ITEM } from "@/lib/styles";
 
 /** Properties of the menu. */
 interface AccountMenuProps {
@@ -28,28 +27,28 @@ export function AccountMenu({ locale, visitor, texts }: AccountMenuProps) {
       id={ACCOUNT_MENU}
       popover="auto"
       aria-label={texts.menu}
-      className={`fixed inset-auto top-[calc(env(safe-area-inset-top)+3.25rem)] right-[calc(env(safe-area-inset-right)+1rem)] w-max min-w-52 ${MENU}`}
+      className="ui-menu fixed inset-auto top-[calc(env(safe-area-inset-top)+3.25rem)] right-[calc(env(safe-area-inset-right)+1rem)] w-max min-w-52"
     >
       <AccountGate visitor={visitor} audience="user">
-        <a href={ACCOUNT_PATH} className={MENU_ITEM}>
+        <a href={ACCOUNT_PATH} className="ui-menu-item">
           {texts.account}
         </a>
       </AccountGate>
-      <ActionButton action="openSettings" className={MENU_ITEM}>
+      <ActionButton action="openSettings" className="ui-menu-item">
         {texts.settings}
       </ActionButton>
-      <a href={DOWNLOAD_URL} className={`max-md:hidden ${MENU_ITEM}`}>
+      <a href={DOWNLOAD_URL} className="ui-menu-item max-md:hidden">
         {texts.download}
       </a>
       <InstallButton label={texts.install} />
-      <a href={DOCS_URLS[locale]} className={MENU_ITEM}>
+      <a href={DOCS_URLS[locale]} className="ui-menu-item">
         {texts.docs}
       </a>
-      <a href={localePath(locale)} className={MENU_ITEM}>
+      <a href={localePath(locale)} className="ui-menu-item">
         {texts.about}
       </a>
       <AccountGate visitor={visitor} audience="user">
-        <SignOutButton page={localePath(locale)} className={MENU_ITEM}>
+        <SignOutButton page={localePath(locale)} className="ui-menu-item">
           {texts.signOut}
         </SignOutButton>
       </AccountGate>

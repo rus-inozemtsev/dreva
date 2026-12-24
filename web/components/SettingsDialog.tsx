@@ -9,7 +9,6 @@ import type { AppMessages } from "@/lib/app-messages";
 import { SETTINGS } from "@/lib/element-ids";
 import { publicUrl } from "@/lib/env";
 import { SIGN_IN_PATH } from "@/lib/locales";
-import { ACTION_BUTTON, OUTLINE_BUTTON, WINDOW } from "@/lib/styles";
 
 /** Properties of the settings. */
 interface SettingsDialogProps {
@@ -20,24 +19,21 @@ interface SettingsDialogProps {
 /** Window with the state of the synchronization and the data of this browser. */
 export function SettingsDialog({ visitor, texts }: SettingsDialogProps) {
   return (
-    <dialog
-      id={SETTINGS}
-      aria-label={texts.settings}
-      className={`max-w-dialog ${WINDOW}`}
-    >
-      <h2 className="text-lg">{texts.settings}</h2>
-      <section className="mt-5 flex flex-col items-start gap-3">
-        <h3 className="font-semibold">{texts.syncTitle}</h3>
-        <SyncDetails server={publicUrl().host} />
-        <AccountGate visitor={visitor} audience="guest">
-          <a href={SIGN_IN_PATH} className={ACTION_BUTTON}>
-            {texts.signIn}
-          </a>
-        </AccountGate>
-      </section>
-      <div className="mt-6 flex items-center justify-between gap-2 border-t border-line pt-4">
+    <dialog id={SETTINGS} aria-label={texts.settings} className="ui-dialog">
+      <h2 className="ui-dialog-title">{texts.settings}</h2>
+      <div className="ui-settings">
+        <section>
+          <SyncDetails server={publicUrl().host} />
+          <AccountGate visitor={visitor} audience="guest">
+            <a href={SIGN_IN_PATH} className="ui-button ui-button-primary">
+              {texts.signIn}
+            </a>
+          </AccountGate>
+        </section>
+      </div>
+      <div className="ui-dialog-buttons justify-between">
         <form method="dialog">
-          <button type="submit" className={OUTLINE_BUTTON}>
+          <button type="submit" className="ui-button ui-button-secondary">
             {texts.done}
           </button>
         </form>

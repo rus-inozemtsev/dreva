@@ -10,6 +10,7 @@ import {
 import { type PropertyValue, setProperty } from "@/lib/front-matter";
 import type { NoteStore } from "@/lib/note-store";
 import { fileName } from "@/lib/paths";
+import { describeTime } from "@/lib/sync-text";
 import type { Vault } from "@/lib/vault/vault";
 
 /** Property that occurs in the notes. */
@@ -138,10 +139,7 @@ export function describeValue(property: Property, value: CellValue): string {
     property.scope === "file" &&
     property.name !== "size"
   ) {
-    return new Date(value * 1000).toLocaleString([], {
-      dateStyle: "short",
-      timeStyle: "short",
-    });
+    return describeTime(value * 1000);
   }
   return String(value).replace(
     /\[\[(?:[^[\]|]*\|)?([^[\]|]+)\]\]/g,

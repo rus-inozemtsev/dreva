@@ -54,7 +54,7 @@ export function TableView({ path, contents }: TableViewProps) {
         onEnter={() => titleRef.current?.blur()}
       />
       {error && (
-        <p role="alert" className="text-danger">
+        <p role="alert" className="ui-error">
           {error}
         </p>
       )}

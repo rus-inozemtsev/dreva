@@ -38,7 +38,7 @@ const HIGHLIGHT = HighlightStyle.define([
   {
     tag: tags.monospace,
     fontFamily: "ui-monospace, monospace",
-    fontSize: "0.9em",
+    fontSize: "var(--text-sm)",
   },
   { tag: [tags.link, tags.url], color: "var(--danger)" },
   {
@@ -51,8 +51,11 @@ const HIGHLIGHT = HighlightStyle.define([
 const THEME = EditorView.theme({
   "&": { fontSize: "inherit" },
   "&.cm-focused": { outline: "none" },
-  ".cm-scroller": { fontFamily: "inherit", lineHeight: "1.65" },
-  ".cm-content": { padding: "0", minHeight: "50vh" },
+  ".cm-scroller": {
+    fontFamily: "inherit",
+    lineHeight: "var(--leading-relaxed)",
+  },
+  ".cm-content": { padding: "0", minHeight: "calc(var(--spacing) * 80)" },
   ".cm-line": { padding: "0" },
   ".cm-placeholder": { color: "var(--muted)" },
   ".cm-tooltip.cm-tooltip-autocomplete": {

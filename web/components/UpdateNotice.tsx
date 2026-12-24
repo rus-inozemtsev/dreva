@@ -8,7 +8,7 @@ import {
   watchServiceWorker,
 } from "@/lib/service-worker";
 import { stage } from "@/lib/state";
-import { NOTICE, TOOL_BUTTON } from "@/lib/styles";
+import { NOTICE } from "@/lib/styles";
 import { currentNotes } from "@/lib/workspace";
 
 /** Properties of the message about a new version. */
@@ -44,7 +44,7 @@ export function UpdateNotice({ locale, text, action }: UpdateNoticeProps) {
       <button
         type="button"
         onClick={() => void update(worker)}
-        className={`text-foreground! ${TOOL_BUTTON}`}
+        className="ui-button ui-button-quiet"
       >
         {action}
       </button>

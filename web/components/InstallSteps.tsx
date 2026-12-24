@@ -1,5 +1,3 @@
-import { ACTION_BUTTON, WINDOW } from "@/lib/styles";
-
 /** Properties of the steps. */
 interface InstallStepsProps {
   id: string;
@@ -12,15 +10,15 @@ interface InstallStepsProps {
 /** Window with the steps of the installation in Safari. */
 export function InstallSteps({ id, title, steps, done }: InstallStepsProps) {
   return (
-    <dialog id={id} aria-label={title} className={`max-w-dialog ${WINDOW}`}>
-      <h2 className="text-lg">{title}</h2>
-      <ol className="mt-3 flex list-decimal flex-col gap-2 pl-5">
+    <dialog id={id} aria-label={title} className="ui-dialog">
+      <h2 className="ui-dialog-title">{title}</h2>
+      <ol className="flex list-decimal flex-col gap-2 pl-5">
         {steps.map((step) => (
           <li key={step}>{step}</li>
         ))}
       </ol>
-      <form method="dialog" className="mt-6">
-        <button type="submit" className={ACTION_BUTTON}>
+      <form method="dialog" className="ui-dialog-buttons">
+        <button type="submit" className="ui-button ui-button-primary">
           {done}
         </button>
       </form>

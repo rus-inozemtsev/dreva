@@ -1,10 +1,10 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { SyncReport } from "@/components/SyncReport";
 import { account } from "@/lib/account";
 import { openPlace } from "@/lib/state";
 import { useStore } from "@/lib/store";
-import { OUTLINE_BUTTON, TOOL_BUTTON } from "@/lib/styles";
 import { describeSync, describeTime } from "@/lib/sync-text";
 import { syncedAt, syncStatus } from "@/lib/sync/syncer";
 import { errorText, useTexts } from "@/lib/texts";
@@ -19,35 +19,55 @@ export function SyncDetails({ server }: { server: string }) {
   const time = useStore(syncedAt);
   if (!user) {
     return (
-      <p>
-        {place?.handle
-          ? texts.folderHint
-          : `${texts.onlyHere}. ${texts.onlyHereHint}`}
-      </p>
+      <>
+        <h3>{texts.syncTitle}</h3>
+        <p>
+          {place?.handle
+            ? texts.folderHint
+            : `${texts.onlyHere}. ${texts.onlyHereHint}`}
+        </p>
+      </>
     );
   }
+  const userName = user.name?.trim();
   const isOn = status.state !== "off";
-  const rows = [
-    [texts.account, user.email],
+  const rows: [string, ReactNode][] = [
+    [
+      texts.account,
+      userName ? (
+        <>
+          {userName}
+          <span className="block text-muted">{user.email}</span>
+        </>
+      ) : (
+        user.email
+      ),
+    ],
     [texts.notes, place?.handle?.name ?? texts.inBrowser],
     [texts.server, server],
     [texts.lastSync, time === null ? texts.notYet : describeTime(time)],
   ];
   return (
     <>
-      <p role="status" className="text-muted">
-        {describeSync(texts, status)}
-      </p>
-      <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5">
+      <div className="flex flex-wrap items-baseline gap-x-3">
+        <h3>{texts.syncTitle}</h3>
+        <p role="status" className="text-muted">
+          {describeSync(texts, status)}
+        </p>
+      </div>
+      <dl className="flex flex-col gap-2">
         {rows.map(([name, value]) => (
-          <div key={name} className="contents">
-            <dt className="text-muted">{name}</dt>
-            <dd className="min-w-0 wrap-anywhere">{value}</dd>
+          <div
+            key={name}
+            className="flex flex-col gap-x-4 sm:flex-row sm:justify-between"
+          >
+            <dt className="shrink-0 text-muted">{name}</dt>
+            <dd className="min-w-0 wrap-anywhere sm:text-right">{value}</dd>
           </div>
         ))}
       </dl>
       {status.state === "failed" && (
-        <p role="alert" className="text-danger">
+        <p role="alert" className="ui-error">
           {errorText(texts, status.error)}
         </p>
       )}
@@ -55,13 +75,13 @@ export function SyncDetails({ server }: { server: string }) {
       <p className="text-muted">
         {place?.handle && !isOn ? texts.syncAbout : texts.syncNote}
       </p>
-      <div className="flex flex-wrap items-center gap-1">
+      <div className="flex flex-wrap items-center gap-2">
         {isOn ? (
           <button
             type="button"
             disabled={status.state === "syncing"}
             onClick={() => void currentWorkspace().syncer?.run()}
-            className={OUTLINE_BUTTON}
+            className="ui-button ui-button-secondary"
           >
             {status.state === "failed" ? texts.retry : texts.syncNow}
           </button>
@@ -70,7 +90,7 @@ export function SyncDetails({ server }: { server: string }) {
             <button
               type="button"
               onClick={() => void run(() => setSync(true))}
-              className={OUTLINE_BUTTON}
+              className="ui-button ui-button-secondary"
             >
               {texts.syncOn}
             </button>
@@ -80,7 +100,7 @@ export function SyncDetails({ server }: { server: string }) {
           <button
             type="button"
             onClick={() => void run(() => setSync(false))}
-            className={TOOL_BUTTON}
+            className="ui-button ui-button-quiet"
           >
             {texts.stopSync}
           </button>

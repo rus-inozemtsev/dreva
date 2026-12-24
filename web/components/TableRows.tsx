@@ -22,7 +22,7 @@ export function TableRows({ path, base, view, table, rows }: TableRowsProps) {
   return (
     <>
       {unsupported && (
-        <p role="alert" className="text-danger">
+        <p role="alert" className="ui-error">
           {texts.unsupported} <code>{unsupported}</code>
         </p>
       )}

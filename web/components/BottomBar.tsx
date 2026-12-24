@@ -2,9 +2,9 @@
  * @see https://developer.mozilla.org/en-US/docs/Web/CSS/env
  */
 import { ActionButton } from "@/components/ActionButton";
+import { CreateButton } from "@/components/CreateButton";
 import { Icon } from "@/components/Icon";
 import type { AppMessages } from "@/lib/app-messages";
-import { ACTION_BUTTON } from "@/lib/styles";
 
 /** Styles of an item of the bar. */
 const ITEM =
@@ -25,10 +25,10 @@ export function BottomBar({ texts }: { texts: AppMessages }) {
         <Icon name="search" />
         {texts.search}
       </ActionButton>
-      <ActionButton action="createNote" className={`ml-auto ${ACTION_BUTTON}`}>
+      <CreateButton countsFolders className="ml-auto">
         <Icon name="plus" />
         {texts.create}
-      </ActionButton>
+      </CreateButton>
     </div>
   );
 }

@@ -1,6 +1,5 @@
 import { Icon, type IconName } from "@/components/Icon";
 import type { ShortcutName } from "@/lib/shortcuts";
-import { TOOL_BUTTON } from "@/lib/styles";
 import { useShortcutText } from "@/lib/use-shortcuts";
 
 /** Properties of a button of a toolbar. */
@@ -33,7 +32,7 @@ export function ToolButton({
       aria-label={hasLabel ? undefined : label}
       aria-expanded={isExpanded}
       onClick={onClick}
-      className={`pointer-coarse:min-w-touch pointer-coarse:justify-center ${TOOL_BUTTON} ${className}`}
+      className={`ui-button ui-button-quiet ${hasLabel ? "" : "ui-button-icon"} aria-expanded:bg-hover aria-expanded:text-foreground ${className}`}
     >
       <Icon name={icon} />
       {hasLabel && label}

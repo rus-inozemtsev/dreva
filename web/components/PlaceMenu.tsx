@@ -7,7 +7,6 @@ import { ImportButton } from "@/components/ImportButton";
 import { PlaceList } from "@/components/PlaceList";
 import type { AppMessages } from "@/lib/app-messages";
 import { PLACE_MENU } from "@/lib/element-ids";
-import { MENU, MENU_ITEM } from "@/lib/styles";
 
 /** Menu with the places of the notes and with the ways to add and to download files. */
 export function PlaceMenu({ texts }: { texts: AppMessages }) {
@@ -16,7 +15,7 @@ export function PlaceMenu({ texts }: { texts: AppMessages }) {
       id={PLACE_MENU}
       popover="auto"
       aria-label={texts.places}
-      className={`fixed inset-auto top-[calc(env(safe-area-inset-top)+8.75rem)] left-[calc(env(safe-area-inset-left)+0.75rem)] w-max max-w-72 min-w-56 ${MENU}`}
+      className="ui-menu fixed inset-auto top-[calc(env(safe-area-inset-top)+8.75rem)] left-[calc(env(safe-area-inset-left)+0.75rem)] w-max max-w-72 min-w-56"
     >
       <PlaceList browserName={texts.inBrowser} openLabel={texts.openFolder} />
       <ImportButton>
@@ -31,7 +30,7 @@ export function PlaceMenu({ texts }: { texts: AppMessages }) {
         action="exportAll"
         popoverTarget={PLACE_MENU}
         popoverTargetAction="hide"
-        className={MENU_ITEM}
+        className="ui-menu-item"
       >
         <Icon name="download" />
         {texts.exportAll}

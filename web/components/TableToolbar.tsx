@@ -1,7 +1,6 @@
 import { Icon } from "@/components/Icon";
 import { ToolButton } from "@/components/ToolButton";
 import { removeItem } from "@/lib/note-actions";
-import { TOOL_BUTTON } from "@/lib/styles";
 import { useTexts } from "@/lib/texts";
 import { downloadFile } from "@/lib/transfer";
 import type { Table } from "@/lib/use-table";
@@ -26,15 +25,15 @@ export function TableToolbar({
 }: TableToolbarProps) {
   const texts = useTexts();
   return (
-    <div className="-mx-2 flex flex-wrap items-center gap-1 max-sm:gap-0">
+    <div className="-mr-2 -ml-3 flex flex-wrap items-center gap-1 max-sm:gap-0">
       {base && base.views.length > 1 && (
-        <label className={`min-w-24 shrink! ${TOOL_BUTTON}`}>
+        <label className="ui-button ui-button-quiet min-w-24 shrink has-focus-visible:ring-3 has-focus-visible:ring-foreground/30">
           <Icon name="table" />
           <select
             aria-label={texts.tableView}
             value={position}
             onChange={({ target }) => selectView(Number(target.value))}
-            className="field-sizing-content max-w-40 appearance-none truncate bg-transparent outline-none focus-visible:underline pointer-coarse:text-base"
+            className="field-sizing-content max-w-40 appearance-none truncate bg-transparent outline-none pointer-coarse:text-base"
           >
             {base.views.map(({ name }, index) => (
               <option key={`${index} ${name}`} value={index}>
@@ -42,7 +41,7 @@ export function TableToolbar({
               </option>
             ))}
           </select>
-          <Icon name="chevron" className="size-3 rotate-90" />
+          <Icon name="expand" />
         </label>
       )}
       {view && (
