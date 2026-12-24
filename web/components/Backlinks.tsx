@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { titleOf } from "@/lib/paths";
+import { LINK_BUTTON } from "@/lib/styles";
 import { useTexts } from "@/lib/texts";
 import type { Contents } from "@/lib/types";
 import { currentNotes, open } from "@/lib/workspace";
@@ -47,7 +48,7 @@ export function Backlinks({ path, contents }: BacklinksProps) {
             <button
               type="button"
               onClick={() => void open(source)}
-              className="text-left text-danger outline-none hover:underline focus-visible:underline pointer-coarse:min-h-touch"
+              className={`text-left ${LINK_BUTTON}`}
             >
               {titleOf(source)}
             </button>
