@@ -19,7 +19,7 @@ export function CookieNotice({ locale }: { locale: Locale }) {
   return (
     <aside
       aria-label={cookies.title}
-      className="fixed inset-x-4 bottom-4 z-30 flex flex-col items-start gap-3 rounded-panel border border-line bg-background p-4 text-base shadow-lg sm:left-auto sm:max-w-sm cookie-notice-closed:hidden"
+      className="fixed inset-x-4 bottom-[calc(var(--bottom-bar,0px)+1rem)] z-30 flex flex-col items-start gap-3 rounded-panel border border-line bg-background p-4 text-base shadow-lg sm:left-auto sm:max-w-sm cookie-notice-closed:hidden"
     >
       <p className="leading-snug">
         {cookies.text}{" "}

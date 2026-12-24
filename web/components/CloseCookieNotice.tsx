@@ -1,6 +1,6 @@
 "use client";
 
-import { closeCookieNotice } from "@/lib/cookie-notice";
+import { closeCookieNotice } from "@/lib/visitor";
 import { NOTICE_BUTTON } from "@/lib/styles";
 
 /** Button that closes the cookie notice. */

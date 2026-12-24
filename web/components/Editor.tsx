@@ -2,6 +2,7 @@
  * @see https://codemirror.net/docs/guide/
  * @see https://codemirror.net/examples/autocompletion/
  * @see https://codemirror.net/examples/styling/
+ * @see https://codemirror.net/docs/ref/#state.EditorState^lineSeparator
  */
 "use client";
 
@@ -19,7 +20,7 @@ import {
 } from "@codemirror/commands";
 import { markdown, markdownLanguage } from "@codemirror/lang-markdown";
 import { HighlightStyle, syntaxHighlighting } from "@codemirror/language";
-import { EditorState } from "@codemirror/state";
+import { EditorState, type Extension } from "@codemirror/state";
 import { EditorView, keymap, placeholder } from "@codemirror/view";
 import { tags } from "@lezer/highlight";
 import { useEffect, useEffectEvent, useRef } from "react";
@@ -70,11 +71,30 @@ const THEME = EditorView.theme({
   },
 });
 
+/**
+ * Returns the extensions that keep carriage returns inside a text.
+ *
+ * - divides the text into lines only at line feeds
+ * - removes carriage returns from pasted text
+ */
+function keepCarriageReturns(text: string): Extension {
+  return text.includes("\r")
+    ? [
+        EditorState.lineSeparator.of("\n"),
+        EditorView.clipboardInputFilter.of((pasted) =>
+          pasted.replace(/\r\n?/g, "\n"),
+        ),
+      ]
+    : [];
+}
+
 /** Properties of the editor. */
 interface EditorProps {
   initialText: string;
   label: string;
   hint: string;
+  /** If false, takes the focus only when no other element has it. */
+  takesFocus: boolean;
   /** Titles that are suggested in links. */
   titles: string[];
   onChange: (text: string) => void;
@@ -85,6 +105,7 @@ export function Editor({
   initialText,
   label,
   hint,
+  takesFocus,
   titles,
   onChange,
 }: EditorProps) {
@@ -123,6 +144,7 @@ export function Editor({
         doc: initialText,
         extensions: [
           history(),
+          keepCarriageReturns(initialText),
           markdown({ base: markdownLanguage }),
           syntaxHighlighting(HIGHLIGHT),
           autocompletion({
@@ -150,7 +172,9 @@ export function Editor({
         ],
       }),
     });
-    view.focus();
+    if (takesFocus || document.activeElement === document.body) {
+      view.focus();
+    }
     return view;
   });
 

@@ -6,9 +6,8 @@ import { Illustration } from "@/components/Illustration";
 import { Scene } from "@/components/Scene";
 import { SiteHeader } from "@/components/SiteHeader";
 import { DOWNLOAD_URL } from "@/lib/download";
-import { authPageUrl } from "@/lib/env";
 import { findLeaves } from "@/lib/leaves";
-import { type Locale, localePath } from "@/lib/locales";
+import { appLink, type Locale } from "@/lib/locales";
 import { type Messages, messages } from "@/lib/messages";
 import { PAGES, TREE } from "@/lib/scene";
 import { PRIMARY_BUTTON, TEXT_BUTTON } from "@/lib/styles";
@@ -16,9 +15,6 @@ import { PRIMARY_BUTTON, TEXT_BUTTON } from "@/lib/styles";
 /** Properties of the landing page. */
 interface LandingProps {
   locale: Locale;
-  isSignedIn: boolean;
-  /** Path of the page without the prefix of a language. */
-  page?: string;
 }
 
 /** Size of the tree. On a wide screen its crown goes over the edge of the column. */
@@ -50,20 +46,19 @@ function Feature({ feature }: FeatureProps) {
 }
 
 /**
- * Page about the product. A signed-in visitor gets a link to the notes instead of the sign-in.
+ * Page about the product. The main button opens the working part.
  *
  * - shows the common advantages next to the tree
  * - shows the main advantage of the product larger than the others
  * - shows the rest in two equal columns
  */
-export function Landing({ locale, isSignedIn, page }: LandingProps) {
+export function Landing({ locale }: LandingProps) {
   const texts = messages[locale];
-  const home = localePath(locale);
   const [main, ...others] = texts.features.slice(COMMON_COUNT);
   return (
     <div className="overflow-x-clip">
       <div className="mx-auto flex min-h-svh w-full max-w-page flex-col p-gutter">
-        <SiteHeader locale={locale} page={page} />
+        <SiteHeader locale={locale} />
         <main className="flex-1 py-16">
           <div className="grid gap-x-10 gap-y-16 md:grid-cols-[1fr_16rem] lg:grid-cols-[1fr_25rem] *:min-w-0">
             <section>
@@ -72,14 +67,15 @@ export function Landing({ locale, isSignedIn, page }: LandingProps) {
               </h1>
               <p className="mt-4 text-xl">{texts.lead}</p>
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <a href={DOWNLOAD_URL} className={PRIMARY_BUTTON}>
-                  {texts.download}
+                <a href={appLink(locale)} className={PRIMARY_BUTTON}>
+                  <span className="signed-in:hidden">{texts.start}</span>
+                  <span className="hidden signed-in:inline">{texts.open}</span>
                 </a>
                 <a
-                  href={isSignedIn ? home : authPageUrl(locale, "/sign-up")}
-                  className={TEXT_BUTTON}
+                  href={DOWNLOAD_URL}
+                  className={`hidden sm:inline ${TEXT_BUTTON}`}
                 >
-                  {isSignedIn ? texts.openNotes : texts.start}
+                  {texts.download}
                 </a>
               </div>
             </section>

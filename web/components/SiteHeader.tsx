@@ -2,15 +2,12 @@
  * @see https://nextjs.org/docs/app/api-reference/components/link
  */
 import Link from "next/link";
-import { AccountMenu } from "@/components/AccountMenu";
 import { Brand } from "@/components/Brand";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { StudioLink } from "@/components/StudioLink";
 import { DOCS_URLS } from "@/lib/docs";
-import { accountUrl, authPageUrl } from "@/lib/env";
-import { type Locale, localePath } from "@/lib/locales";
+import { appLink, type Locale, localePath, SIGN_IN_PATH } from "@/lib/locales";
 import { messages } from "@/lib/messages";
-import { getAccount } from "@/lib/session";
 import { TEXT_BUTTON } from "@/lib/styles";
 
 /** Properties of the header. */
@@ -20,15 +17,8 @@ interface SiteHeaderProps {
   page?: string;
 }
 
-/**
- * Header of the pages of the website.
- *
- * - shows the mark, the name of the product and the link to the studio
- * - shows the account menu to a signed-in visitor
- * - shows the links to the documentation and to the sign-in and the languages to the others
- */
-export async function SiteHeader({ locale, page }: SiteHeaderProps) {
-  const account = await getAccount();
+/** Header of the pages of the website. The link to the sign-in is hidden from signed-in visitors. */
+export function SiteHeader({ locale, page }: SiteHeaderProps) {
   const { docs, languages, signIn } = messages[locale];
   return (
     <header className="flex h-10 items-center gap-3 text-base sm:gap-6">
@@ -41,27 +31,16 @@ export async function SiteHeader({ locale, page }: SiteHeaderProps) {
         </Link>
         <StudioLink locale={locale} />
       </span>
-      {account ? (
-        <AccountMenu
-          locale={locale}
-          account={account}
-          accountUrl={accountUrl(locale)}
-          page={page}
-        />
-      ) : (
-        <>
-          <a
-            href={DOCS_URLS[locale]}
-            className={`hidden sm:inline ${TEXT_BUTTON}`}
-          >
-            {docs}
-          </a>
-          <LanguageSwitcher current={locale} label={languages} page={page} />
-          <a href={authPageUrl(locale, "/sign-in")} className={TEXT_BUTTON}>
-            {signIn}
-          </a>
-        </>
-      )}
+      <a href={DOCS_URLS[locale]} className={`hidden sm:inline ${TEXT_BUTTON}`}>
+        {docs}
+      </a>
+      <LanguageSwitcher current={locale} label={languages} page={page} />
+      <a
+        href={appLink(locale, SIGN_IN_PATH)}
+        className={`signed-in:hidden ${TEXT_BUTTON}`}
+      >
+        {signIn}
+      </a>
     </header>
   );
 }

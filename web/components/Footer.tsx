@@ -35,7 +35,7 @@ export function Footer({ locale }: { locale: Locale }) {
         </Link>
       </p>
       <div className="flex flex-col gap-6 whitespace-nowrap lg:flex-row lg:gap-4">
-        <nav className="flex flex-col items-start gap-3 sm:flex-row sm:gap-5 lg:gap-4">
+        <nav className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:gap-x-5 lg:gap-4">
           <a href={DOCS_URLS[locale]} className={LINK}>
             {messages[locale].docs}
           </a>

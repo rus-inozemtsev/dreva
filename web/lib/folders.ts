@@ -1,7 +1,10 @@
 import type { Folder } from "@/lib/types";
 
+/** Indentation of one level of a drop-down list with folders. */
+export const INDENT = "\u00a0\u00a0\u00a0";
+
 /** Folder with its depth in the tree. */
-export interface TreeItem {
+interface TreeItem {
   folder: Folder;
   depth: number;
 }

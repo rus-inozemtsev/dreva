@@ -5,7 +5,10 @@
 services:
   # Website. The only service with a public domain. Forwards /api/* to the API.
   dreva-web:
-    build: ./web
+    build:
+      context: ./web
+      args:
+        PUBLIC_URL: ${PUBLIC_URL:?}
     environment:
       DREVA_API_URL: ${DREVA_API_URL:?}
       AUTH_URL: ${AUTH_URL:?}

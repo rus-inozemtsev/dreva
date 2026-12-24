@@ -8,7 +8,7 @@ export const en: LegalDocuments = {
     text: `
 Effective from 24 December 2026.
 
-Dreva has no ads and no analytics. The Mac app keeps your notes as files on your computer and needs no account. The notes on the site need an account and are stored on our server.
+Dreva has no ads and no analytics. Without an account your notes stay with you: in the browser on the site, in your folder in the Mac app. They get to our server only if you sign in and they start to sync.
 
 ## Account
 
@@ -22,11 +22,14 @@ We send emails to confirm your address and to reset the password through Resend,
 
 ## Notes on the site
 
-- We store the titles and texts of your notes, the names of your folders, the links between notes, and the dates of creation and change. They are tied to the identifier of your account.
+- Without an account, the notes, tables and pictures are in the database of your browser, and we do not receive them. The browser can erase them, for example when it runs out of space or when you clear its data, so keep a copy.
+- If you sign in, the notes and tables of the browser are added to the account and stored on our server: their titles, texts, folders, the links between them and dates. Pictures are not sent.
+- In Chrome and Edge you can open a folder of your computer. The site reads and changes the files in it with your permission. The notes of the folder are sent to the server only if you turn on its sync.
 - Other users do not see your notes.
-- **Notes are not end-to-end encrypted.** Whoever manages the server is technically able to open them, so do not keep passwords in notes.
-- Notes are stored until you delete them. A deleted note is removed from the database at once, and you cannot bring it back.
-- You can download each note as a Markdown file.
+- **Notes are not end-to-end encrypted.** Whoever manages the server is technically able to open synced notes, so do not keep passwords in them.
+- Synced notes are stored until you delete them. A deleted note is removed from the server, and you cannot bring it back.
+- When you sign out, the notes in the browser are erased and stay on the server. A folder on your computer does not change.
+- You can download all notes in one archive.
 - If a note shows an image from another site, your browser loads it from there, and that site receives your IP address.
 
 There is no button that deletes the whole account. To delete it, write to us through GitHub Issues.
@@ -45,7 +48,8 @@ There is no button that deletes the whole account. To delete it, write to us thr
 
 - When you sign in, the browser keeps a sign-in cookie. It works on all sites of plotno.by, and signing out ends the session on all of them.
 - We do not set cookies for ads or analytics and do not track visitors.
-- The local storage of your browser keeps one record: that you have closed the message about cookies. You can delete it in the browser settings.
+- A language cookie remembers the language that you choose. It works on all sites of plotno.by.
+- The storage of your browser keeps the notes and what the site needs to work: its files for the work without a connection, the name and email address of your account, the open note and folders, and the mark about the closed message. You can delete them in the settings of Dreva or of the browser.
 - The site works through Cloudflare. It receives your IP address and browser details to deliver the pages and protect them from attacks, and may set its own technical cookies for that. See its [privacy policy](https://www.cloudflare.com/privacypolicy/).
 
 ## Contact
@@ -69,15 +73,15 @@ These terms cover the Dreva site, its server and the Mac app. By using them, you
 
 Dreva is free. The source code of [the service](https://github.com/rus-inozemtsev/dreva) and of [the app](https://github.com/rus-inozemtsev/dreva-desktop) is open under the [Apache 2.0 license](https://www.apache.org/licenses/LICENSE-2.0): you may read, change and distribute it if you keep the license and the NOTICE file with the link to the original source.
 
-The Mac app works without an account. To keep notes on the site, you need a plotno account. Keep your password to yourself: everyone who knows it can open your notes.
+The site and the Mac app work without an account. You need a plotno account to sync the notes. Keep your password to yourself: everyone who knows it can open your notes.
 
 ## Your notes
 
-- The rights to your notes stay with you. You allow us to store the notes that you keep on the site and show them to you.
+- The rights to your notes stay with you. You allow us to store the notes that you sync and show them to you.
 - Do not keep illegal content or other people’s personal data without their consent.
 - Do not try to get into other people’s accounts or disrupt the service.
 - We may delete content or close an account that breaks these rules.
-- We do not promise to store notes forever. Keep your own copy of what matters to you: each note on the site can be downloaded as a file, and the app changes your own files, so back them up.
+- We do not promise to store notes forever. Keep your own copy of what matters to you: you can download all notes in one archive. Notes without the sync are only in your browser or in your folder, and we cannot restore them.
 
 What data we store is described in the [Privacy Policy](/legal/privacy).
 

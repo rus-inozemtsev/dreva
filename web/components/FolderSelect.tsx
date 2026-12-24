@@ -1,9 +1,6 @@
-import { flattenTree } from "@/lib/folders";
+import { flattenTree, INDENT } from "@/lib/folders";
 import { FIELD } from "@/lib/styles";
 import type { Folder } from "@/lib/types";
-
-/** Indentation of one level of the tree. */
-const INDENT = "\u00a0\u00a0\u00a0";
 
 /** Properties of the folder list. */
 interface FolderSelectProps {

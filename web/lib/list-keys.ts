@@ -39,7 +39,7 @@ export function moveFocus(event: KeyboardEvent<HTMLElement>): void {
   }
 }
 
-/** Attribute with the kind and the identifier of a folder or a note of the tree. */
+/** Attribute with the kind and the path of a folder or a file of the tree. */
 const TREE_ITEM = "data-tree-item";
 
 /** Returns the attribute that marks an item of the tree. */
@@ -49,25 +49,31 @@ export function treeItem({ kind, id }: DroppedItem): Record<string, string> {
 
 /** Returns the item of the tree that has the focus, or null. */
 export function focusedTreeItem(): DroppedItem | null {
-  const [kind, id] =
-    document.activeElement?.getAttribute(TREE_ITEM)?.split(" ") ?? [];
-  return id && (kind === "folder" || kind === "note") ? { kind, id } : null;
+  const text = document.activeElement?.getAttribute(TREE_ITEM) ?? "";
+  const kind = text.slice(0, text.indexOf(" "));
+  return kind === "folder" || kind === "note"
+    ? { kind, id: text.slice(kind.length + 1) }
+    : null;
 }
 
 /** Moves the focus to an item of the tree after the next render. */
 export function focusTreeItem({ kind, id }: DroppedItem): void {
   setTimeout(() =>
     document
-      .querySelector<HTMLElement>(`[${TREE_ITEM}="${kind} ${id}"]`)
+      .querySelector<HTMLElement>(
+        `[${TREE_ITEM}="${CSS.escape(`${kind} ${id}`)}"]`,
+      )
       ?.focus(),
   );
 }
 
-/** Moves the focus from the focused item of the tree to its neighbor. */
+/** Moves the focus from an item of the tree to the nearest item outside it. */
 export function leaveTreeItem(): void {
+  const node = document.activeElement?.closest("li");
   const items = [...document.querySelectorAll<HTMLElement>(`[${TREE_ITEM}]`)];
   const current = items.findIndex((item) => item === document.activeElement);
   if (current !== -1) {
-    (items[current + 1] ?? items[current - 1])?.focus();
+    const next = items.slice(current + 1).find((item) => !node?.contains(item));
+    (next ?? items[current - 1])?.focus();
   }
 }

@@ -1,8 +1,7 @@
-"use client";
-
 import { Icon, type IconName } from "@/components/Icon";
-import { type ShortcutName, useShortcutText } from "@/lib/shortcuts";
+import type { ShortcutName } from "@/lib/shortcuts";
 import { TOOL_BUTTON } from "@/lib/styles";
+import { useShortcutText } from "@/lib/use-shortcuts";
 
 /** Properties of a button of a toolbar. */
 interface ToolButtonProps {
@@ -11,6 +10,7 @@ interface ToolButtonProps {
   shortcut?: ShortcutName;
   /** Shows the label next to the icon. Otherwise the label is only a hint. */
   hasLabel?: boolean;
+  isExpanded?: boolean;
   className?: string;
   onClick: () => void;
 }
@@ -21,6 +21,7 @@ export function ToolButton({
   label,
   shortcut,
   hasLabel,
+  isExpanded,
   className = "",
   onClick,
 }: ToolButtonProps) {
@@ -30,8 +31,9 @@ export function ToolButton({
       type="button"
       title={`${label} ${keys}`.trim()}
       aria-label={hasLabel ? undefined : label}
+      aria-expanded={isExpanded}
       onClick={onClick}
-      className={`${TOOL_BUTTON} ${className}`}
+      className={`pointer-coarse:min-w-touch pointer-coarse:justify-center ${TOOL_BUTTON} ${className}`}
     >
       <Icon name={icon} />
       {hasLabel && label}

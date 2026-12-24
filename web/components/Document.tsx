@@ -5,8 +5,8 @@
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { CookieNotice } from "@/components/CookieNotice";
-import { COOKIE_NOTICE_SCRIPT } from "@/lib/cookie-notice";
 import type { Locale } from "@/lib/locales";
+import { VISITOR_SCRIPT } from "@/lib/visitor";
 import "@/app/globals.css";
 
 const commissioner = localFont({
@@ -26,7 +26,7 @@ interface DocumentProps {
 /**
  * HTML document in one language.
  *
- * - reads the state of the cookie notice before the first paint
+ * - runs the script that describes the visitor before the first paint
  * - shows the page and the cookie notice
  */
 export function Document({ locale, children }: DocumentProps) {
@@ -38,7 +38,7 @@ export function Document({ locale, children }: DocumentProps) {
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: COOKIE_NOTICE_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: VISITOR_SCRIPT }} />
       </head>
       <body>
         {children}

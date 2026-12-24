@@ -1,38 +1,37 @@
 /** Folder of notes. */
 export interface Folder {
+  /** Path of the folder. */
   id: string;
   parentId: string | null;
   name: string;
 }
 
-/** Note in the list. */
+/** Note or table in the list. */
 export interface NoteSummary {
+  /** Path of the file. */
   id: string;
   folderId: string | null;
   title: string;
-  updatedAt: string;
+}
+
+/** Folders and files of the open storage. */
+export interface Contents {
+  folders: Folder[];
+  notes: NoteSummary[];
+  tables: NoteSummary[];
+  /** Paths of the pictures. */
+  pictures: string[];
 }
 
 /** Search result. */
-export interface FoundNote extends NoteSummary {
+export interface FoundNote {
+  path: string;
   excerpt: string;
 }
 
-/** Note with its content. */
-export interface Note extends NoteSummary {
-  content: string;
-  /** Number that grows with each change of the content. */
-  version: number;
-}
-
-/** Note that links to the open note. */
-export interface Backlink {
-  id: string;
-  title: string;
-}
-
-/** Name and email of the signed-in user. */
+/** Signed-in user. */
 export interface Account {
+  id: string;
   name: string | null;
   email: string | null;
 }

@@ -1,117 +1,61 @@
 /**
- * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details
- * @see https://react.dev/reference/react/useEffect
- * @see https://react.dev/reference/react/useActionState
+ * @see https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using
  */
-"use client";
-
-import { useActionState, useEffect, useRef } from "react";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { send } from "@/lib/api";
+import { AccountGate } from "@/components/AccountGate";
+import { ActionButton } from "@/components/ActionButton";
+import { InstallButton } from "@/components/InstallButton";
+import { LanguageButtons } from "@/components/LanguageButtons";
+import { SignOutButton } from "@/components/SignOutButton";
+import type { Visitor } from "@/lib/account";
+import type { AppMessages } from "@/lib/app-messages";
 import { DOCS_URLS } from "@/lib/docs";
 import { DOWNLOAD_URL } from "@/lib/download";
-import { ABOUT_PAGE, type Locale, localePath } from "@/lib/locales";
-import { messages } from "@/lib/messages";
-import { TOOL_BUTTON } from "@/lib/styles";
-import type { Account } from "@/lib/types";
+import { ACCOUNT_MENU } from "@/lib/element-ids";
+import { ACCOUNT_PATH, type Locale, localePath } from "@/lib/locales";
+import { MENU, MENU_ITEM } from "@/lib/styles";
 
-/** Styles of a menu item. */
-const ITEM =
-  "block w-full rounded-control px-3 py-1.5 text-left outline-none hover:bg-hover focus-visible:bg-hover pointer-coarse:py-2.5";
-
-/** Properties of the account menu. */
+/** Properties of the menu. */
 interface AccountMenuProps {
   locale: Locale;
-  account: Account;
-  accountUrl: string;
-  /** Path of the page without the prefix of a language. */
-  page?: string;
-  /** Runs before the sign-out. */
-  onSignOut?: () => Promise<unknown>;
+  visitor: Visitor;
+  texts: AppMessages;
 }
 
-/** Name of the signed-in user that opens a menu with the account page, the Mac app, the documentation, the page about the product, the sign-out and the languages. */
-export function AccountMenu({
-  locale,
-  account,
-  accountUrl,
-  page,
-  onSignOut,
-}: AccountMenuProps) {
-  const { docs, languages, workspace: texts } = messages[locale];
-  const name = account.name?.trim() || account.email || texts.account;
-  const ref = useRef<HTMLDetailsElement>(null);
-
-  const [hasFailed, signOut, isPending] = useActionState(async () => {
-    try {
-      await onSignOut?.();
-      await send("POST", "/api/sign-out");
-      window.location.assign(localePath(locale));
-      return false;
-    } catch {
-      return true;
-    }
-  }, false);
-
-  useEffect(() => {
-    const close = (event: Event) => {
-      const isInside =
-        event.type === "pointerdown" &&
-        ref.current?.contains(event.target as Node);
-      const isOtherKey =
-        event instanceof KeyboardEvent && event.key !== "Escape";
-      if (ref.current && !isInside && !isOtherKey) {
-        ref.current.open = false;
-      }
-    };
-    document.addEventListener("pointerdown", close);
-    document.addEventListener("keydown", close);
-    return () => {
-      document.removeEventListener("pointerdown", close);
-      document.removeEventListener("keydown", close);
-    };
-  }, []);
-
+/** Menu with the account, the settings, the installation, the documentation and the languages. */
+export function AccountMenu({ locale, visitor, texts }: AccountMenuProps) {
   return (
-    <details ref={ref} className="relative text-sm">
-      <summary
-        className={`max-w-56 list-none [&::-webkit-details-marker]:hidden ${TOOL_BUTTON}`}
-      >
-        <span
-          aria-hidden="true"
-          className="grid size-6 shrink-0 place-items-center rounded-full bg-mark text-xs font-semibold text-background uppercase"
-        >
-          {name[0]}
-        </span>
-        <span className="truncate max-sm:sr-only">{name}</span>
-      </summary>
-      <div className="absolute right-0 z-20 mt-1 w-max min-w-48 rounded-panel border border-line bg-background p-1.5 shadow-lg">
-        <a href={accountUrl} className={ITEM}>
+    <div
+      id={ACCOUNT_MENU}
+      popover="auto"
+      aria-label={texts.menu}
+      className={`fixed inset-auto top-[calc(env(safe-area-inset-top)+3.25rem)] right-[calc(env(safe-area-inset-right)+1rem)] w-max min-w-52 ${MENU}`}
+    >
+      <AccountGate visitor={visitor} audience="user">
+        <a href={ACCOUNT_PATH} className={MENU_ITEM}>
           {texts.account}
         </a>
-        <a href={DOWNLOAD_URL} className={ITEM}>
-          {texts.download}
-        </a>
-        <a href={DOCS_URLS[locale]} className={ITEM}>
-          {docs}
-        </a>
-        <a href={localePath(locale, ABOUT_PAGE)} className={ITEM}>
-          {texts.about}
-        </a>
-        <form action={signOut}>
-          <button type="submit" disabled={isPending} className={ITEM}>
-            {texts.signOut}
-          </button>
-        </form>
-        {hasFailed && (
-          <p role="alert" className="max-w-48 px-3 py-1.5 text-danger">
-            {texts.failed}
-          </p>
-        )}
-        <div className="mt-1.5 border-t border-line px-3 pt-2.5 pb-1.5">
-          <LanguageSwitcher current={locale} label={languages} page={page} />
-        </div>
+      </AccountGate>
+      <ActionButton action="openSettings" className={MENU_ITEM}>
+        {texts.settings}
+      </ActionButton>
+      <a href={DOWNLOAD_URL} className={`max-md:hidden ${MENU_ITEM}`}>
+        {texts.download}
+      </a>
+      <InstallButton label={texts.install} />
+      <a href={DOCS_URLS[locale]} className={MENU_ITEM}>
+        {texts.docs}
+      </a>
+      <a href={localePath(locale)} className={MENU_ITEM}>
+        {texts.about}
+      </a>
+      <AccountGate visitor={visitor} audience="user">
+        <SignOutButton page={localePath(locale)} className={MENU_ITEM}>
+          {texts.signOut}
+        </SignOutButton>
+      </AccountGate>
+      <div className="mt-1.5 border-t border-line px-3 pt-2.5 pb-1.5">
+        <LanguageButtons current={locale} label={texts.languages} />
       </div>
-    </details>
+    </div>
   );
 }

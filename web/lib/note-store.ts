@@ -1,0 +1,136 @@
+import { AppError } from "@/lib/app-error";
+import { NoteSession } from "@/lib/note-session";
+import { isInside, movedPath } from "@/lib/paths";
+import type { Vault } from "@/lib/vault/vault";
+
+/** Open notes of one storage. */
+export class NoteStore {
+  readonly vault: Vault;
+  /** Notes that are open or have unsaved text, by their paths. */
+  #sessions = new Map<string, NoteSession>();
+  /** End of the latest operation with files. */
+  #queue: Promise<unknown> = Promise.resolve();
+
+  constructor(vault: Vault) {
+    this.vault = vault;
+  }
+
+  /** Runs an operation with files after all previous ones. */
+  #enqueue = <T>(task: () => Promise<T>): Promise<T> => {
+    const result = this.#queue.then(task);
+    this.#queue = result.catch(() => undefined);
+    return result;
+  };
+
+  /** Opens a note. Returns the same session if the note is open or has unsaved text. */
+  open(path: string): Promise<NoteSession> {
+    return this.#enqueue(async () => {
+      const opened = this.#sessions.get(path);
+      if (opened) {
+        return opened;
+      }
+      const file = await this.vault.read(path);
+      const session = new NoteSession(this.vault, this.#enqueue, path, file);
+      this.#sessions.set(path, session);
+      return session;
+    });
+  }
+
+  /** Saves a note and forgets it if its text is saved. */
+  close(session: NoteSession): Promise<void> {
+    return this.#enqueue(async () => {
+      await session.save();
+      if (!session.isDirty) {
+        session.stop();
+        this.#sessions.delete(session.getSnapshot().path);
+      }
+    });
+  }
+
+  /** Returns true if a note has a text that is not saved. */
+  get isDirty(): boolean {
+    return [...this.#sessions.values()].some(({ isDirty }) => isDirty);
+  }
+
+  /** Saves all notes and returns the paths of those that could not be saved. */
+  saveAll(): Promise<string[]> {
+    return this.#enqueue(async () => {
+      for (const session of this.#sessions.values()) {
+        await session.save();
+      }
+      return [...this.#sessions.values()]
+        .filter(({ isDirty }) => isDirty)
+        .map((session) => session.getSnapshot().path);
+    });
+  }
+
+  /** Compares all open notes with their files. */
+  checkAll(): Promise<void> {
+    return this.#enqueue(async () => {
+      for (const session of this.#sessions.values()) {
+        await session.check();
+      }
+    });
+  }
+
+  /** Forgets all notes. */
+  forgetAll(): void {
+    for (const session of this.#sessions.values()) {
+      session.stop();
+    }
+    this.#sessions.clear();
+  }
+
+  /** Saves the notes inside an item. Fails if one of them cannot be saved. */
+  async #saveInside(path: string): Promise<NoteSession[]> {
+    const inside = [...this.#sessions.values()].filter((session) =>
+      isInside(session.getSnapshot().path, path),
+    );
+    for (const session of inside) {
+      await session.save();
+      if (session.isDirty) {
+        throw new AppError("unsaved");
+      }
+    }
+    return inside;
+  }
+
+  /**
+   * Renames or moves a note or a folder.
+   *
+   * - saves all notes, because the links in them can change
+   * - moves the item and updates the links if it is asked to
+   * - gives the open notes their new paths and contents
+   */
+  move(from: string, to: string, updatesLinks: boolean): Promise<void> {
+    return this.#enqueue(async () => {
+      for (const session of this.#sessions.values()) {
+        await session.save();
+      }
+      const inside = await this.#saveInside(from);
+      await this.vault.move(from, to, updatesLinks);
+      for (const session of inside) {
+        const { path } = session.getSnapshot();
+        this.#sessions.delete(path);
+        const next = movedPath(path, from, to);
+        this.#sessions.set(next, session);
+        session.update({ path: next });
+      }
+      for (const session of this.#sessions.values()) {
+        await session.check();
+      }
+    });
+  }
+
+  /** Deletes a note or a folder and forgets the notes inside it. */
+  remove(path: string): Promise<void> {
+    return this.#enqueue(async () => {
+      const inside = await this.#saveInside(path);
+      await this.vault.remove(path);
+      for (const session of inside) {
+        session.stop();
+        this.#sessions.delete(session.getSnapshot().path);
+      }
+    });
+  }
+}

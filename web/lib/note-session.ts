@@ -1,21 +1,35 @@
 /**
  * @see https://react.dev/reference/react/useSyncExternalStore
  */
-import { ApiError, send } from "@/lib/api";
-import type { Note } from "@/lib/types";
+import { codeOf } from "@/lib/app-error";
+import type { Vault } from "@/lib/vault/vault";
 
-/** Pause in typing after which the content is saved, in milliseconds. */
-const SAVE_DELAY = 600;
+/** Pause in typing after which the text is saved, in milliseconds. */
+const SAVE_DELAY = 400;
 
 /** Pause before a failed save is repeated, in milliseconds. */
 const RETRY_DELAY = 5000;
 
-/** State of the content: saved, waiting to be saved, not saved because of an error, or changed elsewhere. */
-type SaveState = "saved" | "saving" | "failed" | "conflict";
+/** Text of a file with the hash of the file. */
+interface NoteFile {
+  content: string;
+  version: string;
+}
 
-/** Data of an open note for the page. */
+/** State of the text: saved, waiting to be saved, not saved because of an error, changed by another app, or without a file. */
+type SaveState = "saved" | "saving" | "failed" | "conflict" | "missing";
+
+/** Way to resolve a conflict with a change of another app. */
+export type Resolution = "mine" | "other" | "both";
+
+/** Function that runs an operation with files after all previous ones. */
+type Enqueue = <T>(task: () => Promise<T>) => Promise<T>;
+
+/** Data of an open note for the window. */
 export interface NoteSnapshot {
-  note: Note;
+  path: string;
+  /** Last known contents of the file. */
+  file: NoteFile;
   /** Current text of the editor. */
   draft: string;
   state: SaveState;
@@ -23,26 +37,28 @@ export interface NoteSnapshot {
   revision: number;
 }
 
-/** Unfinished work with notes by their identifiers. */
-const pending = new Map<string, Promise<unknown>>();
+/** Number of the notes that have been opened. */
+let openedCount = 0;
 
-/** Loads a note after all unfinished changes of it. */
-export async function loadNote(id: string): Promise<Note> {
-  await pending.get(id);
-  return (await send<Note>("GET", `/api/notes/${id}`)).data;
-}
-
-/** Open note that saves its changes one after another. */
+/** Open note that saves its text to the file. */
 export class NoteSession {
+  /** Number that stays the same when the file moves. */
+  readonly id: number;
+  #vault: Vault;
+  #enqueue: Enqueue;
   #snapshot: NoteSnapshot;
   #listeners = new Set<() => void>();
   #timer: ReturnType<typeof setTimeout> | undefined;
-  #queue: Promise<unknown> = Promise.resolve();
 
-  constructor(note: Note) {
+  constructor(vault: Vault, enqueue: Enqueue, path: string, file: NoteFile) {
+    this.#vault = vault;
+    this.#enqueue = enqueue;
+    openedCount += 1;
+    this.id = openedCount;
     this.#snapshot = {
-      note,
-      draft: note.content,
+      path,
+      file,
+      draft: file.content,
       state: "saved",
       revision: 0,
     };
@@ -59,7 +75,7 @@ export class NoteSession {
 
   /** Returns true if the current text is not saved. */
   get isDirty(): boolean {
-    return this.#snapshot.draft !== this.#snapshot.note.content;
+    return this.#snapshot.draft !== this.#snapshot.file.content;
   }
 
   /** Replaces the text and saves it after a pause. */
@@ -67,71 +83,126 @@ export class NoteSession {
     if (draft === this.#snapshot.draft) {
       return;
     }
-    const isBlocked = this.#snapshot.state === "conflict";
-    this.#update({ draft, state: isBlocked ? "conflict" : "saving" });
+    const { state } = this.#snapshot;
+    const isBlocked = state === "conflict" || state === "missing";
+    this.update({ draft, state: isBlocked ? state : "saving" });
     this.#schedule(SAVE_DELAY);
   }
 
-  /** Saves the current text without a pause. */
-  flush(): Promise<unknown> {
-    clearTimeout(this.#timer);
-    return this.#enqueue(() => this.#save());
-  }
-
-  /**
-   * Changes the title or the folder.
-   *
-   * - saves the current text
-   * - sends the change
-   * - takes the new content if the change has updated the links in it
-   */
-  change(values: { title?: string; folderId?: string | null }): Promise<void> {
-    clearTimeout(this.#timer);
-    return this.#enqueue(async () => {
-      await this.#save();
-      const { data } = await send<Note>("PATCH", this.#path, values);
-      const isUntouched = !this.isDirty;
-      const hasNewContent = data.content !== this.#snapshot.note.content;
-      if (isUntouched && hasNewContent) {
-        this.#replace(data);
-      } else {
-        const { content, version } = this.#snapshot.note;
-        this.#update({ note: { ...data, content, version } });
-      }
-    });
-  }
-
-  /** Resolves a conflict: saves the current text over the other one, or takes the other one. */
-  resolve(keepsDraft: boolean): Promise<void> {
-    return this.#enqueue(async () => {
-      const { data } = await send<Note>("GET", this.#path);
-      if (keepsDraft) {
-        this.#update({ note: data, state: "saving" });
-        await this.#save();
-      } else {
-        this.#replace(data);
-      }
-    });
-  }
-
-  /** Address of the note in the API. */
-  get #path(): string {
-    return `/api/notes/${this.#snapshot.note.id}`;
-  }
-
   /** Changes the data and notifies the listeners. */
-  #update(changes: Partial<NoteSnapshot>): void {
+  update(changes: Partial<NoteSnapshot>): void {
     this.#snapshot = { ...this.#snapshot, ...changes };
     for (const listener of this.#listeners) {
       listener();
     }
   }
 
-  /** Takes a note from the service together with its content. */
-  #replace(note: Note): void {
-    this.#update({
-      note,
-      draft: note.content,
+  /**
+   * Saves the current text to the file. Runs inside the queue.
+   *
+   * - does nothing if the text is saved or waits for a decision of the user
+   * - compares the file with the text if another app has changed it
+   * - repeats the save later after an error
+   */
+  async save(): Promise<void> {
+    clearTimeout(this.#timer);
+    const { path, file, draft, state } = this.#snapshot;
+    if (state === "conflict" || state === "missing") {
+      return;
+    }
+    if (!this.isDirty) {
+      this.update({ state: "saved" });
+      return;
+    }
+    try {
+      const version = await this.#vault.write(path, draft, file.version);
+      this.update({ file: { content: draft, version } });
+      this.update({ state: this.isDirty ? "saving" : "saved" });
+    } catch (error) {
+      const code = codeOf(error);
+      if (code === "changed" || code === "notFound") {
+        await this.check();
+        return;
+      }
+      this.update({ state: "failed" });
+      this.#schedule(RETRY_DELAY);
+    }
+  }
+
+  /**
+   * Compares the file with the last known contents. Runs inside the queue.
+   *
+   * - takes the new contents if the text has no unsaved changes
+   * - reports a conflict if both the file and the text have changed
+   * - reports a missing file
+   */
+  async check(): Promise<void> {
+    let file: NoteFile;
+    try {
+      file = await this.#vault.read(this.#snapshot.path);
+    } catch (error) {
+      if (codeOf(error) === "notFound") {
+        this.update({ state: "missing" });
+      }
+      return;
+    }
+    const { state, draft } = this.#snapshot;
+    const isKnown = file.version === this.#snapshot.file.version;
+    if (isKnown && state !== "missing" && state !== "conflict") {
+      return;
+    }
+    if (isKnown || file.content === draft) {
+      this.update({ file, state: "saved" });
+      if (this.isDirty) {
+        this.update({ state: "saving" });
+        this.#schedule(SAVE_DELAY);
+      }
+    } else if (this.isDirty) {
+      this.update({ state: "conflict" });
+    } else {
+      this.#replace(file);
+    }
+  }
+
+  /**
+   * Resolves a conflict or creates a missing file again.
+   *
+   * - "mine" writes the current text over the file
+   * - "other" takes the contents of the file
+   * - "both" saves the current text as a new note and takes the contents of the file
+   */
+  resolve(resolution: Resolution): Promise<void> {
+    return this.#enqueue(async () => {
+      const { path, draft, state } = this.#snapshot;
+      if (state === "missing") {
+        const version = await this.#vault.restore(path, draft);
+        this.update({ file: { content: draft, version }, state: "saving" });
+        await this.save();
+        return;
+      }
+      const file = await this.#vault.read(path);
+      if (resolution === "mine") {
+        this.update({ file, state: "saving" });
+        await this.save();
+        return;
+      }
+      if (resolution === "both") {
+        await this.#vault.duplicate(path, this.#snapshot.draft);
+      }
+      this.#replace(file);
+    });
+  }
+
+  /** Stops the planned save. */
+  stop(): void {
+    clearTimeout(this.#timer);
+  }
+
+  /** Takes the contents of the file as the current text. */
+  #replace(file: NoteFile): void {
+    this.update({
+      file,
+      draft: file.content,
       state: "saved",
       revision: this.#snapshot.revision + 1,
     });
@@ -140,59 +211,9 @@ export class NoteSession {
   /** Plans a save. */
   #schedule(delay: number): void {
     clearTimeout(this.#timer);
-    this.#timer = setTimeout(() => void this.flush(), delay);
-  }
-
-  /** Runs a task after all previous ones and registers it as unfinished work. */
-  #enqueue<T>(task: () => Promise<T>): Promise<T> {
-    const { id } = this.#snapshot.note;
-    const result = this.#queue.then(task);
-    const settled = result.then(
-      () => undefined,
-      () => undefined,
+    this.#timer = setTimeout(
+      () => void this.#enqueue(() => this.save()),
+      delay,
     );
-    this.#queue = settled;
-    pending.set(id, settled);
-    void settled.then(() => {
-      if (pending.get(id) === settled) {
-        pending.delete(id);
-      }
-    });
-    return result;
-  }
-
-  /**
-   * Sends the current text to the service.
-   *
-   * - does nothing if the text is saved or there is a conflict
-   * - repeats the save later after an error
-   * - stops saving if the content was changed elsewhere
-   */
-  async #save(): Promise<void> {
-    const { note, draft, state } = this.#snapshot;
-    if (state === "conflict") {
-      return;
-    }
-    if (!this.isDirty) {
-      this.#update({ state: "saved" });
-      return;
-    }
-    try {
-      const { data } = await send<Note>("PATCH", this.#path, {
-        content: draft,
-        version: note.version,
-      });
-      this.#update({ note: data });
-      this.#update({ state: this.isDirty ? "saving" : "saved" });
-    } catch (error) {
-      if (error instanceof ApiError && error.code === "note_changed") {
-        this.#update({ state: "conflict" });
-        return;
-      }
-      this.#update({ state: "failed" });
-      if (!(error instanceof ApiError && error.code === "note_not_found")) {
-        this.#schedule(RETRY_DELAY);
-      }
-    }
   }
 }

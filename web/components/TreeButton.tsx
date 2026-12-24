@@ -1,7 +1,6 @@
 /**
  * @see https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API
  */
-"use client";
 
 import { type ReactNode, useState } from "react";
 import { allowDrop, type DroppedItem, readDrop, startDrag } from "@/lib/drag";

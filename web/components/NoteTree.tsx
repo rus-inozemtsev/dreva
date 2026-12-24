@@ -1,20 +1,20 @@
-"use client";
-
-import { useState } from "react";
 import { Icon } from "@/components/Icon";
 import { TreeButton } from "@/components/TreeButton";
+import type { Branches } from "@/lib/branches";
 import type { DroppedItem } from "@/lib/drag";
-import type { Folder, NoteSummary } from "@/lib/types";
+import { isTable } from "@/lib/paths";
+import type { Folder } from "@/lib/types";
 
 /** Properties of the tree. */
 interface NoteTreeProps {
-  folders: Folder[];
-  notes: NoteSummary[];
+  branches: Branches;
   parentId?: string | null;
-  /** Identifier of the open note. */
+  /** Path of the open note. */
   noteId: string | null;
-  /** Identifier of the folder in which new notes appear. */
+  /** Path of the folder in which new notes appear. */
   folderId: string | null;
+  openFolders: ReadonlySet<string>;
+  onToggleFolder: (id: string, isOpen: boolean) => void;
   onOpenNote: (id: string) => void;
   onSelectFolder: (id: string) => void;
   onDropItem: (item: DroppedItem, folderId: string) => void;
@@ -27,15 +27,15 @@ interface FolderNodeProps extends Omit<NoteTreeProps, "parentId"> {
 
 /** Folder that shows or hides its contents. */
 function FolderNode({ folder, ...tree }: FolderNodeProps) {
-  const [isOpen, setIsOpen] = useState(true);
+  const isOpen = tree.openFolders.has(folder.id);
   return (
     <li>
       <TreeButton
         item={{ kind: "folder", id: folder.id }}
         isExpanded={isOpen}
-        onExpand={setIsOpen}
+        onExpand={(next) => tree.onToggleFolder(folder.id, next)}
         onSelect={() => {
-          setIsOpen(!isOpen);
+          tree.onToggleFolder(folder.id, !isOpen);
           tree.onSelectFolder(folder.id);
         }}
         onDropItem={(item) => tree.onDropItem(item, folder.id)}
@@ -61,26 +61,24 @@ function FolderNode({ folder, ...tree }: FolderNodeProps) {
 
 /** Folders and notes of one parent with everything inside them. */
 export function NoteTree({ parentId = null, ...tree }: NoteTreeProps) {
+  const branch = tree.branches.get(parentId);
   return (
     <ul>
-      {tree.folders
-        .filter((folder) => folder.parentId === parentId)
-        .map((folder) => (
-          <FolderNode key={folder.id} folder={folder} {...tree} />
-        ))}
-      {tree.notes
-        .filter((note) => note.folderId === parentId)
-        .map((note) => (
-          <li key={note.id}>
-            <TreeButton
-              item={{ kind: "note", id: note.id }}
-              isCurrent={tree.noteId === note.id}
-              onSelect={() => tree.onOpenNote(note.id)}
-            >
-              <span className="truncate">{note.title}</span>
-            </TreeButton>
-          </li>
-        ))}
+      {branch?.folders.map((folder) => (
+        <FolderNode key={folder.id} folder={folder} {...tree} />
+      ))}
+      {branch?.notes.map((note) => (
+        <li key={note.id}>
+          <TreeButton
+            item={{ kind: "note", id: note.id }}
+            isCurrent={tree.noteId === note.id}
+            onSelect={() => tree.onOpenNote(note.id)}
+          >
+            {isTable(note.id) && <Icon name="table" className="text-muted" />}
+            <span className="truncate">{note.title}</span>
+          </TreeButton>
+        </li>
+      ))}
     </ul>
   );
 }

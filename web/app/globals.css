@@ -6,6 +6,10 @@
 @import "./plotno.css";
 
 @custom-variant cookie-notice-closed (&:where([data-cookie-notice="closed"] *));
+@custom-variant apple (&:where([data-platform="apple"] *));
+@custom-variant signed-in (&:where([data-signed-in] *));
+@custom-variant file-open (&:where([data-view="file"] *));
+@custom-variant content-open (&:where([data-view="file"] *, [data-view="message"] *));
 
 @theme {
   --animate-grow: grow 1100ms cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
@@ -24,6 +28,12 @@
 
     &:checked {
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='oklch(98%25 0.016 73.684)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 7.3l2.4 2.4 4.6-5'/%3E%3C/svg%3E");
+    }
+  }
+
+  @media (width < 48rem) {
+    :root:has([data-bottom-bar]) {
+      --bottom-bar: calc(var(--bar-height) + env(safe-area-inset-bottom));
     }
   }
 
