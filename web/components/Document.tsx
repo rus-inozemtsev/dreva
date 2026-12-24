@@ -6,6 +6,7 @@ import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { CookieNotice } from "@/components/CookieNotice";
 import type { Locale } from "@/lib/locales";
+import { THEME_SCRIPT } from "@/lib/themes";
 import { VISITOR_SCRIPT } from "@/lib/visitor";
 import "@/app/globals.css";
 
@@ -20,25 +21,34 @@ const commissioner = localFont({
 /** Properties of the document. */
 interface DocumentProps {
   locale: Locale;
+  /** True for the working part, which has its own colors. */
+  isApp?: boolean;
   children: ReactNode;
 }
 
 /**
  * HTML document in one language.
  *
- * - runs the script that describes the visitor before the first paint
+ * - runs the scripts that describe the visitor and apply the theme before the first paint
  * - shows the page and the cookie notice
  */
-export function Document({ locale, children }: DocumentProps) {
+export function Document({ locale, isApp = false, children }: DocumentProps) {
   return (
     <html
       lang={locale}
       data-product="dreva"
+      data-theme={isApp ? "app-dark" : undefined}
       className={`${commissioner.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: VISITOR_SCRIPT }} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: isApp
+              ? `${VISITOR_SCRIPT};${THEME_SCRIPT}`
+              : VISITOR_SCRIPT,
+          }}
+        />
       </head>
       <body>
         {children}

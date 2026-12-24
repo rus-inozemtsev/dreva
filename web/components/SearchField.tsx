@@ -23,7 +23,7 @@ export function SearchField({ label }: { label: string }) {
       onChange={(event) => searchText.set(event.target.value)}
       placeholder={label}
       aria-label={label}
-      className="ui-field peer appearance-none pl-8 [&::-webkit-search-cancel-button]:grayscale"
+      className="peer w-full min-w-0 appearance-none bg-transparent text-foreground outline-none placeholder:text-muted pointer-coarse:text-base [&::-webkit-search-cancel-button]:grayscale"
     />
   );
 }

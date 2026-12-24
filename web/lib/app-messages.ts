@@ -1,6 +1,7 @@
 import type { Relation } from "@/lib/conditions";
 import type { Locale } from "@/lib/locales";
 import type { WebShortcutName } from "@/lib/shortcuts";
+import type { Theme } from "@/lib/themes";
 
 /** Keys that work inside lists, forms and tables. */
 type ExtraKey =
@@ -12,6 +13,9 @@ export interface AppMessages {
   deleted: string;
   undo: string;
   settings: string;
+  theme: string;
+  themes: Record<Theme, string>;
+  notSignedIn: string;
   account: string;
   lastSync: string;
   notYet: string;
@@ -162,6 +166,9 @@ export const appMessages: Record<Locale, AppMessages> = {
     deleted: "Deleted",
     undo: "Undo",
     settings: "Settings",
+    theme: "Theme",
+    themes: { dark: "Dark", light: "Light", system: "System" },
+    notSignedIn: "Not signed in",
     account: "Account",
     lastSync: "Last sync",
     notYet: "Not yet",
@@ -379,6 +386,9 @@ export const appMessages: Record<Locale, AppMessages> = {
     deleted: "Выдалена",
     undo: "Вярнуць",
     settings: "Налады",
+    theme: "Тэма",
+    themes: { dark: "Цёмная", light: "Светлая", system: "Сістэмная" },
+    notSignedIn: "Без уваходу",
     account: "Акаўнт",
     lastSync: "Апошняя сінхранізацыя",
     notYet: "Яшчэ не было",
@@ -596,6 +606,9 @@ export const appMessages: Record<Locale, AppMessages> = {
     deleted: "Удалено",
     undo: "Вернуть",
     settings: "Настройки",
+    theme: "Тема",
+    themes: { dark: "Тёмная", light: "Светлая", system: "Системная" },
+    notSignedIn: "Без входа",
     account: "Аккаунт",
     lastSync: "Последняя синхронизация",
     notYet: "Ещё не было",

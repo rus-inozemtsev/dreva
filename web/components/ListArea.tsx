@@ -22,14 +22,16 @@ import { open } from "@/lib/workspace";
 /** Properties of the list. */
 interface ListAreaProps {
   label: string;
+  /** Line over the search with the name of the place. */
+  header: ReactNode;
   /** Search field. */
   search: ReactNode;
-  /** Line with the buttons over the tree. */
+  /** Part over the tree that the search hides. */
   toolbar: ReactNode;
 }
 
-/** Search field with the folders and the notes, or with the notes that the search has found. */
-export function ListArea({ label, search, toolbar }: ListAreaProps) {
+/** Name of the place and the search field with the folders and the notes, or with the notes that the search has found. */
+export function ListArea({ label, header, search, toolbar }: ListAreaProps) {
   const contents = useContents();
   const { hidden } = useRemoval();
   const { query, found } = useSearch(contents);
@@ -58,8 +60,9 @@ export function ListArea({ label, search, toolbar }: ListAreaProps) {
   return (
     <div
       onKeyDown={handleKeys}
-      className="flex min-h-0 flex-1 flex-col gap-2 px-3"
+      className="flex min-h-0 flex-1 flex-col gap-1 px-2"
     >
+      {header}
       {search}
       {!query && toolbar}
       <nav
@@ -71,7 +74,7 @@ export function ListArea({ label, search, toolbar }: ListAreaProps) {
             dropItem(item, null);
           }
         }}
-        className="-mx-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-1 pb-6"
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-6"
       >
         {query ? (
           visible && <SearchResults found={visible} current={current} />

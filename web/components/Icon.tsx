@@ -6,6 +6,7 @@ import {
   ArrowLeft,
   ChevronDown,
   ChevronRight,
+  ChevronsUpDown,
   Columns3,
   Download,
   Eye,
@@ -24,6 +25,7 @@ import {
   Table2,
   Trash2,
   Upload,
+  User,
   X,
 } from "lucide-react";
 
@@ -32,6 +34,7 @@ const ICONS = {
   back: ArrowLeft,
   browser: AppWindow,
   chevron: ChevronRight,
+  choose: ChevronsUpDown,
   close: X,
   columns: Columns3,
   download: Download,
@@ -52,6 +55,7 @@ const ICONS = {
   table: Table2,
   trash: Trash2,
   upload: Upload,
+  user: User,
 } as const;
 
 /** Name of an icon. */

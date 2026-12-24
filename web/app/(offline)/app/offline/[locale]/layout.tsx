@@ -24,5 +24,9 @@ export default async function Layout({ children, params }: LayoutProps) {
   if (!isLocale(locale)) {
     notFound();
   }
-  return <Document locale={locale}>{children}</Document>;
+  return (
+    <Document isApp locale={locale}>
+      {children}
+    </Document>
+  );
 }

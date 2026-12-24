@@ -45,7 +45,7 @@ function FolderNode({ folder, ...tree }: FolderNodeProps) {
           name="chevron"
           className={`-ml-1 text-muted ${isOpen ? "rotate-90" : ""}`}
         />
-        <span className="truncate font-semibold">{folder.name}</span>
+        <span className="truncate font-medium">{folder.name}</span>
       </TreeButton>
       {isOpen && (
         <div className="ml-3 border-l border-line pl-1.5">

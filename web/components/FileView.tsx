@@ -5,6 +5,8 @@
 
 import { type ReactNode, Suspense, lazy } from "react";
 import { NoteView } from "@/components/NoteView";
+import { type BarSlots, PanelBar } from "@/components/PanelBar";
+import { PanelContent } from "@/components/PanelContent";
 import { useContents } from "@/lib/contents";
 import { loadTableView } from "@/lib/lazy-parts";
 import { openFile, stage } from "@/lib/state";
@@ -14,6 +16,8 @@ const TableView = lazy(loadTableView);
 
 /** Properties of the open file. */
 interface FileViewProps {
+  /** Elements that the browser adds to the bar over the file. */
+  slots?: BarSlots;
   /** Message for a storage without notes. */
   empty: ReactNode;
   /** Message for a storage without an open file. */
@@ -22,34 +26,39 @@ interface FileViewProps {
   blocked?: ReactNode;
 }
 
-/** Open note or table, or a message in place of it. */
-export function FileView({ empty, closed, blocked }: FileViewProps) {
+/** Main panel: the open note or table with its tools, or a message in place of it. */
+export function FileView({ slots, empty, closed, blocked }: FileViewProps) {
   const contents = useContents();
   const current = useStore(stage);
   const file = useStore(openFile);
-  if (current === "loading") {
-    return null;
-  }
-  if (current !== "ready") {
-    return blocked;
-  }
-  if (file?.session) {
+  if (current === "ready" && file?.session) {
     return (
-      <div className="mx-auto w-full max-w-text">
-        <NoteView
-          key={file.session.id}
-          session={file.session}
-          contents={contents}
-        />
-      </div>
+      <NoteView
+        key={file.session.id}
+        slots={slots}
+        session={file.session}
+        contents={contents}
+      />
     );
   }
-  if (file) {
+  if (current === "ready" && file) {
     return (
-      <Suspense>
-        <TableView path={file.path} contents={contents} />
+      <Suspense fallback={<PanelBar slots={slots} />}>
+        <TableView slots={slots} path={file.path} contents={contents} />
       </Suspense>
     );
   }
-  return contents.notes.length + contents.tables.length === 0 ? empty : closed;
+  let message = blocked;
+  if (current === "loading") {
+    message = null;
+  } else if (current === "ready") {
+    const count = contents.notes.length + contents.tables.length;
+    message = count === 0 ? empty : closed;
+  }
+  return (
+    <>
+      <PanelBar slots={slots} />
+      <PanelContent>{message}</PanelContent>
+    </>
+  );
 }

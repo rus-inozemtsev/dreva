@@ -7,8 +7,10 @@ interface ToolButtonProps {
   icon: IconName;
   label: string;
   shortcut?: ShortcutName;
-  /** Shows the label next to the icon. Otherwise the label is only a hint. */
+  /** Shows the label next to the icon if the bar has enough space. Otherwise the label is only a hint. */
   hasLabel?: boolean;
+  /** Number next to the label. */
+  count?: number;
   isExpanded?: boolean;
   className?: string;
   onClick: () => void;
@@ -20,6 +22,7 @@ export function ToolButton({
   label,
   shortcut,
   hasLabel,
+  count,
   isExpanded,
   className = "",
   onClick,
@@ -35,7 +38,8 @@ export function ToolButton({
       className={`ui-button ui-button-quiet ${hasLabel ? "" : "ui-button-icon"} aria-expanded:bg-hover aria-expanded:text-foreground ${className}`}
     >
       <Icon name={icon} />
-      {hasLabel && label}
+      {hasLabel && <span className="@max-xl:sr-only">{label}</span>}
+      {count ? <span className="tabular-nums">{count}</span> : null}
     </button>
   );
 }

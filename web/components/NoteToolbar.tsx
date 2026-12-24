@@ -1,6 +1,7 @@
 import type { Ref } from "react";
 import { FileActions } from "@/components/FileActions";
 import { FolderPicker } from "@/components/FolderPicker";
+import { type BarSlots, PanelBar } from "@/components/PanelBar";
 import { ToolButton } from "@/components/ToolButton";
 import { removeNote } from "@/lib/note-actions";
 import type { NoteSession, NoteSnapshot } from "@/lib/note-session";
@@ -11,6 +12,7 @@ import type { Folder } from "@/lib/types";
 
 /** Properties of the toolbar. */
 interface NoteToolbarProps {
+  slots?: BarSlots;
   folderRef: Ref<HTMLSelectElement>;
   session: NoteSession;
   path: string;
@@ -21,6 +23,7 @@ interface NoteToolbarProps {
 
 /** Folder and state of the open note with the buttons that change it. */
 export function NoteToolbar({
+  slots,
   folderRef,
   session,
   path,
@@ -38,7 +41,7 @@ export function NoteToolbar({
     missing: "",
   }[state];
   return (
-    <div className="-mr-2 -ml-3 flex items-center gap-1">
+    <PanelBar slots={slots}>
       <FolderPicker
         ref={folderRef}
         path={path}
@@ -47,9 +50,10 @@ export function NoteToolbar({
       />
       <span
         role="status"
+        data-tauri-drag-region
         className={`min-w-0 flex-1 truncate px-2 text-sm ${state === "failed" ? "text-danger" : "text-muted"}`}
       >
-        <span className={state === "saved" ? "max-sm:sr-only" : ""}>
+        <span className={state === "saved" ? "@max-xl:sr-only" : ""}>
           {status}
         </span>
       </span>
@@ -67,6 +71,6 @@ export function NoteToolbar({
         shortcut="remove"
         onClick={() => void removeNote(session)}
       />
-    </div>
+    </PanelBar>
   );
 }

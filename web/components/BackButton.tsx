@@ -12,10 +12,11 @@ export function BackButton({ label }: { label: string }) {
       <button
         type="button"
         onClick={() => runAction("showList")}
-        className="ui-button ui-button-quiet -ml-2 text-foreground md:hidden"
+        aria-label={label}
+        title={label}
+        className="ui-button ui-button-quiet ui-button-icon text-foreground md:hidden"
       >
         <Icon name="back" />
-        {label}
       </button>
     )
   );

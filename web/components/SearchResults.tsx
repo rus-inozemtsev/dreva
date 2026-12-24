@@ -30,7 +30,7 @@ export function SearchResults({ found, current }: SearchResultsProps) {
             data-list-item
             aria-current={path === current ? "page" : undefined}
             onClick={() => void open(path)}
-            className="block w-full rounded-control px-2 py-1.5 text-left text-sm outline-none hover:bg-hover focus-visible:ring-3 focus-visible:ring-foreground/30 focus-visible:ring-inset aria-[current=page]:bg-line/60"
+            className="block w-full rounded-control px-2 py-1.5 text-left text-sm outline-none hover:bg-hover focus-visible:ring-3 focus-visible:ring-foreground/30 focus-visible:ring-inset aria-[current=page]:bg-selected"
           >
             <span className="block truncate font-medium">{titleOf(path)}</span>
             <span className="line-clamp-2 leading-snug text-muted">

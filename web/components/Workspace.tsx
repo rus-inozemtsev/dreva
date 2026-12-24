@@ -2,11 +2,9 @@
  * @see https://nextjs.org/docs/app/getting-started/server-and-client-components#interleaving-server-and-client-components
  */
 import { AccountButton } from "@/components/AccountButton";
-import { AccountGate } from "@/components/AccountGate";
 import { AccountMenu } from "@/components/AccountMenu";
 import { BackButton } from "@/components/BackButton";
 import { BottomBar } from "@/components/BottomBar";
-import { Brand } from "@/components/Brand";
 import { EmptyState } from "@/components/EmptyState";
 import { FileView } from "@/components/FileView";
 import { FolderForm } from "@/components/FolderForm";
@@ -19,7 +17,6 @@ import { SettingsDialog } from "@/components/SettingsDialog";
 import { ShortcutsDialog } from "@/components/ShortcutsDialog";
 import { Sidebar } from "@/components/Sidebar";
 import { StageMessage } from "@/components/StageMessage";
-import { StudioLink } from "@/components/StudioLink";
 import { TextsProvider } from "@/components/TextsProvider";
 import { UpdateNotice } from "@/components/UpdateNotice";
 import { WorkStart } from "@/components/WorkStart";
@@ -27,7 +24,7 @@ import type { Visitor } from "@/lib/account";
 import { appMessages } from "@/lib/app-messages";
 import { DOWNLOAD_URL } from "@/lib/download";
 import { INSTALL_STEPS } from "@/lib/element-ids";
-import { APP_PATH, type Locale, SIGN_IN_PATH } from "@/lib/locales";
+import type { Locale } from "@/lib/locales";
 import { TEXT_BUTTON } from "@/lib/styles";
 
 /** Properties of the working part. */
@@ -41,44 +38,30 @@ export function Workspace({ locale, visitor }: WorkspaceProps) {
   const texts = appMessages[locale];
   return (
     <TextsProvider texts={texts}>
-      <div className="group grid h-dvh grid-cols-[1fr_auto] grid-rows-[auto_1fr_auto] text-sm md:grid-cols-[var(--spacing-sidebar)_1fr] md:grid-rows-[auto_1fr]">
-        <div className="flex h-[calc(var(--spacing-bar)+env(safe-area-inset-top))] items-center border-line pt-[env(safe-area-inset-top)] pl-[calc(env(safe-area-inset-left)+1rem)] max-md:border-b md:border-r md:bg-hover/40">
-          <span className="inline-flex items-center gap-2 max-md:file-open:hidden">
-            <a href={APP_PATH}>
-              <Brand />
-            </a>
-            <StudioLink locale={locale} />
-          </span>
-          <BackButton label={texts.notes} />
-        </div>
-        <header className="flex items-center justify-end gap-3 border-b border-line pt-[env(safe-area-inset-top)] pr-[calc(env(safe-area-inset-right)+1rem)]">
-          <a
-            href={DOWNLOAD_URL}
-            className={`text-sm! max-md:hidden ${TEXT_BUTTON}`}
-          >
-            {texts.download}
-          </a>
-          <AccountGate visitor={visitor} audience="guest">
-            <a
-              href={SIGN_IN_PATH}
-              className={`text-sm! relative after:absolute after:-inset-3 ${TEXT_BUTTON}`}
-            >
-              {texts.signIn}
-            </a>
-          </AccountGate>
-          <AccountButton visitor={visitor} label={texts.menu} />
-        </header>
-        <Sidebar texts={texts} />
-        <main className="col-span-full hidden min-h-0 min-w-0 overflow-y-auto overscroll-contain content-open:block md:col-span-1 md:block">
-          <div className="flex min-h-full flex-col px-5 py-6 sm:px-8">
-            <FileView
-              empty={
-                <EmptyState text={texts.emptyTitle} texts={texts} isMain />
-              }
-              closed={<EmptyState text={texts.empty} texts={texts} />}
-              blocked={<StageMessage />}
-            />
-          </div>
+      <div className="group flex h-dvh pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] text-sm max-md:flex-col md:pb-[env(safe-area-inset-bottom)]">
+        <Sidebar visitor={visitor} texts={texts} />
+        <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden border-line max-md:hidden max-md:content-open:flex md:my-2 md:mr-2 md:rounded-panel md:border md:bg-panel">
+          <FileView
+            slots={{
+              start: <BackButton label={texts.notes} />,
+              end: (
+                <>
+                  <a
+                    href={DOWNLOAD_URL}
+                    className={`mx-2 shrink-0 text-sm! whitespace-nowrap max-md:hidden ${TEXT_BUTTON}`}
+                  >
+                    {texts.download}
+                  </a>
+                  <span className="flex shrink-0 md:hidden file-open:hidden">
+                    <AccountButton visitor={visitor} isCompact />
+                  </span>
+                </>
+              ),
+            }}
+            empty={<EmptyState text={texts.emptyTitle} texts={texts} />}
+            closed={<EmptyState text={texts.empty} texts={texts} />}
+            blocked={<StageMessage />}
+          />
         </main>
         <BottomBar texts={texts} />
       </div>

@@ -4,6 +4,7 @@
 import { AccountGate } from "@/components/AccountGate";
 import { DeleteDataButton } from "@/components/DeleteDataButton";
 import { SyncDetails } from "@/components/SyncDetails";
+import { ThemeField } from "@/components/ThemeField";
 import type { Visitor } from "@/lib/account";
 import type { AppMessages } from "@/lib/app-messages";
 import { SETTINGS } from "@/lib/element-ids";
@@ -16,7 +17,7 @@ interface SettingsDialogProps {
   texts: AppMessages;
 }
 
-/** Window with the state of the synchronization and the data of this browser. */
+/** Window with the state of the synchronization, the color theme and the data of this browser. */
 export function SettingsDialog({ visitor, texts }: SettingsDialogProps) {
   return (
     <dialog id={SETTINGS} aria-label={texts.settings} className="ui-dialog">
@@ -30,6 +31,7 @@ export function SettingsDialog({ visitor, texts }: SettingsDialogProps) {
             </a>
           </AccountGate>
         </section>
+        <ThemeField />
       </div>
       <div className="ui-dialog-buttons justify-between">
         <form method="dialog">

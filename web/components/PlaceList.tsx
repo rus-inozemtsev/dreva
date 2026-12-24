@@ -70,7 +70,7 @@ export function PlaceList({ browserName, openLabel }: PlaceListProps) {
           type="button"
           aria-current={place.id === current?.id}
           onClick={() => void change(async () => place)}
-          className="ui-menu-item aria-[current=true]:font-semibold"
+          className="ui-menu-item aria-[current=true]:bg-selected aria-[current=true]:font-medium"
         >
           <Icon name={place.handle ? "folder" : "browser"} />
           <span className="truncate">{place.handle?.name ?? browserName}</span>

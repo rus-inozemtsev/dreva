@@ -4,7 +4,7 @@ import type { AppMessages } from "@/lib/app-messages";
 /** Buttons that create a folder and a table. */
 export function CreateTools({ texts }: { texts: AppMessages }) {
   return (
-    <>
+    <div className="flex shrink-0">
       <ListButton
         action="createFolder"
         icon="newFolder"
@@ -17,6 +17,6 @@ export function CreateTools({ texts }: { texts: AppMessages }) {
         label={texts.newTable}
         shortcut="newTable"
       />
-    </>
+    </div>
   );
 }

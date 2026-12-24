@@ -1,61 +1,78 @@
-import { CreateButton } from "@/components/CreateButton";
-import { CreateTools } from "@/components/CreateTools";
+import { AccountButton } from "@/components/AccountButton";
 import { EmptyList } from "@/components/EmptyList";
 import { EmptyState } from "@/components/EmptyState";
 import { FolderTools } from "@/components/FolderTools";
 import { Icon } from "@/components/Icon";
 import { ListArea } from "@/components/ListArea";
+import { ListButton } from "@/components/ListButton";
 import { PlaceName } from "@/components/PlaceName";
-import { SearchBox } from "@/components/SearchBox";
-import { SidebarFooter } from "@/components/SidebarFooter";
+import { SearchRow } from "@/components/SearchRow";
 import { StorageState } from "@/components/StorageState";
+import type { Visitor } from "@/lib/account";
 import type { AppMessages } from "@/lib/app-messages";
 import { PLACE_MENU } from "@/lib/element-ids";
 import { SIGN_IN_PATH } from "@/lib/locales";
 import { LINK_BUTTON } from "@/lib/styles";
 
-/** Panel with the search, the folders and the notes. On a narrow screen it takes the whole width. */
-export function Sidebar({ texts }: { texts: AppMessages }) {
-  const search = (
-    <div className="flex gap-2 pt-3">
-      <SearchBox label={texts.search} />
-      <CreateButton
-        aria-label={texts.newNote}
-        title={texts.newNote}
-        className="ui-button-icon max-md:hidden"
+/** Properties of the panel. */
+interface SidebarProps {
+  visitor: Visitor;
+  texts: AppMessages;
+}
+
+/**
+ * Side panel of the working part in the browser.
+ *
+ * - shows the place of the notes, the search, the folders and the notes
+ * - shows the state of the storage and the user at the bottom
+ * - takes the whole width of a narrow screen, with the user at the top
+ */
+export function Sidebar({ visitor, texts }: SidebarProps) {
+  const header = (
+    <div className="flex shrink-0 items-center gap-1 pt-2">
+      <button
+        type="button"
+        popoverTarget={PLACE_MENU}
+        title={texts.places}
+        className="ui-button ui-button-quiet min-w-0 shrink px-2 text-foreground"
       >
-        <Icon name="plus" />
-      </CreateButton>
+        <span className="truncate">
+          <PlaceName browserName={texts.inBrowser} />
+        </span>
+        <Icon name="expand" className="text-faint" />
+      </button>
+      <span className="ml-auto flex shrink-0 max-md:hidden">
+        <ListButton
+          action="createNote"
+          icon="plus"
+          label={texts.newNote}
+          shortcut="newNote"
+        />
+      </span>
+      <span className="ml-auto flex shrink-0 md:hidden">
+        <AccountButton visitor={visitor} isCompact />
+      </span>
     </div>
   );
 
   const toolbar = (
     <>
-      <div className="flex items-center">
-        <button
-          type="button"
-          popoverTarget={PLACE_MENU}
-          className="ui-button ui-button-quiet -ml-0.5 min-w-0 shrink px-2"
-        >
-          <span className="truncate">
-            <PlaceName browserName={texts.inBrowser} />
-          </span>
-          <Icon name="expand" />
-        </button>
-        <span className="flex-1" />
-        <CreateTools texts={texts} />
-      </div>
       <FolderTools />
       <EmptyList>
-        <EmptyState text={texts.emptyTitle} texts={texts} isMain />
+        <EmptyState text={texts.emptyTitle} texts={texts} />
       </EmptyList>
     </>
   );
 
   return (
-    <aside className="col-span-full flex min-h-0 flex-col border-line pl-[env(safe-area-inset-left)] max-md:content-open:hidden md:col-span-1 md:border-r md:bg-hover/40">
-      <ListArea label={texts.notes} search={search} toolbar={toolbar} />
-      <div className="px-5 py-2.5 text-xs text-muted empty:hidden">
+    <aside className="flex min-h-0 flex-col max-md:flex-1 max-md:content-open:hidden md:w-sidebar md:shrink-0 md:pb-2">
+      <ListArea
+        label={texts.notes}
+        header={header}
+        search={<SearchRow texts={texts} />}
+        toolbar={toolbar}
+      />
+      <div className="px-4 py-2 text-xs text-muted empty:hidden">
         <StorageState
           signIn={
             <a
@@ -67,7 +84,9 @@ export function Sidebar({ texts }: { texts: AppMessages }) {
           }
         />
       </div>
-      <SidebarFooter texts={texts} className="max-md:hidden" />
+      <div className="px-2 max-md:hidden">
+        <AccountButton visitor={visitor} />
+      </div>
     </aside>
   );
 }

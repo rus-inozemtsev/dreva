@@ -10,16 +10,17 @@ import { publicUrl } from "@/lib/env";
 import { isLegalSlug, legal, legalPage } from "@/lib/legal";
 import { type Locale, localePaths } from "@/lib/locales";
 import { messages } from "@/lib/messages";
+import { THEME_COLORS } from "@/lib/themes";
 
 /** Color of the browser around the page. */
-export const THEME_COLOR = "oklch(98% 0.016 73.684)";
+const THEME_COLOR = "oklch(98% 0.016 73.684)";
 
 /** Appearance of the browser around the website. */
 export const viewport: Viewport = { themeColor: THEME_COLOR };
 
 /** Settings of the screen of the working part. */
 export const APP_VIEWPORT: Viewport = {
-  themeColor: THEME_COLOR,
+  themeColor: THEME_COLORS.dark,
   viewportFit: "cover",
 };
 

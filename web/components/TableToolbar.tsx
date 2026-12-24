@@ -1,5 +1,6 @@
 import { FileActions } from "@/components/FileActions";
 import { Icon } from "@/components/Icon";
+import { type BarSlots, PanelBar } from "@/components/PanelBar";
 import { ToolButton } from "@/components/ToolButton";
 import { removeItem } from "@/lib/note-actions";
 import { useTexts } from "@/lib/texts";
@@ -7,6 +8,7 @@ import type { Table } from "@/lib/use-table";
 
 /** Properties of the toolbar. */
 interface TableToolbarProps {
+  slots?: BarSlots;
   path: string;
   table: Table;
   hasFilters: boolean;
@@ -16,6 +18,7 @@ interface TableToolbarProps {
 
 /** View of the open table with the buttons that change it. */
 export function TableToolbar({
+  slots,
   path,
   table: { base, view, position, selectView },
   hasFilters,
@@ -24,7 +27,7 @@ export function TableToolbar({
 }: TableToolbarProps) {
   const texts = useTexts();
   return (
-    <div className="-mr-2 -ml-3 flex flex-wrap items-center gap-1 max-sm:gap-0">
+    <PanelBar slots={slots}>
       {base && base.views.length > 1 && (
         <label className="ui-button ui-button-quiet min-w-24 shrink has-focus-visible:ring-3 has-focus-visible:ring-foreground/30">
           <Icon name="table" />
@@ -47,7 +50,8 @@ export function TableToolbar({
         <>
           <ToolButton
             icon="filters"
-            label={`${texts.filters} ${view.conditions.length || ""}`.trim()}
+            label={texts.filters}
+            count={view.conditions.length}
             shortcut="filters"
             hasLabel
             isExpanded={hasFilters}
@@ -62,7 +66,7 @@ export function TableToolbar({
           />
         </>
       )}
-      <span className="flex-1" />
+      <span data-tauri-drag-region className="h-full flex-1" />
       <FileActions path={path} isTable />
       <ToolButton
         icon="trash"
@@ -70,6 +74,6 @@ export function TableToolbar({
         shortcut="remove"
         onClick={() => void removeItem({ kind: "note", id: path })}
       />
-    </div>
+    </PanelBar>
   );
 }

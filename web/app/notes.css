@@ -1,6 +1,7 @@
 /**
  * Styles that the notes have in the browser and in the Mac app.
  *
+ * @see https://tailwindcss.com/docs/theme#referencing-other-variables
  * @see https://tailwindcss.com/docs/functions-and-directives#apply-directive
  * @see https://tailwindcss.com/docs/adding-custom-styles#adding-custom-variants
  */
@@ -8,6 +9,17 @@
 @custom-variant in-browser (&:where(:root:not([data-app]) *));
 @custom-variant file-open (&:where([data-view="file"] *));
 @custom-variant content-open (&:where([data-view="file"] *, [data-view="message"] *));
+
+@theme inline {
+  --color-panel: var(--panel);
+  --color-selected: var(--selected);
+  --color-faint: var(--faint);
+}
+
+/** Colors of the product in the dark theme of the working part. */
+:root[data-product="dreva"][data-theme="app-dark"] {
+  --brand-text: var(--color-emerald-400);
+}
 
 @layer components {
   .markdown {

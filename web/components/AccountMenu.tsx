@@ -1,17 +1,25 @@
 /**
  * @see https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using
  */
+import { AccountEmail } from "@/components/AccountEmail";
 import { AccountGate } from "@/components/AccountGate";
 import { ActionButton } from "@/components/ActionButton";
 import { InstallButton } from "@/components/InstallButton";
 import { LanguageButtons } from "@/components/LanguageButtons";
+import { MenuKeys } from "@/components/MenuKeys";
 import { SignOutButton } from "@/components/SignOutButton";
 import type { Visitor } from "@/lib/account";
 import type { AppMessages } from "@/lib/app-messages";
 import { DOCS_URLS } from "@/lib/docs";
 import { DOWNLOAD_URL } from "@/lib/download";
 import { ACCOUNT_MENU } from "@/lib/element-ids";
-import { ACCOUNT_PATH, type Locale, localePath } from "@/lib/locales";
+import {
+  ACCOUNT_PATH,
+  type Locale,
+  localePath,
+  SIGN_IN_PATH,
+} from "@/lib/locales";
+import { listKeys } from "@/lib/shortcuts";
 
 /** Properties of the menu. */
 interface AccountMenuProps {
@@ -20,30 +28,46 @@ interface AccountMenuProps {
   texts: AppMessages;
 }
 
-/** Menu with the account, the settings, the installation, the documentation and the languages. */
+/** Menu with the account, the settings, the keys, the documentation, the installation and the languages. */
 export function AccountMenu({ locale, visitor, texts }: AccountMenuProps) {
   return (
     <div
       id={ACCOUNT_MENU}
       popover="auto"
-      aria-label={texts.menu}
-      className="ui-menu fixed inset-auto top-[calc(env(safe-area-inset-top)+3.25rem)] right-[calc(env(safe-area-inset-right)+1rem)] w-max min-w-52"
+      aria-label={texts.account}
+      className="ui-menu fixed inset-auto w-60 max-md:top-[calc(env(safe-area-inset-top)+3.25rem)] max-md:right-[calc(env(safe-area-inset-right)+0.5rem)] md:bottom-14 md:left-[calc(env(safe-area-inset-left)+0.5rem)]"
     >
       <AccountGate visitor={visitor} audience="user">
+        <AccountEmail visitor={visitor} />
         <a href={ACCOUNT_PATH} className="ui-menu-item">
           {texts.account}
         </a>
       </AccountGate>
+      <AccountGate visitor={visitor} audience="guest">
+        <a href={SIGN_IN_PATH} className="ui-menu-item">
+          {texts.signIn}
+        </a>
+      </AccountGate>
+      <hr className="my-1.5 border-line" />
       <ActionButton action="openSettings" className="ui-menu-item">
         {texts.settings}
+        <MenuKeys>{listKeys("settings")[0]}</MenuKeys>
       </ActionButton>
+      <ActionButton
+        action="openShortcuts"
+        className="ui-menu-item pointer-coarse:hidden"
+      >
+        {texts.keyboard}
+        <MenuKeys>{listKeys("help")[0]}</MenuKeys>
+      </ActionButton>
+      <a href={DOCS_URLS[locale]} className="ui-menu-item">
+        {texts.docs}
+      </a>
+      <hr className="my-1.5 border-line" />
       <a href={DOWNLOAD_URL} className="ui-menu-item max-md:hidden">
         {texts.download}
       </a>
       <InstallButton label={texts.install} />
-      <a href={DOCS_URLS[locale]} className="ui-menu-item">
-        {texts.docs}
-      </a>
       <a href={localePath(locale)} className="ui-menu-item">
         {texts.about}
       </a>
@@ -52,7 +76,8 @@ export function AccountMenu({ locale, visitor, texts }: AccountMenuProps) {
           {texts.signOut}
         </SignOutButton>
       </AccountGate>
-      <div className="mt-1.5 border-t border-line px-3 pt-2.5 pb-1.5">
+      <hr className="my-1.5 border-line" />
+      <div className="px-3 py-1">
         <LanguageButtons current={locale} label={texts.languages} />
       </div>
     </div>

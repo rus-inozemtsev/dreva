@@ -1,0 +1,45 @@
+/**
+ * @see https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using
+ */
+import { Avatar } from "@/components/Avatar";
+import { Icon } from "@/components/Icon";
+import { ACCOUNT_MENU } from "@/lib/element-ids";
+
+/** Properties of the button. */
+interface AccountRowProps {
+  /** Name of the user, or null without an account. */
+  name: string | null;
+  /** Text in place of the name without an account. */
+  guestLabel: string;
+  /** Name of the menu for screen readers. */
+  label: string;
+  /** True if only the circle is visible. */
+  isCompact?: boolean;
+}
+
+/** Button with the circle and the name of the user that opens the menu of the account. */
+export function AccountRow({
+  name,
+  guestLabel,
+  label,
+  isCompact = false,
+}: AccountRowProps) {
+  const title = name ?? guestLabel;
+  return (
+    <button
+      type="button"
+      popoverTarget={ACCOUNT_MENU}
+      aria-label={`${label}: ${title}`}
+      title={isCompact ? title : undefined}
+      className={`flex h-touch shrink-0 items-center rounded-control text-left outline-none hover:bg-hover focus-visible:ring-3 focus-visible:ring-foreground/30 ${isCompact ? "w-touch justify-center" : "w-full gap-2.5 px-2"}`}
+    >
+      <Avatar name={name} />
+      {!isCompact && (
+        <>
+          <span className="min-w-0 truncate">{title}</span>
+          <Icon name="choose" className="ml-auto text-faint" />
+        </>
+      )}
+    </button>
+  );
+}

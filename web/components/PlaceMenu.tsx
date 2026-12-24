@@ -15,7 +15,7 @@ export function PlaceMenu({ texts }: { texts: AppMessages }) {
       id={PLACE_MENU}
       popover="auto"
       aria-label={texts.places}
-      className="ui-menu fixed inset-auto top-[calc(env(safe-area-inset-top)+8.75rem)] left-[calc(env(safe-area-inset-left)+0.75rem)] w-max max-w-72 min-w-56"
+      className="ui-menu fixed inset-auto top-[calc(env(safe-area-inset-top)+3.25rem)] left-[calc(env(safe-area-inset-left)+0.5rem)] w-max max-w-72 min-w-56"
     >
       <PlaceList browserName={texts.inBrowser} openLabel={texts.openFolder} />
       <ImportButton>
