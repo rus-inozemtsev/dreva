@@ -57,7 +57,7 @@ export function Dialog({
       ref={ref}
       onClose={onClose}
       aria-label={title}
-      className="m-auto w-full max-w-md rounded-2xl bg-background p-6 text-foreground backdrop:bg-foreground/30"
+      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl bg-background p-6 text-foreground backdrop:bg-foreground/30"
     >
       <form
         className="flex flex-col gap-5"
@@ -67,7 +67,7 @@ export function Dialog({
           startTransition(() => submit(data));
         }}
       >
-        <h2 className="text-2xl">{title}</h2>
+        <h2 className="text-xl">{title}</h2>
         {children}
         {error && (
           <p role="alert" className="text-danger">

@@ -5,28 +5,32 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { Icon } from "@/components/Icon";
 import { DOWNLOAD_URL } from "@/lib/download";
 import type { Messages } from "@/lib/messages";
-import { TEXT_BUTTON } from "@/lib/styles";
+import { TOOL_BUTTON } from "@/lib/styles";
 import type { Account } from "@/lib/types";
 
 /** Styles of a menu item. */
 const ITEM =
-  "block w-full rounded-lg px-3 py-1.5 text-left outline-none hover:bg-hover focus-visible:bg-hover";
+  "block w-full rounded-md px-3 py-1.5 text-left text-sm outline-none hover:bg-hover focus-visible:bg-hover";
 
 /** Properties of the account menu. */
 interface AccountMenuProps {
   account: Account;
   accountUrl: string;
+  /** Address of the page about the product. */
+  aboutUrl: string;
   texts: Messages["workspace"];
   onShowShortcuts: () => void;
   onSignOut: () => void;
 }
 
-/** Name of the signed-in user that opens a menu with the account page, the Mac app, the key combinations and the sign-out. */
+/** Name of the signed-in user that opens a menu with the account page, the Mac app, the page about the product, the key combinations and the sign-out. */
 export function AccountMenu({
   account,
   accountUrl,
+  aboutUrl,
   texts,
   onShowShortcuts,
   onSignOut,
@@ -55,16 +59,22 @@ export function AccountMenu({
   return (
     <details ref={ref} className="relative">
       <summary
-        className={`max-w-48 cursor-pointer list-none truncate [&::-webkit-details-marker]:hidden ${TEXT_BUTTON}`}
+        className={`list-none [&::-webkit-details-marker]:hidden ${TOOL_BUTTON}`}
       >
-        {account.name?.trim() || account.email || texts.account}
+        <span className="max-w-24 truncate sm:max-w-48">
+          {account.name?.trim() || account.email || texts.account}
+        </span>
+        <Icon name="chevron" className="size-3 rotate-90" />
       </summary>
-      <div className="absolute right-0 z-10 mt-2 w-max min-w-40 rounded-xl border border-line bg-background p-1.5 shadow-lg">
+      <div className="absolute right-0 z-10 mt-2 w-max min-w-40 rounded-xl border border-line bg-white p-1.5 shadow-lg">
         <a href={accountUrl} className={ITEM}>
           {texts.account}
         </a>
         <a href={DOWNLOAD_URL} className={ITEM}>
           {texts.download}
+        </a>
+        <a href={aboutUrl} className={ITEM}>
+          {texts.about}
         </a>
         <button type="button" onClick={onShowShortcuts} className={ITEM}>
           {texts.keyboard}

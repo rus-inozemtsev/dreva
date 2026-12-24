@@ -7,13 +7,15 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import useSWR from "swr";
+import { Icon } from "@/components/Icon";
 import { Preview } from "@/components/Preview";
+import { ToolButton } from "@/components/ToolButton";
 import { ApiError, load } from "@/lib/api";
 import { flattenTree } from "@/lib/folders";
 import { errorText, type Messages } from "@/lib/messages";
 import type { NoteSession } from "@/lib/note-session";
 import { useShortcuts } from "@/lib/shortcuts";
-import { TEXT_BUTTON } from "@/lib/styles";
+import { TEXT_BUTTON, TOOL_BUTTON } from "@/lib/styles";
 import type { Backlink, Folder, NoteSummary } from "@/lib/types";
 
 const Editor = dynamic(
@@ -146,7 +148,57 @@ export function NoteView({
   }[state];
 
   return (
-    <article className="flex min-w-0 flex-col gap-5">
+    <article className="mx-auto flex max-w-3xl min-w-0 flex-col gap-4">
+      <div className="-mx-2 flex items-center sm:gap-1">
+        <label className={`min-w-0 ${TOOL_BUTTON}`}>
+          <Icon name="folder" />
+          <select
+            ref={folderRef}
+            aria-label={texts.folder}
+            value={note.folderId ?? ""}
+            onChange={(event) => {
+              const folderId = event.target.value || null;
+              void run(async () => {
+                await session.change({ folderId });
+                onChanged();
+              });
+            }}
+            className="field-sizing-content max-w-24 cursor-pointer sm:max-w-40 appearance-none truncate bg-transparent outline-none focus-visible:underline"
+          >
+            <option value="">{texts.noFolder}</option>
+            {flattenTree(folders).map(({ folder, depth }) => (
+              <option key={folder.id} value={folder.id}>
+                {INDENT.repeat(depth)}
+                {folder.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <span
+          role="status"
+          className={`mr-auto min-w-0 flex-1 truncate px-1 text-sm sm:px-2 ${state === "failed" ? "text-danger" : "text-muted"}`}
+        >
+          {status}
+        </span>
+        <ToolButton
+          icon={isEditing ? "read" : "edit"}
+          label={isEditing ? texts.read : texts.edit}
+          shortcut="toggleEditing"
+          hasLabel
+          onClick={onToggleEditing}
+        />
+        <ToolButton
+          icon="download"
+          label={texts.export}
+          onClick={() => downloadText(note.title, draft)}
+        />
+        <ToolButton
+          icon="trash"
+          label={texts.remove}
+          shortcut="remove"
+          onClick={onRemove}
+        />
+      </div>
       <input
         ref={titleRef}
         value={title}
@@ -162,48 +214,6 @@ export function NoteView({
         }}
         className="w-full bg-transparent font-heading text-3xl font-semibold tracking-tight outline-none"
       />
-      <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2 text-base">
-        <button type="button" onClick={onToggleEditing} className={TEXT_BUTTON}>
-          {isEditing ? texts.read : texts.edit}
-        </button>
-        <select
-          ref={folderRef}
-          aria-label={texts.folder}
-          value={note.folderId ?? ""}
-          onChange={(event) => {
-            const folderId = event.target.value || null;
-            void run(async () => {
-              await session.change({ folderId });
-              onChanged();
-            });
-          }}
-          className="max-w-48 cursor-pointer truncate bg-transparent outline-none hover:underline focus-visible:underline"
-        >
-          <option value="">{texts.noFolder}</option>
-          {flattenTree(folders).map(({ folder, depth }) => (
-            <option key={folder.id} value={folder.id}>
-              {INDENT.repeat(depth)}
-              {folder.name}
-            </option>
-          ))}
-        </select>
-        <button
-          type="button"
-          onClick={() => downloadText(note.title, draft)}
-          className={TEXT_BUTTON}
-        >
-          {texts.export}
-        </button>
-        <button type="button" onClick={onRemove} className={TEXT_BUTTON}>
-          {texts.remove}
-        </button>
-        <span
-          role="status"
-          className={`ml-auto ${state === "failed" ? "text-danger" : "text-muted"}`}
-        >
-          {status}
-        </span>
-      </div>
 
       {error && (
         <p role="alert" className="text-danger">
@@ -255,9 +265,9 @@ export function NoteView({
       </div>
 
       {backlinks.length > 0 && (
-        <section className="mt-6 border-t border-line pt-4">
-          <h2 className="text-lg">{texts.backlinks}</h2>
-          <ul className="mt-1">
+        <section className="mt-6 border-t border-line pt-4 text-sm">
+          <h2 className="text-sm text-muted">{texts.backlinks}</h2>
+          <ul className="mt-2 space-y-1">
             {backlinks.map(({ id, title: source }) => (
               <li key={id}>
                 <button

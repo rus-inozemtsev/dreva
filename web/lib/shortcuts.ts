@@ -1,9 +1,10 @@
 /**
  * @see https://react.dev/reference/react/useEffectEvent
+ * @see https://react.dev/reference/react/useSyncExternalStore
  * @see https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/code
  * @see https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/getModifierState
  */
-import { useEffect, useEffectEvent } from "react";
+import { useEffect, useEffectEvent, useSyncExternalStore } from "react";
 
 /** Key combination. */
 interface Shortcut {
@@ -42,6 +43,18 @@ export function describeShortcut(name: ShortcutName): string {
     return `${modifiers === "command" ? "⌘" : "⌃⌥"}${key}`;
   }
   return `${modifiers === "command" ? "Ctrl" : "Ctrl+Alt"}+${key}`;
+}
+
+/** Subscription to the system of the visitor, which does not change. */
+const subscribeToNothing = () => () => undefined;
+
+/** Returns the text of a key combination in the browser, and an empty text on the server. */
+export function useShortcutText(name?: ShortcutName): string {
+  return useSyncExternalStore(
+    subscribeToNothing,
+    () => (name ? describeShortcut(name) : ""),
+    () => "",
+  );
 }
 
 /** Checks that an event is a key combination. A character typed with AltGr is not one. */

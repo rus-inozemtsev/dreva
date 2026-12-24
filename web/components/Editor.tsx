@@ -29,7 +29,7 @@ const HIGHLIGHT = HighlightStyle.define([
   {
     tag: tags.heading,
     fontWeight: "600",
-    fontFamily: "var(--font-manrope), sans-serif",
+    fontFamily: "var(--font-commissioner), sans-serif",
   },
   { tag: tags.strong, fontWeight: "700" },
   { tag: tags.emphasis, fontStyle: "italic" },

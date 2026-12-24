@@ -43,13 +43,13 @@ export function ShortcutsDialog({ texts, onClose }: ShortcutsDialogProps) {
       ref={ref}
       onClose={onClose}
       aria-label={texts.keyboard}
-      className="m-auto w-full max-w-md rounded-2xl bg-background p-6 text-foreground backdrop:bg-foreground/30"
+      className="m-auto w-[calc(100%-2rem)] max-w-2xl rounded-2xl bg-background p-6 text-foreground backdrop:bg-foreground/30"
     >
-      <h2 className="text-2xl">{texts.keyboard}</h2>
-      <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5">
+      <h2 className="text-xl">{texts.keyboard}</h2>
+      <dl className="mt-4 gap-x-8 text-sm sm:columns-2">
         {rows.map(({ keys, text }) => (
-          <div key={keys} className="contents">
-            <dt className="font-heading text-base font-semibold whitespace-nowrap">
+          <div key={keys} className="flex break-inside-avoid gap-3 py-1">
+            <dt className="w-24 shrink-0 font-semibold whitespace-nowrap">
               {keys}
             </dt>
             <dd>{text}</dd>

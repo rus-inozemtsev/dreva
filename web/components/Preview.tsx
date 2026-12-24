@@ -34,7 +34,7 @@ export function Preview({ content, notes, onOpenTitle }: PreviewProps) {
               <button
                 type="button"
                 onClick={() => onOpenTitle(title)}
-                className={`border-b text-danger outline-none hover:border-danger focus-visible:border-danger ${findByTitle(notes, title) ? "border-danger/30" : "border-dashed border-danger/50 opacity-70"}`}
+                className={`inline cursor-pointer border-b text-left text-danger outline-none hover:border-danger focus-visible:border-danger ${findByTitle(notes, title) ? "border-danger/30" : "border-dashed border-danger/50 opacity-70"}`}
               >
                 {children}
               </button>
