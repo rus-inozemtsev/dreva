@@ -3,7 +3,6 @@
  */
 import { createStore, useStore } from "@/lib/store";
 import type { Account } from "@/lib/types";
-import { SIGNED_IN_KEY } from "@/lib/visitor";
 
 /** Key under which the latest account is stored. */
 export const ACCOUNT_KEY = "account";
@@ -38,21 +37,16 @@ export function recognize(visitor: Visitor): void {
     const { id, name, email } = visitor;
     account.set({ id, name, email });
     localStorage.setItem(ACCOUNT_KEY, JSON.stringify({ id, name, email }));
-    localStorage.setItem(SIGNED_IN_KEY, "true");
     return;
   }
   const stored = readAccount();
   account.set(stored);
   isExpired.set(stored !== null && visitor === "guest");
-  if (visitor === "guest") {
-    localStorage.removeItem(SIGNED_IN_KEY);
-  }
 }
 
 /** Removes the stored account. */
 export function forgetAccount(): void {
   localStorage.removeItem(ACCOUNT_KEY);
-  localStorage.removeItem(SIGNED_IN_KEY);
 }
 
 /** Returns the account of the page. Before the start it is the account that the server has found. */
