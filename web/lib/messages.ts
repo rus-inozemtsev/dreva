@@ -123,7 +123,7 @@ export const messages: Record<Locale, Messages> = {
       {
         illustration: "devices",
         title: "Бясплатная сінхранізацыя",
-        text: "Увайдзіце, уключыце сінхранізацыю, і нататкі ў папцы будуць аднолькавыя на ўсіх вашых прыладах. Калі змяніць нататку ў двух месцах, застануцца абедзве версіі.",
+        text: "Уключыце сінхранізацыю, і нататкі будуць аднолькавыя на ўсіх прыладах. Калі змяніць нататку ў двух месцах, застануцца абедзве.",
       },
       {
         illustration: "links",
@@ -260,7 +260,7 @@ export const messages: Record<Locale, Messages> = {
       {
         illustration: "devices",
         title: "Бесплатная синхронизация",
-        text: "Войдите, включите синхронизацию, и заметки в папке будут одинаковыми на всех ваших устройствах. Если изменить заметку в двух местах, останутся обе версии.",
+        text: "Включите синхронизацию, и заметки будут одинаковыми на всех устройствах. Если изменить заметку в двух местах, останутся обе.",
       },
       {
         illustration: "links",
@@ -397,7 +397,7 @@ export const messages: Record<Locale, Messages> = {
       {
         illustration: "devices",
         title: "Free sync",
-        text: "Sign in, turn on the sync, and the notes in your folder will be the same on all your devices. If you edit a note in two places, both versions stay.",
+        text: "Turn on the sync, and your notes are the same on all your devices. If you edit a note in two places, both versions stay.",
       },
       {
         illustration: "links",

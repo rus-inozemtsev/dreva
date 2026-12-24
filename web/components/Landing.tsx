@@ -33,15 +33,12 @@ const COMMON_COUNT = 4;
 /** Properties of an advantage. */
 interface FeatureProps {
   feature: Messages["features"][number];
-  className?: string;
 }
 
 /** Advantage with a small picture. */
-function Feature({ feature, className = "" }: FeatureProps) {
+function Feature({ feature }: FeatureProps) {
   return (
-    <li
-      className={`grid grid-cols-[auto_1fr] content-start gap-x-4 border-t border-brand-line py-5 sm:grid-rows-[auto_1fr] sm:gap-x-6 ${className}`}
-    >
+    <li className="grid grid-cols-[auto_1fr] content-start gap-x-4 border-t border-brand-line py-5 sm:grid-rows-[auto_1fr] sm:gap-x-6">
       <Illustration
         name={feature.illustration}
         className="size-16 sm:row-span-2 sm:size-18"
@@ -57,7 +54,7 @@ function Feature({ feature, className = "" }: FeatureProps) {
  *
  * - shows the common advantages next to the tree
  * - shows the main advantage of the product larger than the others
- * - shows the rest in columns of different widths
+ * - shows the rest in two equal columns
  */
 export function Landing({ locale, isSignedIn, page }: LandingProps) {
   const texts = messages[locale];
@@ -100,24 +97,16 @@ export function Landing({ locale, isSignedIn, page }: LandingProps) {
               ))}
             </ul>
           </div>
-          <section className="grid gap-x-10 gap-y-6 py-16 sm:grid-cols-[auto_1fr] sm:items-center lg:gap-x-16">
+          <section className="grid gap-x-12 gap-y-6 py-16 md:grid-cols-2 md:items-center">
             <Scene rows={PAGES} className="w-60 lg:w-80" />
-            <div className="max-w-xl">
+            <div>
               <h2 className="text-3xl sm:text-4xl">{main.title}</h2>
               <p className="mt-3 text-xl">{main.text}</p>
             </div>
           </section>
-          <ul className="grid gap-x-12 lg:grid-cols-5">
-            {others.map((feature, index) => (
-              <Feature
-                key={feature.illustration}
-                feature={feature}
-                className={
-                  index % 4 === 0 || index % 4 === 3
-                    ? "lg:col-span-3"
-                    : "lg:col-span-2"
-                }
-              />
+          <ul className="grid gap-x-12 md:grid-cols-2">
+            {others.map((feature) => (
+              <Feature key={feature.illustration} feature={feature} />
             ))}
           </ul>
         </main>

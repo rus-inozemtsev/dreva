@@ -5,17 +5,19 @@
  *
  * @see https://tailwindcss.com/docs/stroke
  */
+import { THREAD_WIDTH } from "@/lib/cross-stitch";
 
-/** Letters of the patterns with the classes of their colors. */
+/** Letters of the patterns with the classes of their colors and the widths of their threads in cells. */
 export const SCENE_COLORS = [
-  { mark: "a", className: "stroke-emerald-700" },
-  { mark: "b", className: "stroke-emerald-800" },
-  { mark: "c", className: "stroke-emerald-900" },
-  { mark: "d", className: "stroke-emerald-950" },
-  { mark: "e", className: "stroke-stone-500" },
-  { mark: "o", className: "stroke-brand-outline" },
-  { mark: "X", className: "stroke-brand-picture" },
+  { mark: "a", className: "stroke-emerald-700", width: 0.32 },
+  { mark: "b", className: "stroke-stone-700", width: 0.19 },
+  { mark: "c", className: "stroke-stone-700", width: 0.27 },
+  { mark: "d", className: "stroke-stone-800", width: 0.33 },
+  { mark: "e", className: "stroke-stone-700", width: 0.19 },
+  { mark: "o", className: "stroke-brand-outline", width: THREAD_WIDTH },
+  { mark: "X", className: "stroke-brand-picture", width: THREAD_WIDTH },
 ];
+
 /** Tree with a crown, a line of the ground and roots. */
 export const TREE = [
   "...................................aa.....................................",

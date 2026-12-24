@@ -1,7 +1,7 @@
 /**
  * @see https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/transform-origin
  */
-import { drawRow, THREAD_WIDTH } from "@/lib/cross-stitch";
+import { drawRow } from "@/lib/cross-stitch";
 import { LEAF, type Leaf } from "@/lib/leaves";
 import { SCENE_COLORS } from "@/lib/scene";
 
@@ -24,7 +24,6 @@ export function Scene({ rows, className, label, leaves }: SceneProps) {
     <svg
       viewBox={`-0.5 -0.5 ${rows[0].length} ${rows.length}`}
       className={`fill-none ${className}`}
-      strokeWidth={THREAD_WIDTH}
       strokeLinecap="round"
       role={label ? "img" : undefined}
       aria-label={label}
@@ -32,15 +31,16 @@ export function Scene({ rows, className, label, leaves }: SceneProps) {
     >
       {colors
         .filter(({ mark }) => rows.some((row) => row.includes(mark)))
-        .map(({ mark, className }) => (
+        .map(({ mark, className, width }) => (
           <path
             key={mark}
             d={rows.map((row, y) => drawRow(row, y, mark)).join("")}
             className={className}
+            strokeWidth={width}
           />
         ))}
       {leaves && (
-        <g className={leafColor?.className}>
+        <g className={leafColor?.className} strokeWidth={leafColor?.width}>
           {leaves.map(({ path, stem, delay }) => (
             <path
               key={path}
