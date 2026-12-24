@@ -6,6 +6,7 @@ import { AccountMenu } from "@/components/AccountMenu";
 import { Brand } from "@/components/Brand";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { StudioLink } from "@/components/StudioLink";
+import { DOCS_URLS } from "@/lib/docs";
 import { accountUrl, authPageUrl } from "@/lib/env";
 import { type Locale, localePath } from "@/lib/locales";
 import { messages } from "@/lib/messages";
@@ -24,11 +25,11 @@ interface SiteHeaderProps {
  *
  * - shows the mark, the name of the product and the link to the studio
  * - shows the account menu to a signed-in visitor
- * - shows the languages and the link to the sign-in to the others
+ * - shows the links to the documentation and to the sign-in and the languages to the others
  */
 export async function SiteHeader({ locale, page }: SiteHeaderProps) {
   const account = await getAccount();
-  const { languages, signIn } = messages[locale];
+  const { docs, languages, signIn } = messages[locale];
   return (
     <header className="flex h-10 items-center gap-3 text-base sm:gap-6">
       <span className="mr-auto inline-flex items-center gap-2">
@@ -49,6 +50,12 @@ export async function SiteHeader({ locale, page }: SiteHeaderProps) {
         />
       ) : (
         <>
+          <a
+            href={DOCS_URLS[locale]}
+            className={`hidden sm:inline ${TEXT_BUTTON}`}
+          >
+            {docs}
+          </a>
           <LanguageSwitcher current={locale} label={languages} page={page} />
           <a href={authPageUrl(locale, "/sign-in")} className={TEXT_BUTTON}>
             {signIn}

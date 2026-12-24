@@ -1,3 +1,4 @@
+import type { IllustrationName } from "@/lib/illustrations";
 import type { Locale } from "@/lib/locales";
 import type { ShortcutName } from "@/lib/shortcuts";
 
@@ -67,9 +68,10 @@ export interface Messages {
   signIn: string;
   openNotes: string;
   download: string;
+  docs: string;
   languages: string;
   ornament: string;
-  features: { title: string; text: string }[];
+  features: { illustration: IllustrationName; title: string; text: string }[];
   cookies: { title: string; text: string; more: string; close: string };
   /** Page for an address that does not exist. */
   missing: { title: string; text: string; home: string };
@@ -89,34 +91,42 @@ export const messages: Record<Locale, Messages> = {
     openNotes: "Адкрыць нататкі",
     signIn: "Увайсці",
     download: "Спампаваць для Mac",
+    docs: "Дакументацыя",
     languages: "Мова",
-    ornament: "Арнамент «Дрэва» з чырвоных крыжыкаў",
+    ornament: "Арнамент «Дрэва» з белых крыжыкаў",
     features: [
       {
+        illustration: "keyboard",
         title: "Усё з клавіятуры",
         text: "Стварыць нататку, знайсці, звязаць, перайменаваць, перанесці ў папку: для ўсяго галоўнага мыш не патрэбная. Спіс спалучэнняў адкрываецца праз ?.",
       },
       {
+        illustration: "devices",
         title: "Бясплатная сінхранізацыя",
         text: "Увайдзіце, уключыце сінхранізацыю, і нататкі ў папцы будуць аднолькавыя на ўсіх вашых прыладах. Калі змяніць нататку ў двух месцах, застануцца абедзве версіі.",
       },
       {
+        illustration: "document",
         title: "Нататкі — гэта файлы",
         text: "Праграма працуе проста ў вашай папцы і пакідае файлы .md звычайнымі. Адкрывайце іх у любым іншым рэдактары: змены відаць і там, і тут.",
       },
       {
+        illustration: "links",
         title: "Спасылкі паміж нататкамі",
         text: "Напішыце [[назву]], і нататкі звязаныя. Пад кожнай відаць, адкуль на яе спасылаюцца. А пошук ідзе па ўсім тэксце.",
       },
       {
+        illustration: "quick",
         title: "Хуткі запіс на Mac",
         text: "Націсніце ⌃⌥⌘N у любой праграме і запішыце думку. Яна стане файлам у вашай папцы.",
       },
       {
+        illustration: "table",
         title: "Табліцы з нататак",
         text: "На Mac нататкі збіраюцца ў табліцу з фільтрамі па ўласцівасцях, тэгах і папках. Файлы .base адкрывае і Obsidian.",
       },
       {
+        illustration: "code",
         title: "Адкрыты код",
         text: "Код сэрвісу і праграмы адкрыты па ліцэнзіі Apache 2.0.",
       },
@@ -208,34 +218,42 @@ export const messages: Record<Locale, Messages> = {
     openNotes: "Открыть заметки",
     signIn: "Войти",
     download: "Скачать для Mac",
+    docs: "Документация",
     languages: "Язык",
-    ornament: "Орнамент «Дрэва» из красных крестиков",
+    ornament: "Орнамент «Дрэва» из белых крестиков",
     features: [
       {
+        illustration: "keyboard",
         title: "Всё с клавиатуры",
         text: "Создать заметку, найти, связать, переименовать, перенести в папку: для всего главного мышь не нужна. Список сочетаний открывается по ?.",
       },
       {
+        illustration: "devices",
         title: "Бесплатный синк",
         text: "Войдите, включите синк, и заметки в папке будут одинаковыми на всех ваших устройствах. Если изменить заметку в двух местах, останутся обе версии.",
       },
       {
+        illustration: "document",
         title: "Заметки — это файлы",
         text: "Приложение работает прямо в вашей папке и оставляет файлы .md обычными. Открывайте их в любом другом редакторе: изменения видны и там, и тут.",
       },
       {
+        illustration: "links",
         title: "Ссылки между заметками",
         text: "Напишите [[название]], и заметки связаны. Под каждой видно, откуда на неё ссылаются. А поиск идёт по всему тексту.",
       },
       {
+        illustration: "quick",
         title: "Быстрая запись на Mac",
         text: "Нажмите ⌃⌥⌘N в любой программе и запишите мысль. Она станет файлом в вашей папке.",
       },
       {
+        illustration: "table",
         title: "Таблицы из заметок",
         text: "На Mac заметки собираются в таблицу с фильтрами по свойствам, тегам и папкам. Файлы .base открывает и Obsidian.",
       },
       {
+        illustration: "code",
         title: "Открытый код",
         text: "Код сервиса и приложения открыт по лицензии Apache 2.0.",
       },
@@ -327,34 +345,42 @@ export const messages: Record<Locale, Messages> = {
     openNotes: "Open my notes",
     signIn: "Sign in",
     download: "Download for Mac",
+    docs: "Docs",
     languages: "Language",
-    ornament: "The “Dreva” ornament: a tree of red cross-stitches",
+    ornament: "The “Dreva” ornament: a tree of white cross-stitches",
     features: [
       {
+        illustration: "keyboard",
         title: "Keyboard friendly",
         text: "Create a note, find it, link it, rename it, move it to a folder: nothing essential needs a mouse. Press ? to see all shortcuts.",
       },
       {
+        illustration: "devices",
         title: "Free sync",
         text: "Sign in, turn on the sync, and the notes in your folder will be the same on all your devices. If you edit a note in two places, both versions stay.",
       },
       {
+        illustration: "document",
         title: "Your notes are files",
         text: "The app works right in your folder and keeps the .md files plain. Open them in any other editor: changes appear in both.",
       },
       {
+        illustration: "links",
         title: "Links between notes",
         text: "Write a [[title]] and the notes are linked. Under each note you see what links to it. Search goes through the full text.",
       },
       {
+        illustration: "quick",
         title: "Quick capture on a Mac",
         text: "Press ⌃⌥⌘N in any app and write the thought down. It becomes a file in your folder.",
       },
       {
+        illustration: "table",
         title: "Tables of notes",
         text: "On a Mac, notes gather in a table with filters by properties, tags and folders. Obsidian opens the .base files too.",
       },
       {
+        illustration: "code",
         title: "Open source",
         text: "The code of the service and the app is open under the Apache 2.0 license.",
       },
