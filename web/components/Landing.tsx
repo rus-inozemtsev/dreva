@@ -57,7 +57,7 @@ export function Landing({ locale }: LandingProps) {
   return (
     <div className="overflow-x-clip">
       <div className="mx-auto flex min-h-svh w-full max-w-page flex-col p-gutter">
-        <SiteHeader locale={locale} />
+        <SiteHeader locale={locale} isLanding />
         <main className="flex-1 py-16">
           <div className="grid gap-x-10 gap-y-16 md:grid-cols-[1fr_16rem] lg:grid-cols-[1fr_25rem] *:min-w-0">
             <section>

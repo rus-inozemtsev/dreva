@@ -15,6 +15,8 @@ interface SiteHeaderProps {
   locale: Locale;
   /** Path of the page without the prefix of a language. */
   page?: string;
+  /** True on the page about the product. There the button is the main one on a narrow screen. */
+  isLanding?: boolean;
 }
 
 /**
@@ -23,7 +25,7 @@ interface SiteHeaderProps {
  * - shows the name, the documentation, the languages and the link to the working part in one row
  * - moves the documentation and the languages to the second row on a narrow screen
  */
-export function SiteHeader({ locale, page }: SiteHeaderProps) {
+export function SiteHeader({ locale, page, isLanding }: SiteHeaderProps) {
   const { docs, languages, open, openInBrowser } = messages[locale];
   return (
     <header className="flex flex-wrap items-center gap-y-4 text-base">
@@ -38,7 +40,7 @@ export function SiteHeader({ locale, page }: SiteHeaderProps) {
       </span>
       <a
         href={appLink(locale)}
-        className="ui-button ui-button-brand ui-page-size ml-auto md:hidden"
+        className={`ui-button ${isLanding ? "ui-button-brand" : "ui-button-secondary"} ui-page-size ml-auto md:hidden`}
       >
         {open}
       </a>
