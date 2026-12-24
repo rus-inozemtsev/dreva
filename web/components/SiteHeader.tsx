@@ -35,7 +35,7 @@ export async function SiteHeader({ locale, page }: SiteHeaderProps) {
       <span className="mr-auto inline-flex items-center gap-2">
         <Link
           href={localePath(locale)}
-          className="rounded-control outline-none focus-visible:ring-3 focus-visible:ring-foreground/30"
+          className="inline-flex rounded-control outline-none focus-visible:ring-3 focus-visible:ring-foreground/30"
         >
           <Brand />
         </Link>
