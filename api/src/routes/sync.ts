@@ -7,8 +7,8 @@ import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 import { Elysia, t } from "elysia";
 import { db, type Transaction } from "../db/client";
 import { folders, notes } from "../db/schema";
+import { changeTree } from "../db/tree";
 import { userPlugin } from "../user";
-import { changeTree } from "./folders";
 import { isTitleFree, saveContent, saveLinks } from "./notes";
 
 /** Largest number of notes whose contents one request returns. */

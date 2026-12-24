@@ -6,7 +6,6 @@ import { sql } from "drizzle-orm";
 import { Elysia } from "elysia";
 import { db } from "./db/client";
 import { accountRoutes } from "./routes/account";
-import { folderRoutes } from "./routes/folders";
 import { noteRoutes } from "./routes/notes";
 import { syncRoutes } from "./routes/sync";
 
@@ -27,5 +26,5 @@ export const app = new Elysia()
     return { status: "ok" };
   })
   .group("/api", (api) =>
-    api.use(accountRoutes).use(folderRoutes).use(noteRoutes).use(syncRoutes),
+    api.use(accountRoutes).use(noteRoutes).use(syncRoutes),
   );
