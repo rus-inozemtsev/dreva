@@ -16,11 +16,6 @@
   --color-faint: var(--faint);
 }
 
-/** Colors of the product in the dark theme of the working part. */
-:root[data-product="dreva"][data-theme="app-dark"] {
-  --brand-text: var(--color-emerald-400);
-}
-
 @layer components {
   .markdown {
     @apply leading-relaxed wrap-anywhere;

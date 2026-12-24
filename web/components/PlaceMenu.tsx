@@ -4,6 +4,7 @@
 import { ActionButton } from "@/components/ActionButton";
 import { Icon } from "@/components/Icon";
 import { ImportButton } from "@/components/ImportButton";
+import { Menu } from "@/components/Menu";
 import { PlaceList } from "@/components/PlaceList";
 import type { AppMessages } from "@/lib/app-messages";
 import { PLACE_MENU } from "@/lib/element-ids";
@@ -11,11 +12,10 @@ import { PLACE_MENU } from "@/lib/element-ids";
 /** Menu with the places of the notes and with the ways to add and to download files. */
 export function PlaceMenu({ texts }: { texts: AppMessages }) {
   return (
-    <div
+    <Menu
       id={PLACE_MENU}
-      popover="auto"
-      aria-label={texts.places}
-      className="ui-menu fixed inset-auto top-[calc(env(safe-area-inset-top)+3.25rem)] left-[calc(env(safe-area-inset-left)+0.5rem)] w-max max-w-72 min-w-56"
+      label={texts.places}
+      className="top-[calc(env(safe-area-inset-top)+3.25rem)] left-[calc(env(safe-area-inset-left)+0.5rem)] w-max max-w-72 min-w-56"
     >
       <PlaceList browserName={texts.inBrowser} openLabel={texts.openFolder} />
       <ImportButton>
@@ -35,6 +35,6 @@ export function PlaceMenu({ texts }: { texts: AppMessages }) {
         <Icon name="download" />
         {texts.exportAll}
       </ActionButton>
-    </div>
+    </Menu>
   );
 }

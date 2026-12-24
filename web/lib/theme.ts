@@ -15,29 +15,37 @@ import {
 /** Chosen theme. */
 export const theme = createStore<Theme>(DEFAULT_THEME);
 
-/** Returns the stored theme, or the default one. */
+/** Returns the stored theme, or the default one if there is no theme or no access to the storage. */
 function readTheme(): Theme {
-  const stored = localStorage.getItem(THEME_KEY);
-  return THEMES.find((item) => item === stored) ?? DEFAULT_THEME;
+  try {
+    const stored = localStorage.getItem(THEME_KEY);
+    return THEMES.find((item) => item === stored) ?? DEFAULT_THEME;
+  } catch {
+    return DEFAULT_THEME;
+  }
+}
+
+/** Returns true if the chosen theme is dark now. */
+export function isDarkTheme(): boolean {
+  const chosen = theme.get();
+  return chosen === "system"
+    ? window.matchMedia(DARK_SCHEME).matches
+    : chosen === "dark";
 }
 
 /** Applies the colors of the chosen theme to the document and to the browser around it. */
 function applyTheme(): void {
-  const chosen = theme.get();
-  const isDark =
-    chosen === "system"
-      ? window.matchMedia(DARK_SCHEME).matches
-      : chosen === "dark";
+  const isDark = isDarkTheme();
   document.documentElement.dataset.theme = isDark ? "app-dark" : "app-light";
   document
     .querySelector('meta[name="theme-color"]')
     ?.setAttribute("content", isDark ? THEME_COLORS.dark : THEME_COLORS.light);
 }
 
-/** Stores a theme and applies it. */
+/** Applies a theme and stores it. */
 export function chooseTheme(next: Theme): void {
-  localStorage.setItem(THEME_KEY, next);
   theme.set(next);
+  localStorage.setItem(THEME_KEY, next);
 }
 
 /**

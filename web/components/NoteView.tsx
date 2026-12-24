@@ -75,6 +75,11 @@ export function NoteView({ slots, session, contents }: NoteViewProps) {
         folders={contents.folders}
         onMove={(target) => void attempt(() => moveItem(path, target))}
       />
+      {state === "failed" && (
+        <p role="alert" className="ui-error border-b border-line px-5 py-2">
+          {texts.saveFailed}
+        </p>
+      )}
       <PanelContent>
         <article className="mx-auto flex w-full max-w-text min-w-0 flex-col gap-4 pb-16">
           <FileTitle

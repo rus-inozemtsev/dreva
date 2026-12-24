@@ -36,7 +36,7 @@ export function NoteToolbar({
   const status = {
     saved: texts.saved,
     saving: texts.saving,
-    failed: texts.saveFailed,
+    failed: "",
     conflict: "",
     missing: "",
   }[state];
@@ -51,7 +51,7 @@ export function NoteToolbar({
       <span
         role="status"
         data-tauri-drag-region
-        className={`min-w-0 flex-1 truncate px-2 text-sm ${state === "failed" ? "text-danger" : "text-muted"}`}
+        className="min-w-0 flex-1 truncate px-2 text-sm text-muted"
       >
         <span className={state === "saved" ? "@max-xl:sr-only" : ""}>
           {status}

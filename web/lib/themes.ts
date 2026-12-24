@@ -18,7 +18,7 @@ export const THEME_KEY = "theme";
 /** Media query of the dark color scheme of the system. */
 export const DARK_SCHEME = "(prefers-color-scheme: dark)";
 
-/** Colors of the browser and of the window around the working part. They match the background of the styles. */
+/** Colors of the parts of the browser and of the window around the page. They match the background of the styles. */
 export const THEME_COLORS = { dark: "#0a0a0a", light: "#fff7ed" };
 
 /** Inline script that applies the stored theme before the first paint. */

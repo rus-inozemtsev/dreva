@@ -16,7 +16,7 @@ export function FolderTools() {
     return null;
   }
   return (
-    <div className="flex items-center rounded-control bg-hover/60 pl-2 text-sm">
+    <div className="flex items-center rounded-control bg-hover pl-2 text-sm">
       <span className="mr-auto truncate text-muted">{folder.name}</span>
       <ToolButton
         icon="edit"

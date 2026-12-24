@@ -43,7 +43,7 @@ export function FilterForm({
   return (
     <section
       aria-label={texts.filters}
-      className="space-y-2 rounded-panel border border-line bg-hover/40 p-3 text-sm"
+      className="space-y-2 rounded-panel border border-line bg-hover p-3 text-sm"
     >
       {common && (
         <p className="text-muted">

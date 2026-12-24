@@ -26,7 +26,7 @@ export function FolderPicker({
 }: FolderPickerProps) {
   const texts = useTexts();
   return (
-    <label className="ui-button ui-button-quiet min-w-0 shrink has-focus-visible:ring-3 has-focus-visible:ring-foreground/30">
+    <label className="ui-button ui-button-quiet min-w-0 shrink justify-start has-focus-visible:ring-3 has-focus-visible:ring-foreground/30">
       <Icon name="folder" />
       <select
         ref={ref}
@@ -35,7 +35,7 @@ export function FolderPicker({
         onChange={({ target }) =>
           onMove(joinPath(target.value || null, fileName(path)))
         }
-        className="field-sizing-content max-w-40 appearance-none truncate bg-transparent outline-none pointer-coarse:text-base"
+        className="field-sizing-content max-w-40 min-w-0 appearance-none truncate bg-transparent outline-none pointer-coarse:text-base"
       >
         <option value="">{texts.noFolder}</option>
         {flattenTree(folders).map(({ folder, depth }) => (

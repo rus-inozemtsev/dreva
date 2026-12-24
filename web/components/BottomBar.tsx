@@ -2,6 +2,7 @@
  * @see https://developer.mozilla.org/en-US/docs/Web/CSS/env
  */
 import { ActionButton } from "@/components/ActionButton";
+import { CreateButton } from "@/components/CreateButton";
 import { Icon } from "@/components/Icon";
 import type { AppMessages } from "@/lib/app-messages";
 
@@ -24,13 +25,10 @@ export function BottomBar({ texts }: { texts: AppMessages }) {
         <Icon name="search" />
         {texts.search}
       </ActionButton>
-      <ActionButton
-        action="createNote"
-        className="ui-button ui-button-secondary ml-auto"
-      >
+      <CreateButton className="ml-auto">
         <Icon name="plus" />
         {texts.create}
-      </ActionButton>
+      </CreateButton>
     </div>
   );
 }

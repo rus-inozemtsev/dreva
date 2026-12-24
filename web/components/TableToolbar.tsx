@@ -29,13 +29,13 @@ export function TableToolbar({
   return (
     <PanelBar slots={slots}>
       {base && base.views.length > 1 && (
-        <label className="ui-button ui-button-quiet min-w-24 shrink has-focus-visible:ring-3 has-focus-visible:ring-foreground/30">
+        <label className="ui-button ui-button-quiet min-w-0 shrink justify-start has-focus-visible:ring-3 has-focus-visible:ring-foreground/30">
           <Icon name="table" />
           <select
             aria-label={texts.tableView}
             value={position}
             onChange={({ target }) => selectView(Number(target.value))}
-            className="field-sizing-content max-w-40 appearance-none truncate bg-transparent outline-none pointer-coarse:text-base"
+            className="field-sizing-content max-w-40 min-w-0 appearance-none truncate bg-transparent outline-none pointer-coarse:text-base"
           >
             {base.views.map(({ name }, index) => (
               <option key={`${index} ${name}`} value={index}>

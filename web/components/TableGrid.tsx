@@ -173,7 +173,7 @@ export function TableGrid({
       </thead>
       <tbody>
         {rows.map(({ path, values }, rowIndex) => (
-          <tr key={path} className="hover:bg-hover/60">
+          <tr key={path} className="hover:bg-hover">
             {columns.map((column, index) => (
               <TableCell
                 key={formatColumn(column)}

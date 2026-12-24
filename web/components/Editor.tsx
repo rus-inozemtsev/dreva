@@ -61,7 +61,11 @@ const THEME = EditorView.theme({
     fontFamily: "inherit",
     lineHeight: "var(--leading-relaxed)",
   },
-  ".cm-content": { padding: "0", minHeight: "calc(var(--spacing) * 80)" },
+  ".cm-content": {
+    padding: "0",
+    minHeight: "calc(var(--spacing) * 80)",
+    caretColor: "var(--foreground)",
+  },
   ".cm-line": { padding: "0" },
   ".cm-placeholder": { color: "var(--muted)" },
   ".cm-tooltip.cm-tooltip-autocomplete": {
@@ -75,7 +79,7 @@ const THEME = EditorView.theme({
     padding: "0.25rem 0.75rem",
   },
   ".cm-tooltip-autocomplete ul li[aria-selected]": {
-    backgroundColor: "var(--hover)",
+    backgroundColor: "var(--selected)",
     color: "inherit",
   },
 });

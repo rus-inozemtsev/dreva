@@ -1,11 +1,12 @@
 /**
- * @see https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using
+ * @see https://developer.mozilla.org/en-US/docs/Web/CSS/env
  */
 import { AccountEmail } from "@/components/AccountEmail";
 import { AccountGate } from "@/components/AccountGate";
 import { ActionButton } from "@/components/ActionButton";
 import { InstallButton } from "@/components/InstallButton";
 import { LanguageButtons } from "@/components/LanguageButtons";
+import { Menu } from "@/components/Menu";
 import { MenuKeys } from "@/components/MenuKeys";
 import { SignOutButton } from "@/components/SignOutButton";
 import type { Visitor } from "@/lib/account";
@@ -31,11 +32,10 @@ interface AccountMenuProps {
 /** Menu with the account, the settings, the keys, the documentation, the installation and the languages. */
 export function AccountMenu({ locale, visitor, texts }: AccountMenuProps) {
   return (
-    <div
+    <Menu
       id={ACCOUNT_MENU}
-      popover="auto"
-      aria-label={texts.account}
-      className="ui-menu fixed inset-auto w-60 max-md:top-[calc(env(safe-area-inset-top)+3.25rem)] max-md:right-[calc(env(safe-area-inset-right)+0.5rem)] md:bottom-14 md:left-[calc(env(safe-area-inset-left)+0.5rem)]"
+      label={texts.account}
+      className="w-60 max-md:top-[calc(env(safe-area-inset-top)+3.25rem)] max-md:right-[calc(env(safe-area-inset-right)+0.5rem)] md:bottom-[calc(env(safe-area-inset-bottom)+3.5rem)] md:left-[calc(env(safe-area-inset-left)+0.5rem)]"
     >
       <AccountGate visitor={visitor} audience="user">
         <AccountEmail visitor={visitor} />
@@ -64,7 +64,7 @@ export function AccountMenu({ locale, visitor, texts }: AccountMenuProps) {
         {texts.docs}
       </a>
       <hr className="my-1.5 border-line" />
-      <a href={DOWNLOAD_URL} className="ui-menu-item max-md:hidden">
+      <a href={DOWNLOAD_URL} className="ui-menu-item">
         {texts.download}
       </a>
       <InstallButton label={texts.install} />
@@ -80,6 +80,6 @@ export function AccountMenu({ locale, visitor, texts }: AccountMenuProps) {
       <div className="px-3 py-1">
         <LanguageButtons current={locale} label={texts.languages} />
       </div>
-    </div>
+    </Menu>
   );
 }

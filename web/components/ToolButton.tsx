@@ -35,7 +35,7 @@ export function ToolButton({
       aria-label={hasLabel ? undefined : label}
       aria-expanded={isExpanded}
       onClick={onClick}
-      className={`ui-button ui-button-quiet ${hasLabel ? "" : "ui-button-icon"} aria-expanded:bg-hover aria-expanded:text-foreground ${className}`}
+      className={`ui-button ui-button-quiet ${hasLabel ? "min-w-control pointer-coarse:min-w-touch" : "ui-button-icon"} ${isExpanded ? "ui-selected" : ""} ${className}`}
     >
       <Icon name={icon} />
       {hasLabel && <span className="@max-xl:sr-only">{label}</span>}

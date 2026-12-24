@@ -21,7 +21,7 @@ export function PanelBar({ slots, children }: PanelBarProps) {
   return (
     <header
       data-tauri-drag-region
-      className="@container flex h-bar shrink-0 items-center gap-1 border-b border-line px-3"
+      className={`@container flex h-bar shrink-0 items-center gap-1 px-3 ${slots || children ? "border-b border-line" : ""}`}
     >
       {slots?.start}
       <div
