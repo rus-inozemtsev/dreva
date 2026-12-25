@@ -71,7 +71,7 @@ export function Sidebar({ visitor, texts }: SidebarProps) {
         search={<SearchRow texts={texts} />}
         toolbar={toolbar}
       />
-      <div className="px-4 py-2 text-xs text-muted empty:hidden compact:hidden">
+      <div className="px-4 py-2 text-xs text-muted empty:hidden compact:px-0 compact:text-center">
         <StorageState
           signIn={
             <a
