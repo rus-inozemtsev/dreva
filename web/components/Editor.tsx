@@ -135,7 +135,7 @@ interface EditorProps extends NoteContext {
   onLeaveLine: () => void;
 }
 
-/** Markdown editor that formats the text in place and suggests titles after two opening brackets. */
+/** Markdown editor that formats the text in place and suggests titles after two opening brackets. It takes the focus when the reading ends. */
 export function Editor({
   text,
   revision,
@@ -289,9 +289,16 @@ export function Editor({
   }, [revision]);
 
   useEffect(() => {
-    viewRef.current?.dispatch({
+    const view = viewRef.current;
+    if (!view || view.state.readOnly === isReading) {
+      return;
+    }
+    view.dispatch({
       effects: readingMode.reconfigure(readOnlyExtension(isReading)),
     });
+    if (!isReading) {
+      view.focus();
+    }
   }, [isReading]);
 
   return <div ref={ref} />;
