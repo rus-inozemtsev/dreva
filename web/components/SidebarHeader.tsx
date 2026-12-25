@@ -22,7 +22,7 @@ interface SidebarHeaderProps {
  *
  * - makes the panel narrow or wide
  * - shows the place of the notes and the button that creates a note
- * - shows the button of the search instead of the place in the narrow panel
+ * - keeps only the buttons in the narrow panel
  */
 export function SidebarHeader({ place, end }: SidebarHeaderProps) {
   const texts = useTexts();
@@ -30,7 +30,7 @@ export function SidebarHeader({ place, end }: SidebarHeaderProps) {
   const keys = useShortcutText("toggleSidebar");
   const label = isCompact ? texts.widePanel : texts.compactPanel;
   return (
-    <div className="flex shrink-0 items-center gap-1 compact:flex-wrap compact:gap-0 compact:pointer-coarse:flex-col">
+    <div className="flex shrink-0 items-center gap-1 px-1 compact:gap-0 compact:pointer-coarse:flex-col">
       <button
         type="button"
         id={SIDEBAR_BUTTON}
@@ -49,14 +49,6 @@ export function SidebarHeader({ place, end }: SidebarHeaderProps) {
           icon="plus"
           label={texts.newNote}
           shortcut="newNote"
-        />
-      </span>
-      <span className="hidden compact:flex">
-        <ListButton
-          action="search"
-          icon="search"
-          label={texts.search}
-          shortcut="search"
         />
       </span>
       {end}

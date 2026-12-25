@@ -64,7 +64,7 @@ export function Sidebar({ visitor, texts }: SidebarProps) {
   );
 
   return (
-    <aside className="flex min-h-0 flex-col max-md:flex-1 max-md:content-open:hidden md:w-sidebar md:shrink-0 md:pb-2 compact:w-22">
+    <aside className="flex min-h-0 flex-col max-md:flex-1 max-md:content-open:hidden md:w-sidebar md:shrink-0 md:pb-3 compact:w-22">
       <ListArea
         label={texts.notes}
         header={header}
