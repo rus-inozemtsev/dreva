@@ -46,9 +46,9 @@ export function createNote(
     await finishRemoval();
     const path = await currentNotes().files.create(parent, title, "");
     searchText.set("");
-    isEditing.set(true);
     await refresh();
     await showFile(path);
+    isEditing.set(true);
   });
 }
 
