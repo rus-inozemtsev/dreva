@@ -63,8 +63,10 @@ export function ListArea({ label, header, search, toolbar }: ListAreaProps) {
       className="flex min-h-0 flex-1 flex-col gap-1 px-2"
     >
       {header}
-      {search}
-      {!query && toolbar}
+      <div className="flex flex-col gap-1 compact:hidden">
+        {search}
+        {!query && toolbar}
+      </div>
       <nav
         aria-label={label}
         onDragOver={allowDrop}
@@ -74,7 +76,7 @@ export function ListArea({ label, header, search, toolbar }: ListAreaProps) {
             dropItem(item, null);
           }
         }}
-        className="mt-1 min-h-0 flex-1 overflow-y-auto overscroll-contain pb-6"
+        className="mt-1 min-h-0 flex-1 overflow-y-auto overscroll-contain pb-6 compact:hidden"
       >
         {query ? (
           visible && <SearchResults found={visible} current={current} />

@@ -3,10 +3,11 @@
  */
 import { addActions } from "@/lib/actions";
 import type { AppMessages } from "@/lib/app-messages";
-import { SEARCH_FIELD, SETTINGS, SHORTCUTS_LIST } from "@/lib/element-ids";
+import { SETTINGS, SHORTCUTS_LIST } from "@/lib/element-ids";
 import { fileActions } from "@/lib/file-actions";
 import { currentStorage } from "@/lib/open-storage";
 import { showDialog } from "@/lib/show-dialog";
+import { focusSearch } from "@/lib/sidebar";
 import { openFile, searchText } from "@/lib/state";
 import { downloadFile, exportAll } from "@/lib/transfer";
 import { open, run } from "@/lib/workspace";
@@ -27,11 +28,7 @@ function search(): void {
   if (openFile.get() && window.matchMedia(NARROW_SCREEN).matches) {
     void open(null);
   }
-  setTimeout(() => {
-    const field = document.getElementById(SEARCH_FIELD) as HTMLInputElement;
-    field.focus();
-    field.select();
-  });
+  focusSearch();
 }
 
 /** Closes the open file and the search. */

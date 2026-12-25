@@ -30,14 +30,14 @@ export function AccountRow({
       type="button"
       popoverTarget={ACCOUNT_MENU}
       aria-label={`${label}: ${title}`}
-      title={isCompact ? title : undefined}
-      className={`flex h-touch shrink-0 items-center rounded-control text-left outline-none hover:bg-hover focus-visible:ring-3 focus-visible:ring-foreground/30 ${isCompact ? "w-touch justify-center" : "w-full gap-2.5 px-2"}`}
+      title={title}
+      className={`flex h-touch shrink-0 items-center rounded-control text-left outline-none hover:bg-hover focus-visible:ring-3 focus-visible:ring-foreground/30 ${isCompact ? "w-touch justify-center" : "w-full gap-2.5 px-2 compact:justify-center compact:px-0"}`}
     >
       <Avatar name={name} />
       {!isCompact && (
         <>
-          <span className="min-w-0 truncate">{title}</span>
-          <Icon name="choose" className="ml-auto text-faint" />
+          <span className="min-w-0 truncate compact:hidden">{title}</span>
+          <Icon name="choose" className="ml-auto text-faint compact:hidden" />
         </>
       )}
     </button>

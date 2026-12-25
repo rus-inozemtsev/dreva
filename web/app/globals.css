@@ -7,6 +7,13 @@
 @import "./notes.css";
 
 @custom-variant cookie-notice-closed (&:where([data-cookie-notice="closed"] *));
+@custom-variant compact {
+  @media (width >= 48rem) {
+    &:where([data-sidebar="compact"] *) {
+      @slot;
+    }
+  }
+}
 @custom-variant website (&:where(:root:not(:has([data-bottom-bar])) *));
 
 @theme {

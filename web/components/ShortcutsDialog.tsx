@@ -9,6 +9,7 @@ import { listKeys } from "@/lib/shortcuts";
 /** Keys of each action in the order of the list. */
 const ROWS: Record<keyof AppMessages["shortcuts"], string[]> = {
   search: listKeys("search"),
+  toggleSidebar: listKeys("toggleSidebar"),
   newNote: listKeys("newNote"),
   newFolder: listKeys("newFolder"),
   newTable: listKeys("newTable"),

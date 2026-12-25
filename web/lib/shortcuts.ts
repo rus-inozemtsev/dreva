@@ -30,6 +30,9 @@ const WEB_SHORTCUTS = {
       { code: "Slash", key: "/", modifiers: "none" },
     ],
   },
+  toggleSidebar: {
+    combinations: [{ code: "KeyB", key: "B", modifiers: "command" }],
+  },
   newNote: {
     combinations: [
       { code: "KeyN", key: "N", modifiers: "none" },

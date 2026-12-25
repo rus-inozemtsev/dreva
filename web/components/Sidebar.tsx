@@ -4,9 +4,9 @@ import { EmptyState } from "@/components/EmptyState";
 import { FolderTools } from "@/components/FolderTools";
 import { Icon } from "@/components/Icon";
 import { ListArea } from "@/components/ListArea";
-import { ListButton } from "@/components/ListButton";
 import { PlaceName } from "@/components/PlaceName";
 import { SearchRow } from "@/components/SearchRow";
+import { SidebarHeader } from "@/components/SidebarHeader";
 import { StorageState } from "@/components/StorageState";
 import type { Visitor } from "@/lib/account";
 import type { AppMessages } from "@/lib/app-messages";
@@ -25,33 +25,32 @@ interface SidebarProps {
  *
  * - shows the place of the notes, the search, the folders and the notes
  * - shows the state of the storage and the user at the bottom
+ * - keeps only the buttons in the narrow form
  * - takes the whole width of a narrow screen, with the user at the top
  */
 export function Sidebar({ visitor, texts }: SidebarProps) {
   const header = (
-    <div className="flex shrink-0 items-center gap-1 pt-2">
-      <button
-        type="button"
-        popoverTarget={PLACE_MENU}
-        title={texts.places}
-        className="ui-button ui-button-quiet min-w-0 shrink px-2 text-foreground"
-      >
-        <span className="truncate">
-          <PlaceName browserName={texts.inBrowser} />
-        </span>
-        <Icon name="expand" className="text-faint" />
-      </button>
-      <span className="ml-auto flex shrink-0 max-md:hidden">
-        <ListButton
-          action="createNote"
-          icon="plus"
-          label={texts.newNote}
-          shortcut="newNote"
-        />
-      </span>
-      <span className="ml-auto flex shrink-0 md:hidden">
-        <AccountButton visitor={visitor} isCompact />
-      </span>
+    <div className="pt-2">
+      <SidebarHeader
+        place={
+          <button
+            type="button"
+            popoverTarget={PLACE_MENU}
+            title={texts.places}
+            className="ui-button ui-button-quiet min-w-0 shrink px-2 text-foreground"
+          >
+            <span className="truncate">
+              <PlaceName browserName={texts.inBrowser} />
+            </span>
+            <Icon name="expand" className="text-faint" />
+          </button>
+        }
+        end={
+          <span className="ml-auto flex shrink-0 md:hidden">
+            <AccountButton visitor={visitor} isCompact />
+          </span>
+        }
+      />
     </div>
   );
 
@@ -65,14 +64,14 @@ export function Sidebar({ visitor, texts }: SidebarProps) {
   );
 
   return (
-    <aside className="flex min-h-0 flex-col max-md:flex-1 max-md:content-open:hidden md:w-sidebar md:shrink-0 md:pb-2">
+    <aside className="flex min-h-0 flex-col max-md:flex-1 max-md:content-open:hidden md:w-sidebar md:shrink-0 md:pb-2 compact:w-22">
       <ListArea
         label={texts.notes}
         header={header}
         search={<SearchRow texts={texts} />}
         toolbar={toolbar}
       />
-      <div className="px-4 py-2 text-xs text-muted empty:hidden">
+      <div className="px-4 py-2 text-xs text-muted empty:hidden compact:hidden">
         <StorageState
           signIn={
             <a

@@ -117,7 +117,8 @@ export interface AppMessages {
   onlyHereHint: string;
   folderHint: string;
   unsupportedStorage: string;
-  menu: string;
+  compactPanel: string;
+  widePanel: string;
   about: string;
   download: string;
   install: string;
@@ -280,7 +281,8 @@ export const appMessages: Record<Locale, AppMessages> = {
       "The files are in the folder on this computer. The sync of the folder is off.",
     unsupportedStorage:
       "This browser does not let the site store notes. Leave the private mode or allow the storage of data.",
-    menu: "Menu",
+    compactPanel: "Make the panel narrow",
+    widePanel: "Make the panel wide",
     about: "About Dreva",
     download: "Download for Mac",
     install: "Install",
@@ -330,6 +332,7 @@ export const appMessages: Record<Locale, AppMessages> = {
     done: "Done",
     shortcuts: {
       search: "Search",
+      toggleSidebar: "Wide or narrow panel",
       newNote: "New note",
       newTable: "Create a table",
       newFolder: "New folder",
@@ -500,7 +503,8 @@ export const appMessages: Record<Locale, AppMessages> = {
       "Файлы ляжаць у папцы на гэтым камп’ютары. Сінхранізацыя папкі выключаная.",
     unsupportedStorage:
       "Гэты браўзер не дае сайту захоўваць нататкі. Выйдзіце з прыватнага рэжыму або дазвольце захоўваць даныя.",
-    menu: "Меню",
+    compactPanel: "Звузіць панэль",
+    widePanel: "Пашырыць панэль",
     about: "Пра Dreva",
     download: "Спампаваць для Mac",
     install: "Усталяваць",
@@ -550,6 +554,7 @@ export const appMessages: Record<Locale, AppMessages> = {
     done: "Гатова",
     shortcuts: {
       search: "Пошук",
+      toggleSidebar: "Шырокая або вузкая панэль",
       newNote: "Новая нататка",
       newTable: "Стварыць табліцу",
       newFolder: "Новая папка",
@@ -720,7 +725,8 @@ export const appMessages: Record<Locale, AppMessages> = {
       "Файлы лежат в папке на этом компьютере. Синхронизация папки выключена.",
     unsupportedStorage:
       "Этот браузер не даёт сайту хранить заметки. Выйдите из приватного режима или разрешите хранение данных.",
-    menu: "Меню",
+    compactPanel: "Сузить панель",
+    widePanel: "Расширить панель",
     about: "О Dreva",
     download: "Скачать для Mac",
     install: "Установить",
@@ -770,6 +776,7 @@ export const appMessages: Record<Locale, AppMessages> = {
     done: "Готово",
     shortcuts: {
       search: "Поиск",
+      toggleSidebar: "Широкая или узкая панель",
       newNote: "Новая заметка",
       newTable: "Создать таблицу",
       newFolder: "Новая папка",

@@ -2,6 +2,7 @@ import { runAction } from "@/lib/actions";
 import { focusedTreeItem } from "@/lib/list-keys";
 import { removeItem } from "@/lib/note-actions";
 import { undoRemoval } from "@/lib/removal";
+import { toggleSidebar } from "@/lib/sidebar";
 import { allContents, folderForm, selectedFolder } from "@/lib/state";
 import type { ShortcutActions } from "@/lib/use-shortcuts";
 
@@ -18,6 +19,7 @@ function editFolder(id?: string | null): boolean {
 /** Actions of the keys that work with the list in the browser and in the Mac app. */
 export const COMMON_SHORTCUTS: ShortcutActions = {
   search: () => runAction("search"),
+  toggleSidebar,
   newNote: () => runAction("createNote"),
   newTable: () => runAction("createTable"),
   newFolder: () => runAction("createFolder"),

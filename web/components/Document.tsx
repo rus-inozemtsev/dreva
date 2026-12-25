@@ -6,6 +6,7 @@ import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { CookieNotice } from "@/components/CookieNotice";
 import type { Locale } from "@/lib/locales";
+import { SIDEBAR_SCRIPT } from "@/lib/sidebar-script";
 import { THEME_SCRIPT } from "@/lib/themes";
 import { VISITOR_SCRIPT } from "@/lib/visitor";
 import "@/app/globals.css";
@@ -29,7 +30,7 @@ interface DocumentProps {
 /**
  * HTML document in one language.
  *
- * - runs the scripts that describe the visitor and apply the theme before the first paint
+ * - runs the scripts that describe the visitor and apply the theme and the form of the side panel before the first paint
  * - shows the page and the cookie notice
  */
 export function Document({ locale, isApp = false, children }: DocumentProps) {
@@ -45,7 +46,7 @@ export function Document({ locale, isApp = false, children }: DocumentProps) {
         <script
           dangerouslySetInnerHTML={{
             __html: isApp
-              ? `${VISITOR_SCRIPT};${THEME_SCRIPT}`
+              ? `${VISITOR_SCRIPT};${THEME_SCRIPT};${SIDEBAR_SCRIPT}`
               : VISITOR_SCRIPT,
           }}
         />
