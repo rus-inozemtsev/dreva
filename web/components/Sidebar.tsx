@@ -24,7 +24,7 @@ interface SidebarProps {
  * Side panel of the working part in the browser.
  *
  * - shows the place of the notes, the search, the folders and the notes
- * - shows the state of the storage and the user at the bottom
+ * - shows a warning about the storage and the user at the bottom
  * - keeps only the buttons in the narrow form
  * - takes the whole width of a narrow screen, with the user at the top
  */

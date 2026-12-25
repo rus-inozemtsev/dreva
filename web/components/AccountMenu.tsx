@@ -9,6 +9,7 @@ import { LanguageButtons } from "@/components/LanguageButtons";
 import { Menu } from "@/components/Menu";
 import { MenuKeys } from "@/components/MenuKeys";
 import { SignOutButton } from "@/components/SignOutButton";
+import { SyncItem } from "@/components/SyncItem";
 import type { Visitor } from "@/lib/account";
 import type { AppMessages } from "@/lib/app-messages";
 import { DOCS_URLS } from "@/lib/docs";
@@ -29,7 +30,7 @@ interface AccountMenuProps {
   texts: AppMessages;
 }
 
-/** Menu with the account, the settings, the keys, the documentation, the installation and the languages. */
+/** Menu with the account, the state of the synchronization, the settings, the keys, the documentation, the installation and the languages. */
 export function AccountMenu({ locale, visitor, texts }: AccountMenuProps) {
   return (
     <Menu
@@ -49,6 +50,7 @@ export function AccountMenu({ locale, visitor, texts }: AccountMenuProps) {
         </a>
       </AccountGate>
       <hr className="my-1.5 border-line" />
+      <SyncItem />
       <ActionButton action="openSettings" className="ui-menu-item">
         {texts.settings}
         <MenuKeys>{listKeys("settings")[0]}</MenuKeys>
