@@ -5,11 +5,17 @@
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Picture } from "@/components/Picture";
-import { readTarget, remarkWikiLinks, stripFrontMatter } from "@/lib/markdown";
-import { createLinked } from "@/lib/note-actions";
-import { findByLink, folderOf, resolveAddress } from "@/lib/paths";
+import { highlight } from "@/lib/editor/highlight";
+import { findTextPoint, type TextPoint } from "@/lib/editor/text-point";
+import {
+  measureFrontMatter,
+  readTarget,
+  rehypeOffsets,
+  remarkWikiLinks,
+} from "@/lib/markdown";
+import { followLink, resolveLink } from "@/lib/note-links";
+import { findByLink, resolveAddress } from "@/lib/paths";
 import type { Contents } from "@/lib/types";
-import { open } from "@/lib/workspace";
 
 /** Address with a scheme. */
 const EXTERNAL = /^[a-z][a-z\d+.-]*:/i;
@@ -20,11 +26,13 @@ interface PreviewProps {
   path: string;
   text: string;
   contents: Contents;
+  /** Runs when the user clicks the text outside its links. */
+  onEdit: (point: TextPoint) => void;
 }
 
 /** Rendered Markdown with links between notes and pictures of the storage. A link without a note is dashed. */
-export function Preview({ path, text, contents }: PreviewProps) {
-  const paths = contents.notes.map(({ id }) => id);
+export function Preview({ path, text, contents, onEdit }: PreviewProps) {
+  const start = measureFrontMatter(text);
 
   /** Returns the path of a picture of the storage. */
   const findPicture = (address: string) => {
@@ -35,28 +43,32 @@ export function Preview({ path, text, contents }: PreviewProps) {
   };
 
   return (
-    <div className="markdown select-text">
+    <div
+      className="markdown min-h-80 cursor-text select-text"
+      onClick={(event) => {
+        const point = findTextPoint(event.nativeEvent, text, start);
+        if (point) {
+          onEdit(point);
+        }
+      }}
+    >
       <Markdown
         remarkPlugins={[remarkGfm, remarkWikiLinks]}
+        rehypePlugins={[rehypeOffsets]}
         components={{
           a({ href = "", children }) {
             const target = readTarget("note", href);
-            const address = EXTERNAL.test(href)
-              ? null
-              : resolveAddress(path, href);
-            const note = target
-              ? findByLink(paths, target)
-              : paths.find((item) => item === address);
-            if (target || note) {
+            const link = resolveLink(
+              target ? { target } : { address: href },
+              path,
+              contents,
+            );
+            if (link && link.kind !== "external") {
               return (
                 <button
                   type="button"
-                  onClick={() =>
-                    void (note
-                      ? open(note)
-                      : createLinked(target ?? "", folderOf(path)))
-                  }
-                  className={`inline rounded-sm border-b text-left outline-none hover:border-foreground focus-visible:ring-3 focus-visible:ring-foreground/30 ${note ? "border-foreground/30" : "border-dashed border-foreground/50 text-muted"}`}
+                  onClick={() => followLink(link, path)}
+                  className={`inline rounded-sm border-b text-left outline-none hover:border-foreground focus-visible:ring-3 focus-visible:ring-foreground/30 ${link.kind === "note" ? "border-foreground/30" : "border-dashed border-foreground/50 text-muted"}`}
                 >
                   {children}
                 </button>
@@ -68,6 +80,20 @@ export function Preview({ path, text, contents }: PreviewProps) {
               </a>
             ) : (
               <span>{children}</span>
+            );
+          },
+          code({ className = "", children }) {
+            const [, name] = /language-(\S+)/.exec(className) ?? [];
+            return (
+              <code>
+                {name && typeof children === "string"
+                  ? highlight(children, name).map(({ from, text, style }) => (
+                      <span key={from} className={style}>
+                        {text}
+                      </span>
+                    ))
+                  : children}
+              </code>
             );
           },
           input({ checked }) {
@@ -96,7 +122,7 @@ export function Preview({ path, text, contents }: PreviewProps) {
           },
         }}
       >
-        {stripFrontMatter(text)}
+        {text.slice(start)}
       </Markdown>
     </div>
   );

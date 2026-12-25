@@ -1,7 +1,6 @@
 /**
  * @see https://codemirror.net/docs/guide/
  * @see https://codemirror.net/examples/autocompletion/
- * @see https://codemirror.net/examples/styling/
  * @see https://codemirror.net/docs/ref/#state.EditorState^lineSeparator
  */
 "use client";
@@ -18,71 +17,15 @@ import {
   historyKeymap,
   indentWithTab,
 } from "@codemirror/commands";
-import { markdown, markdownLanguage } from "@codemirror/lang-markdown";
-import { HighlightStyle, syntaxHighlighting } from "@codemirror/language";
 import { EditorState, type Extension } from "@codemirror/state";
 import { EditorView, keymap, placeholder } from "@codemirror/view";
-import { tags } from "@lezer/highlight";
 import { useEffect, useEffectEvent, useRef } from "react";
-
-/** Styles of the Markdown syntax. */
-const HIGHLIGHT = HighlightStyle.define([
-  {
-    tag: tags.heading,
-    fontWeight: "600",
-    fontFamily: "inherit",
-  },
-  { tag: tags.strong, fontWeight: "700" },
-  { tag: tags.emphasis, fontStyle: "italic" },
-  { tag: tags.strikethrough, textDecoration: "line-through" },
-  {
-    tag: tags.monospace,
-    fontFamily: "ui-monospace, monospace",
-    fontSize: "var(--text-sm)",
-  },
-  {
-    tag: [tags.link, tags.url],
-    textDecoration: "underline",
-    textDecorationColor:
-      "color-mix(in oklab, var(--foreground) 30%, transparent)",
-    textUnderlineOffset: "0.25em",
-  },
-  {
-    tag: [tags.processingInstruction, tags.meta],
-    color: "var(--muted)",
-  },
-]);
-
-/** Styles of the editor. */
-const THEME = EditorView.theme({
-  "&": { fontSize: "inherit" },
-  "&.cm-focused": { outline: "none" },
-  ".cm-scroller": {
-    fontFamily: "inherit",
-    lineHeight: "var(--leading-relaxed)",
-  },
-  ".cm-content": {
-    padding: "0",
-    minHeight: "calc(var(--spacing) * 80)",
-    caretColor: "var(--foreground)",
-  },
-  ".cm-line": { padding: "0" },
-  ".cm-placeholder": { color: "var(--muted)" },
-  ".cm-tooltip.cm-tooltip-autocomplete": {
-    border: "1px solid var(--line)",
-    borderRadius: "var(--control-radius)",
-    backgroundColor: "var(--surface)",
-    overflow: "hidden",
-  },
-  ".cm-tooltip.cm-tooltip-autocomplete > ul": { fontFamily: "inherit" },
-  ".cm-tooltip.cm-tooltip-autocomplete > ul > li": {
-    padding: "0.25rem 0.75rem",
-  },
-  ".cm-tooltip-autocomplete ul li[aria-selected]": {
-    backgroundColor: "var(--selected)",
-    color: "inherit",
-  },
-});
+import { livePreview } from "@/lib/editor/live-preview";
+import { type NoteContext, noteContext } from "@/lib/editor/note-context";
+import { noteMarkdown } from "@/lib/editor/note-markdown";
+import { EDITOR_STYLES } from "@/lib/editor/styles";
+import { keepInPlace, type TextPoint } from "@/lib/editor/text-point";
+import type { LinkSource } from "@/lib/note-links";
 
 /**
  * Returns the extensions that keep carriage returns inside a text.
@@ -106,7 +49,7 @@ const lineOf = ({ doc, selection }: EditorState) =>
   doc.lineAt(selection.main.head).number;
 
 /** Properties of the editor. */
-interface EditorProps {
+interface EditorProps extends NoteContext {
   initialText: string;
   label: string;
   hint: string;
@@ -114,18 +57,24 @@ interface EditorProps {
   takesFocus: boolean;
   /** Titles that are suggested in links. */
   titles: string[];
+  /** Returns the place that the user has clicked to start the editing. */
+  onTakePoint: () => TextPoint | null;
   onChange: (text: string) => void;
   /** Runs when the cursor moves to another line and when the editor loses the focus or closes. */
   onLeaveLine: () => void;
 }
 
-/** Markdown editor that suggests titles after two opening brackets. */
+/** Markdown editor that formats the text in place and suggests titles after two opening brackets. */
 export function Editor({
   initialText,
   label,
   hint,
   takesFocus,
   titles,
+  isMissing,
+  openLink: onOpenLink,
+  loadPicture: onLoadPicture,
+  onTakePoint,
   onChange,
   onLeaveLine,
 }: EditorProps) {
@@ -134,6 +83,18 @@ export function Editor({
   const change = useEffectEvent((text: string) => onChange(text));
 
   const leaveLine = useEffectEvent(() => onLeaveLine());
+
+  const takePoint = useEffectEvent(() => onTakePoint());
+
+  const checkMissing = useEffectEvent((source: LinkSource) =>
+    isMissing(source),
+  );
+
+  const openLink = useEffectEvent((source: LinkSource) => onOpenLink(source));
+
+  const loadPicture = useEffectEvent((source: LinkSource) =>
+    onLoadPicture(source),
+  );
 
   const suggest = useEffectEvent(
     (context: CompletionContext): CompletionResult | null => {
@@ -167,8 +128,13 @@ export function Editor({
         extensions: [
           history(),
           keepCarriageReturns(initialText),
-          markdown({ base: markdownLanguage }),
-          syntaxHighlighting(HIGHLIGHT),
+          noteMarkdown,
+          livePreview,
+          noteContext.of({
+            isMissing: (source) => checkMissing(source),
+            openLink: (source) => openLink(source),
+            loadPicture: (source) => loadPicture(source),
+          }),
           autocompletion({
             override: [(context) => suggest(context)],
             icons: false,
@@ -195,11 +161,15 @@ export function Editor({
               leaveLine();
             }
           }),
-          THEME,
+          EDITOR_STYLES,
         ],
       }),
     });
-    if (takesFocus || document.activeElement === document.body) {
+    const point = takePoint();
+    if (point) {
+      keepInPlace(view, point);
+      view.focus();
+    } else if (takesFocus || document.activeElement === document.body) {
       view.focus();
     }
     return view;

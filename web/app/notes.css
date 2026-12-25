@@ -16,7 +16,53 @@
   --color-faint: var(--faint);
 }
 
+:root {
+  --code-keyword: var(--color-violet-700);
+  --code-string: var(--color-emerald-700);
+  --code-value: var(--color-amber-700);
+  --code-name: var(--color-sky-700);
+}
+
+:root[data-theme="app-dark"] {
+  --code-keyword: var(--color-violet-400);
+  --code-string: var(--color-emerald-400);
+  --code-value: var(--color-amber-400);
+  --code-name: var(--color-sky-400);
+}
+
 @layer components {
+  :is(.markdown pre, .cm-code-line) {
+    :is(.tok-comment, .tok-meta) {
+      @apply text-muted;
+    }
+
+    :is(.tok-keyword, .tok-operator2) {
+      color: var(--code-keyword);
+    }
+
+    :is(.tok-string, .tok-string2, .tok-inserted) {
+      color: var(--code-string);
+    }
+
+    :is(.tok-number, .tok-bool, .tok-atom, .tok-literal) {
+      color: var(--code-value);
+    }
+
+    :is(
+      .tok-typeName,
+      .tok-className,
+      .tok-propertyName,
+      .tok-labelName,
+      .tok-namespace
+    ) {
+      color: var(--code-name);
+    }
+
+    :is(.tok-deleted, .tok-invalid) {
+      @apply text-danger;
+    }
+  }
+
   .markdown {
     @apply leading-relaxed wrap-anywhere;
 
@@ -53,8 +99,8 @@
       @apply list-decimal pl-6;
     }
 
-    .contains-task-list {
-      @apply list-none pl-0;
+    .task-list-item {
+      @apply -ml-6 list-none;
     }
 
     blockquote {
@@ -73,7 +119,7 @@
       @apply overflow-x-auto rounded-panel bg-hover p-4;
 
       code {
-        @apply p-0;
+        @apply bg-transparent p-0;
       }
     }
 

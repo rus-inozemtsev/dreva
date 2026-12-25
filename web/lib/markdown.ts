@@ -3,14 +3,16 @@
  * @see https://unifiedjs.com/learn/guide/create-a-remark-plugin/
  * @see https://help.obsidian.md/embeds
  */
+import type { Root as HtmlRoot, RootContent } from "hast";
 import type { Image, Link, Root } from "mdast";
 import { findAndReplace } from "mdast-util-find-and-replace";
 
 /** Link or embedded file, with an optional heading and an optional text. */
-const LINK = /(!?)\[\[([^[\]|#\n]+)(#[^[\]|\n]*)?(?:\|([^[\]\n]*))?\]\]/g;
+export const WIKI_LINK =
+  /(!?)\[\[([^[\]|#\n]+)(#[^[\]|\n]*)?(?:\|([^[\]\n]*))?\]\]/g;
 
 /** Name of a picture. */
-const PICTURE = /\.(png|jpe?g|gif|webp|svg|avif|heic)$/i;
+export const PICTURE = /\.(png|jpe?g|gif|webp|svg|avif|heic)$/i;
 
 /** Properties of a note at the start of its text. */
 const FRONT_MATTER = /^---[ \t]*\r?\n[\s\S]*?\n(?:---|\.\.\.)[ \t]*(?:\r?\n|$)/;
@@ -21,16 +23,17 @@ const PREFIXES = { note: "#note=", picture: "#picture=" };
 /** Kind of a link between files. */
 type LinkKind = keyof typeof PREFIXES;
 
-/** Removes the byte order mark and the properties from a text. */
-export function stripFrontMatter(text: string): string {
-  return text.replace(/^\ufeff/, "").replace(FRONT_MATTER, "");
+/** Returns the length of the byte order mark and the properties at the start of a text. */
+export function measureFrontMatter(text: string): number {
+  const start = text.startsWith("\ufeff") ? 1 : 0;
+  return start + (FRONT_MATTER.exec(text.slice(start))?.[0].length ?? 0);
 }
 
 /** Remark plugin that turns links between files into Markdown links and pictures. */
 export function remarkWikiLinks() {
   return (tree: Root) => {
     findAndReplace(tree, [
-      LINK,
+      WIKI_LINK,
       (
         _match: string,
         mark: string,
@@ -55,6 +58,20 @@ export function remarkWikiLinks() {
       },
     ]);
   };
+}
+
+/** Rehype plugin that gives every element its place in the text. */
+export function rehypeOffsets() {
+  const visit = (node: HtmlRoot | RootContent) => {
+    if (node.type === "element" && node.position) {
+      node.properties.dataFrom = node.position.start.offset;
+      node.properties.dataTo = node.position.end.offset;
+    }
+    if ("children" in node) {
+      node.children.forEach(visit);
+    }
+  };
+  return visit;
 }
 
 /** Returns the target of a link between files, or null for another address. */

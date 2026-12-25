@@ -5,7 +5,14 @@ import type { Theme } from "@/lib/themes";
 
 /** Keys that work inside lists, forms and tables. */
 type ExtraKey =
-  "arrows" | "buttons" | "cells" | "close" | "link" | "moveColumn" | "submit";
+  | "arrows"
+  | "buttons"
+  | "cells"
+  | "close"
+  | "link"
+  | "moveColumn"
+  | "openLink"
+  | "submit";
 
 /** Texts of the working part in one language. */
 export interface AppMessages {
@@ -350,6 +357,7 @@ export const appMessages: Record<Locale, AppMessages> = {
       cells: "Change a cell or open a note in a table",
       arrows: "Move through the list, open and close folders",
       link: "Link to a note with suggestions",
+      openLink: "Open the link at the cursor",
       submit: "Save a form",
       close: "Close, clear the search",
       settings: "Settings",
@@ -572,6 +580,7 @@ export const appMessages: Record<Locale, AppMessages> = {
       cells: "Змяніць ячэйку або адкрыць нататку ў табліцы",
       arrows: "Рухацца па спісе, адкрываць і закрываць папкі",
       link: "Спасылка на нататку з падказкамі",
+      openLink: "Адкрыць спасылку пад курсорам",
       submit: "Захаваць форму",
       close: "Закрыць, ачысціць пошук",
       settings: "Налады",
@@ -794,6 +803,7 @@ export const appMessages: Record<Locale, AppMessages> = {
       cells: "Изменить ячейку или открыть заметку в таблице",
       arrows: "Двигаться по списку, открывать и закрывать папки",
       link: "Ссылка на заметку с подсказками",
+      openLink: "Открыть ссылку под курсором",
       submit: "Сохранить форму",
       close: "Закрыть, очистить поиск",
       settings: "Настройки",

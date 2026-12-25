@@ -25,6 +25,7 @@ const ROWS: Record<keyof AppMessages["shortcuts"], string[]> = {
   removeFolder: listKeys("removeFolder"),
   undo: listKeys("undo"),
   link: ["[["],
+  openLink: ["⌥↩"],
   filters: listKeys("filters"),
   columns: listKeys("columns"),
   moveColumn: ["⌥←", "⌥→"],
