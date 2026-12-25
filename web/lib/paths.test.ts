@@ -5,6 +5,7 @@ import { expect, test } from "bun:test";
 import {
   deriveTitle,
   findByLink,
+  listShortLinks,
   movedPath,
   resolveAddress,
   withTitle,
@@ -17,6 +18,15 @@ test("finds a note by a name and by a path", () => {
   expect(findByLink(paths, "b/Other")).toBe("a/b/Other.md");
   expect(findByLink(paths, "И\u0306од")).toBe("Йод.md");
   expect(findByLink(paths, "ote")).toBeUndefined();
+});
+
+test("returns the shortest links to the notes", () => {
+  const paths = ["b/Note.md", "Note.md", "a/b/Other.md", "c/d/Other.md"];
+  const links = ["b/Note", "Note", "Other"];
+  expect(listShortLinks(paths, "c/d/Other.md")).toEqual(links);
+  for (const [index, link] of links.entries()) {
+    expect(findByLink(paths, link)).toBe(paths[index]);
+  }
 });
 
 test("resolves addresses inside the folder", () => {

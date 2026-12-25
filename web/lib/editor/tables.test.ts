@@ -42,6 +42,30 @@ test("does not add line breaks away from a table", () => {
   expect(type(doc, doc.length, "d")).toBe(`${doc}d`);
 });
 
+/** Applies a change of the user and returns the text. */
+function change(
+  doc: string,
+  from: number,
+  to: number,
+  userEvent: string,
+): string {
+  const { state } = createState(doc, from).update({
+    changes: { from, to },
+    userEvent,
+  });
+  return state.doc.toString();
+}
+
+test("keeps a table apart from the text around it after a deletion", () => {
+  const doc = `x\n\n${TABLE}\n\nend`;
+  const after = 3 + TABLE.length;
+  expect(change(doc, after, after + 1, "delete.backward")).toBe(doc);
+  expect(change(doc, 1, 2, "delete.forward")).toBe(doc);
+  expect(change(doc, 0, 3, "delete.selection")).toBe(`${TABLE}\n\nend`);
+  expect(change(doc, 1, 3, "delete.selection")).toBe(doc);
+  expect(change(doc, 3, after, "delete.selection")).toBe("x\n\n\n\nend");
+});
+
 test("does not change a text when the cursor moves", () => {
   const doc = `---\ntags: a\n---\n\n${TABLE}\n\n- text\n\n  [ ] task`;
   let state = createState(doc, 0);

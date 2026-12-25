@@ -17,3 +17,9 @@ test("does not change the marks that open an emphasis", () => {
   expect(isClosingMark("a", "b", "*")).toBe(false);
   expect(isClosingMark("a (b", ")", ")")).toBe(false);
 });
+
+test("skips the marks of a list and the marks between spaces", () => {
+  expect(isClosingMark("* foo ", "**bar**", "*")).toBe(false);
+  expect(isClosingMark("2 * 3 = **six", "**", "*")).toBe(true);
+  expect(isClosingMark("2 * 3 = **six*", "*", "*")).toBe(true);
+});

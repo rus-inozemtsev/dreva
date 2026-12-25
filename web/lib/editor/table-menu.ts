@@ -11,8 +11,8 @@ const MARGIN = 8;
 /** Action of the menu. */
 interface TableAction {
   run: () => void;
-  /** Moves the focus to a cell after the action. */
-  focus: () => void;
+  /** Moves the focus to a cell after the action. Returns false if there is no such cell. */
+  focus: () => boolean;
 }
 
 /** Moves the focus between the items of a menu. */
@@ -49,6 +49,13 @@ export function openTableMenu(
     return;
   }
   const menu = document.createElement("div");
+  let isOpen = true;
+  const close = () => {
+    if (isOpen) {
+      isOpen = false;
+      menu.remove();
+    }
+  };
   menu.className = "ui-menu fixed z-50";
   menu.role = "menu";
   for (const name of Object.keys(actions) as (keyof TableActions)[]) {
@@ -63,15 +70,17 @@ export function openTableMenu(
     item.textContent = names[name];
     item.addEventListener("click", () => {
       action.run();
-      action.focus();
-      menu.remove();
+      if (!action.focus()) {
+        view.focus();
+      }
+      close();
     });
     menu.append(item);
   }
   menu.addEventListener("keydown", (event) => {
     if (event.key === "Escape" || event.key === "Tab") {
       source.focus();
-      menu.remove();
+      close();
     } else if (!moveFocus(menu, event.key)) {
       return;
     }
@@ -80,7 +89,7 @@ export function openTableMenu(
   });
   menu.addEventListener("focusout", ({ relatedTarget }) => {
     if (!(relatedTarget instanceof Node && menu.contains(relatedTarget))) {
-      menu.remove();
+      close();
     }
   });
   document.body.append(menu);

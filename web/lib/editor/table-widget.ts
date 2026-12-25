@@ -34,6 +34,9 @@ export interface TableRow {
 /** Editable part of a cell. */
 const CELL_TEXT = "cm-atomic-table-cell-source";
 
+/** Event of a change inside a table. */
+export const CELL_EVENT = "input.type.table";
+
 /** Current contents of the shown tables. */
 const shownTables = new WeakMap<HTMLElement, TableWidget>();
 
@@ -244,7 +247,7 @@ function change(
   const selection = findCaret && {
     anchor: from + findCaret(changes.apply(view.state.doc).sliceString(from)),
   };
-  view.dispatch({ changes, selection, userEvent: "input.type" });
+  view.dispatch({ changes, selection, userEvent: CELL_EVENT });
 }
 
 /** Change of one row or between the rows. */
@@ -595,16 +598,11 @@ function listen(view: EditorView, box: HTMLElement): void {
       action(place);
     }
   };
-  let isComposing = false;
-  box.addEventListener("compositionstart", () => {
-    isComposing = true;
-  });
-  box.addEventListener("compositionend", (event) => {
-    isComposing = false;
-    inCell(event, (place) => saveCell(view, box, place));
-  });
+  box.addEventListener("compositionend", (event) =>
+    inCell(event, (place) => saveCell(view, box, place)),
+  );
   box.addEventListener("input", (event) => {
-    if (!isComposing) {
+    if (!(event instanceof InputEvent && event.isComposing)) {
       inCell(event, (place) => saveCell(view, box, place));
     }
   });

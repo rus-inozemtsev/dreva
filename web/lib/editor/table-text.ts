@@ -101,6 +101,7 @@ export function escapeCell(text: string): string {
  * - changes only the place of the cell
  * - keeps the contents apart from the vertical bars
  * - adds the missing cells to a short row
+ * - closes a row whose last cell becomes empty
  */
 export function replaceCell(
   row: string,
@@ -109,16 +110,19 @@ export function replaceCell(
 ): TextChange[] {
   const { cells, isOpened, isClosed, end } = readRow(row);
   const cell = cells[index];
+  const isEmptyRow = isOpened && cells.length === 0;
   if (!cell) {
     const missing = "  |".repeat(index - cells.length);
-    const insert = `${isClosed ? "" : " |"}${missing} ${value} |`;
+    const insert = `${isClosed || isEmptyRow ? "" : " |"}${missing} ${value} |`;
     return [{ from: end, to: end, insert }];
   }
   const { from, to } = cell;
   const isFilling = from === to && value !== "";
   const before = isFilling && row[from - 1] === "|" ? " " : "";
+  const isLast = index === cells.length - 1;
+  const closing = isLast && !isClosed && value === "" ? "|" : "";
   const after =
-    row[to] === "|" && (isFilling || OPEN_ESCAPE.test(value)) ? " " : "";
+    row[to] === "|" && (isFilling || OPEN_ESCAPE.test(value)) ? " " : closing;
   const change = { from, to, insert: `${before}${value}${after}` };
   return isOpened || index > 0
     ? [change]
@@ -156,7 +160,7 @@ export function removeCell(row: string, index: number): TextChange[] {
   }
   const isLast = index === cells.length - 1 && !isClosed;
   const change = isLast
-    ? { from: Math.max(cell.start - 1, 0), to: cell.end, insert: "" }
+    ? { from: cell.start, to: cell.end, insert: "" }
     : { from: cell.start, to: cell.end + 1, insert: "" };
   const [first] = cells;
   return isOpened || !first

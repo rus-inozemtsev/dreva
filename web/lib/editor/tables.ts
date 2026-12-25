@@ -5,11 +5,14 @@
  */
 import { syntaxTree } from "@codemirror/language";
 import {
-  type EditorState,
+  type ChangeSpec,
+  EditorState,
   type Extension,
   Prec,
   type Range,
   StateField,
+  type Text,
+  type Transaction,
   type TransactionSpec,
 } from "@codemirror/state";
 import {
@@ -22,6 +25,7 @@ import type { SyntaxNodeRef } from "@lezer/common";
 import type { Span } from "@/lib/editor/inline";
 import { emptyRow, listCells, readAlignments } from "@/lib/editor/table-text";
 import {
+  CELL_EVENT,
   focusCell,
   focusPlace,
   type TableRow,
@@ -374,14 +378,111 @@ function deleteSelectedTables(view: EditorView): void {
   }
 }
 
+/** Prepares the place of the cursor for a text that the user starts to type. */
+function prepareForText(view: EditorView): void {
+  deleteSelectedTables(view);
+  separateFromTable(view);
+}
+
+/** Returns true if a line is empty or does not exist. */
+function isBlank(text: Text, number: number): boolean {
+  return (
+    number < 1 || number > text.lines || text.line(number).text.trim() === ""
+  );
+}
+
+/**
+ * Finds the line breaks that keep a table apart from the text around it after a change.
+ *
+ * - divides the line that contains both the table and another text
+ * - adds an empty line if the change has removed it
+ */
+function findLostBreaks(
+  { startState, changes, newDoc }: Transaction,
+  { from, to }: Span,
+): ChangeSpec[] {
+  const breaks: ChangeSpec[] = [];
+  const start = changes.mapPos(from, 1);
+  const end = changes.mapPos(to, -1);
+  const first = newDoc.lineAt(start);
+  const last = newDoc.lineAt(end);
+  const { doc } = startState;
+  if (newDoc.sliceString(first.from, start).trim() !== "") {
+    breaks.push({ from: start, insert: "\n\n" });
+  } else if (
+    !isBlank(newDoc, first.number - 1) &&
+    isBlank(doc, doc.lineAt(from).number - 1)
+  ) {
+    breaks.push({ from: first.from, insert: "\n" });
+  }
+  if (newDoc.sliceString(end, last.to).trim() !== "") {
+    breaks.push({ from: end, insert: "\n\n" });
+  } else if (
+    !isBlank(newDoc, last.number + 1) &&
+    isBlank(doc, doc.lineAt(to).number + 1)
+  ) {
+    breaks.push({ from: last.to, insert: "\n" });
+  }
+  return breaks;
+}
+
+/** Returns true if a change replaces a text inside a table. */
+function changesInside({ changes }: Transaction, { from, to }: Span): boolean {
+  let isInside = false;
+  changes.iterChangedRanges((start, end) => {
+    isInside ||= start < to && end > from;
+  });
+  return isInside;
+}
+
+/**
+ * Keeps the tables apart from the text around them after a deletion, an insertion or a move of a line.
+ *
+ * - finds the tables next to the change
+ * - cancels a move of a line into a table
+ * - returns the removed line breaks to the text
+ */
+const keepApart = EditorState.transactionFilter.of((transaction) => {
+  const isOutside =
+    ["delete", "input", "move"].some((name) => transaction.isUserEvent(name)) &&
+    !transaction.isUserEvent(CELL_EVENT) &&
+    !transaction.isUserEvent(TABLE_EVENT);
+  if (!transaction.docChanged || !isOutside) {
+    return transaction;
+  }
+  const near = new Map<number, PlacedTable>();
+  transaction.changes.iterChangedRanges((start, end) => {
+    const { doc } = transaction.startState;
+    const from = doc.lineAt(start).from - 1;
+    const to = Math.min(doc.lineAt(end).to + 1, doc.length);
+    for (const table of tablesAt(transaction.startState, from, to)) {
+      near.set(table.from, table);
+    }
+  });
+  const breaks: ChangeSpec[] = [];
+  for (const table of near.values()) {
+    if (!changesInside(transaction, table)) {
+      breaks.push(...findLostBreaks(transaction, table));
+    } else if (transaction.isUserEvent("move.line")) {
+      return [];
+    }
+  }
+  return breaks.length > 0
+    ? [transaction, { changes: breaks, sequential: true }]
+    : transaction;
+});
+
 /** Keeps the text that the user adds next to a table outside of it. */
 const separation = Prec.highest(
   EditorView.domEventHandlers({
     keydown(event, view) {
       if (isTyping(event)) {
-        deleteSelectedTables(view);
-        separateFromTable(view);
+        prepareForText(view);
       }
+      return false;
+    },
+    compositionstart(_event, view) {
+      prepareForText(view);
       return false;
     },
     beforeinput(event, view) {
@@ -421,6 +522,7 @@ const cursorInside = EditorView.updateListener.of(({ view, state }) => {
 /** Extension that shows the tables and lets the user change their cells in place. */
 export const tables: Extension = [
   tableField,
+  keepApart,
   separation,
   cursorInside,
   Prec.high(

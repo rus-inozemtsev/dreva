@@ -73,3 +73,9 @@ test("adds and removes columns", () => {
   expect(add("| a |", 3)).toBe("| a |");
   expect(listCells(emptyRow(3))).toEqual(["", "", ""]);
 });
+
+test("closes a row whose last cell becomes empty", () => {
+  expect(apply("| a | b", replaceCell("| a | b", 1, ""))).toBe("| a | |");
+  expect(apply("|", replaceCell("|", 0, "new"))).toBe("| new |");
+  expect(apply("|a|b", removeCell("|a|b", 1))).toBe("|a|");
+});

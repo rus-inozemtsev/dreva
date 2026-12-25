@@ -8,6 +8,9 @@ import { EditorView } from "@codemirror/view";
 /** Characters that mark an emphasis. */
 const MARKS = new Set(["*", "_"]);
 
+/** Sequence of marks. A sequence between spaces marks a list or stands for itself. */
+const MARK_RUN = /(?<!\S)(?:\*+|_+)(?=\S)|(?<=\S)(?:\*+|_+)/g;
+
 /** Returns the length of the sequence of a character at the end of a text. */
 function measureRun(text: string, mark: string): number {
   let length = 0;
@@ -32,11 +35,10 @@ export function isClosingMark(
     return false;
   }
   const typed = measureRun(before, mark);
-  const runs = before
-    .slice(0, before.length - typed)
-    .split(/(\*+|_+)/)
-    .filter((part) => part.startsWith(mark));
-  const opening = runs.length % 2 === 1 ? (runs.at(-1)?.length ?? 0) : 0;
+  const runs = [
+    ...before.slice(0, before.length - typed).matchAll(MARK_RUN),
+  ].filter(([run]) => run.startsWith(mark));
+  const opening = runs.length % 2 === 1 ? (runs.at(-1)?.[0].length ?? 0) : 0;
   return typed < opening;
 }
 

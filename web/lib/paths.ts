@@ -116,6 +116,31 @@ export function findByLink(paths: string[], link: string): string | undefined {
 }
 
 /**
+ * Returns the shortest text of a link to each note except the current one.
+ *
+ * - finds the note to which each title leads
+ * - returns the title of that note and the paths of the other notes with the same title
+ */
+export function listShortLinks(paths: string[], current: string): string[] {
+  const depth = (path: string) => path.split("/").length;
+  const nearest = new Map<string, string>();
+  for (const path of paths) {
+    const title = normalize(titleOf(path));
+    const known = nearest.get(title);
+    if (known === undefined || depth(path) < depth(known)) {
+      nearest.set(title, path);
+    }
+  }
+  return paths
+    .filter((path) => path !== current)
+    .map((path) =>
+      nearest.get(normalize(titleOf(path))) === path
+        ? titleOf(path)
+        : path.replace(/\.md$/i, ""),
+    );
+}
+
+/**
  * Takes the title of a new note from its text.
  *
  * - takes the first line with text, without the marks of a heading and the reserved characters

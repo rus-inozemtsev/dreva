@@ -11,7 +11,7 @@ import {
 } from "@/lib/note-links";
 import { nameNote } from "@/lib/note-naming";
 import type { NoteSession, NoteSnapshot } from "@/lib/note-session";
-import { findByLink, titleOf } from "@/lib/paths";
+import { listShortLinks, titleOf } from "@/lib/paths";
 import { isEditing } from "@/lib/state";
 import { useStore } from "@/lib/store";
 import { useTexts } from "@/lib/texts";
@@ -26,18 +26,6 @@ interface NoteTextProps {
   contents: Contents;
 }
 
-/** Returns the shortest text of a link to each note. */
-function listTargets(contents: Contents, current: string): string[] {
-  const paths = contents.notes.map(({ id }) => id);
-  return paths
-    .filter((path) => path !== current)
-    .map((path) =>
-      findByLink(paths, titleOf(path)) === path
-        ? titleOf(path)
-        : path.replace(/\.md$/i, ""),
-    );
-}
-
 /** Text of the open note. */
 export function NoteText({ session, snapshot, contents }: NoteTextProps) {
   const texts = useTexts();
@@ -46,13 +34,18 @@ export function NoteText({ session, snapshot, contents }: NoteTextProps) {
   return (
     <Suspense>
       <Editor
-        key={revision}
-        initialText={draft}
+        text={draft}
+        revision={revision}
         label={titleOf(path)}
         hint={texts.placeholder}
         isReading={!isWriting}
         takesFocus={isWriting && revision === 0 && draft === ""}
-        titles={listTargets(contents, path)}
+        listTitles={() =>
+          listShortLinks(
+            contents.notes.map(({ id }) => id),
+            path,
+          )
+        }
         tableActions={texts.tableActions}
         isMissing={(source) =>
           resolveLink(source, path, contents)?.kind === "missing"

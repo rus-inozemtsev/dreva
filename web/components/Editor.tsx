@@ -30,7 +30,12 @@ import {
 } from "@codemirror/commands";
 import { markdownKeymap, markdownLanguage } from "@codemirror/lang-markdown";
 import { indentOnInput } from "@codemirror/language";
-import { Compartment, EditorState, type Extension } from "@codemirror/state";
+import {
+  Compartment,
+  EditorState,
+  type Extension,
+  Transaction,
+} from "@codemirror/state";
 import {
   drawSelection,
   dropCursor,
@@ -41,6 +46,7 @@ import {
 import { useEffect, useEffectEvent, useRef } from "react";
 import { closeEmphasis } from "@/lib/editor/emphasis";
 import { openLinkKey } from "@/lib/editor/links";
+import { listEnter } from "@/lib/editor/list-enter";
 import { type NoteContext, noteContext } from "@/lib/editor/note-context";
 import { noteLanguage } from "@/lib/editor/note-markdown";
 import { pictures } from "@/lib/editor/pictures";
@@ -50,21 +56,53 @@ import { EDITOR_THEME } from "@/lib/editor/theme";
 import { wikiLinks } from "@/lib/editor/wiki-links";
 import type { LinkSource } from "@/lib/note-links";
 
+/** Extension that divides a text into lines only at line feeds and removes carriage returns from pasted text. */
+const KEEP_CARRIAGE_RETURNS: Extension = [
+  EditorState.lineSeparator.of("\n"),
+  EditorView.clipboardInputFilter.of((pasted) =>
+    pasted.replace(/\r\n?/g, "\n"),
+  ),
+];
+
+/** Extension that forbids all changes of the user while the note is open for reading. */
+const KEEP_WHILE_READING = EditorState.changeFilter.of(
+  ({ startState }) => !startState.readOnly,
+);
+
+/** Byte order mark at the start of a text. */
+const BYTE_ORDER_MARK = /^\ufeff?/;
+
 /**
- * Returns the extensions that keep carriage returns inside a text.
+ * Replaces the text of the editor with a text from the file.
  *
- * - divides the text into lines only at line feeds
- * - removes carriage returns from pasted text
+ * - changes only the part that differs, so that the cursor and the focus stay
+ * - does not add the change to the history
  */
-function keepCarriageReturns(text: string): Extension {
-  return text.includes("\r")
-    ? [
-        EditorState.lineSeparator.of("\n"),
-        EditorView.clipboardInputFilter.of((pasted) =>
-          pasted.replace(/\r\n?/g, "\n"),
-        ),
-      ]
-    : [];
+function takeText(view: EditorView, text: string): void {
+  const current = view.state.doc.toString();
+  const shorter = Math.min(current.length, text.length);
+  let from = 0;
+  while (from < shorter && current[from] === text[from]) {
+    from += 1;
+  }
+  let same = 0;
+  while (
+    same < shorter - from &&
+    current.at(-1 - same) === text.at(-1 - same)
+  ) {
+    same += 1;
+  }
+  if (current !== text) {
+    view.dispatch({
+      changes: {
+        from,
+        to: current.length - same,
+        insert: view.state.toText(text.slice(from, text.length - same)),
+      },
+      annotations: Transaction.addToHistory.of(false),
+      filter: false,
+    });
+  }
 }
 
 /** Place of the reading mode in the settings of the editor. */
@@ -81,7 +119,9 @@ const lineOf = ({ doc, selection }: EditorState) =>
 
 /** Properties of the editor. */
 interface EditorProps extends NoteContext {
-  initialText: string;
+  text: string;
+  /** Number of the text from the file. The editor takes the text again when it changes. */
+  revision: number;
   label: string;
   hint: string;
   /** True if the note is open only for reading. */
@@ -89,7 +129,7 @@ interface EditorProps extends NoteContext {
   /** True if the editor takes the focus when it opens. */
   takesFocus: boolean;
   /** Titles that are suggested in links. */
-  titles: string[];
+  listTitles: () => string[];
   onChange: (text: string) => void;
   /** Runs when the cursor moves to another line and when the editor loses the focus or closes. */
   onLeaveLine: () => void;
@@ -97,12 +137,13 @@ interface EditorProps extends NoteContext {
 
 /** Markdown editor that formats the text in place and suggests titles after two opening brackets. */
 export function Editor({
-  initialText,
+  text,
+  revision,
   label,
   hint,
   isReading,
   takesFocus,
-  titles,
+  listTitles,
   isMissing,
   openLink: onOpenLink,
   loadPicture: onLoadPicture,
@@ -112,8 +153,9 @@ export function Editor({
 }: EditorProps) {
   const ref = useRef<HTMLDivElement>(null);
   const viewRef = useRef<EditorView>(null);
+  const [mark = ""] = BYTE_ORDER_MARK.exec(text) ?? [];
 
-  const change = useEffectEvent((text: string) => onChange(text));
+  const change = useEffectEvent((next: string) => onChange(next));
 
   const leaveLine = useEffectEvent(() => onLeaveLine());
 
@@ -136,7 +178,7 @@ export function Editor({
       return {
         from: match.from + 2,
         validFor: /^[^[\]|#\n]*$/,
-        options: titles.map((title) => ({
+        options: listTitles().map((title) => ({
           label: title,
           apply(view, _completion, from, to) {
             const isClosed = view.state.sliceDoc(to, to + 2) === "]]";
@@ -155,20 +197,22 @@ export function Editor({
     const view = new EditorView({
       parent,
       state: EditorState.create({
-        doc: initialText,
+        doc: text.slice(mark.length),
         extensions: [
           history(),
-          keepCarriageReturns(initialText),
+          KEEP_CARRIAGE_RETURNS,
+          KEEP_WHILE_READING,
           drawSelection(),
           dropCursor(),
           indentOnInput(),
           closeBrackets(),
           BRACKETS,
+          listEnter,
           startAsteriskList,
           closeEmphasis,
           extendEmphasisPair,
           autoCloseCodeFence,
-          noteLanguage(initialText),
+          noteLanguage(text),
           noteContext.of({
             isMissing: (source) => checkMissing(source),
             openLink: (source) => openLink(source),
@@ -204,7 +248,7 @@ export function Editor({
           }),
           EditorView.updateListener.of((update) => {
             if (update.docChanged) {
-              change(update.state.doc.toString());
+              change(`${mark}${update.state.doc.toString()}`);
             }
             const hasLeftLine =
               lineOf(update.state) !== lineOf(update.startState);
@@ -233,6 +277,16 @@ export function Editor({
       view.destroy();
     };
   }, []);
+
+  const takeFile = useEffectEvent((view: EditorView) =>
+    takeText(view, text.slice(mark.length)),
+  );
+
+  useEffect(() => {
+    if (viewRef.current) {
+      takeFile(viewRef.current);
+    }
+  }, [revision]);
 
   useEffect(() => {
     viewRef.current?.dispatch({
