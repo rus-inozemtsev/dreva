@@ -77,7 +77,7 @@ export function Sidebar({ visitor, texts }: SidebarProps) {
           signIn={
             <a
               href={SIGN_IN_PATH}
-              className={`relative text-xs! whitespace-nowrap after:absolute after:-inset-3 ${LINK_BUTTON}`}
+              className={`text-xs! whitespace-nowrap ${LINK_BUTTON}`}
             >
               {texts.signIn}
             </a>

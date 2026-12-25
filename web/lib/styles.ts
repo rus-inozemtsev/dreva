@@ -7,8 +7,7 @@ export const TOUCH_AREA =
   "relative before:absolute before:-inset-x-3.5 before:-inset-y-3 not-pointer-coarse:before:hidden";
 
 /** Styles of an underlined button inside a text. */
-export const LINK_BUTTON =
-  "rounded-sm border-b border-foreground/25 text-sm outline-none hover:border-foreground focus-visible:ring-3 focus-visible:ring-foreground/30 pointer-coarse:min-h-touch";
+export const LINK_BUTTON = `rounded-sm border-b border-foreground/25 text-sm outline-none hover:border-foreground focus-visible:ring-3 focus-visible:ring-foreground/30 ${TOUCH_AREA}`;
 
 /** Styles of the name of a key next to an action. It is hidden on touch screens and on narrow pages of the browser. */
 export const HINT = "ui-key max-md:in-browser:hidden pointer-coarse:hidden";

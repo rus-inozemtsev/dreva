@@ -45,7 +45,7 @@ export function Backlinks({ path, contents }: BacklinksProps) {
   return (
     <section className="mt-6 border-t border-line pt-4 text-sm">
       <h2 className="text-sm text-muted">{texts.backlinks}</h2>
-      <ul className="mt-2 space-y-1">
+      <ul className="mt-2 space-y-1 pointer-coarse:mt-4 pointer-coarse:space-y-6">
         {visible.map((source) => (
           <li key={source}>
             <button
