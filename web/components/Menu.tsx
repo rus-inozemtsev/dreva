@@ -28,9 +28,9 @@ export function Menu({ id, label, className, children }: MenuProps) {
 
   /** Returns the visible items. */
   const listItems = () =>
-    [...(ref.current?.querySelectorAll<HTMLElement>("a, button") ?? [])].filter(
-      (item) => item.offsetParent !== null,
-    );
+    [
+      ...(ref.current?.querySelectorAll<HTMLElement>("a, button, input") ?? []),
+    ].filter((item) => item.offsetParent !== null);
 
   const moveFocus = (event: KeyboardEvent) => {
     const items = listItems();

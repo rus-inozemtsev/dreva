@@ -83,15 +83,14 @@ export class NoteSession {
     return this.#wasEdited;
   }
 
-  /** Replaces the text and saves it after a pause. */
+  /** Replaces the text and saves it after a pause. The state of a problem stays until the problem is over. */
   edit(draft: string): void {
     if (draft === this.#snapshot.draft) {
       return;
     }
     this.#wasEdited = true;
     const { state } = this.#snapshot;
-    const isBlocked = state === "conflict" || state === "missing";
-    this.update({ draft, state: isBlocked ? state : "saving" });
+    this.update({ draft, state: state === "saved" ? "saving" : state });
     this.#schedule(SAVE_DELAY);
   }
 
