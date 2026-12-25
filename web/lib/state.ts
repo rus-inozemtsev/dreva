@@ -57,8 +57,8 @@ export const folderForm = createStore<{ folder?: Folder } | null>(null);
 /** Text of the search field. */
 export const searchText = createStore("");
 
-/** True if notes open in the editor, false if they open for reading. */
-export const isEditing = createStore(false);
+/** True if the text of the notes can be changed, false if they are open for reading. */
+export const isEditing = createStore(true);
 
 /** Message over the notes. */
 export const notice = createStore<Notice | null>(null);

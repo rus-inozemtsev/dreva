@@ -45,7 +45,7 @@ export function NoteView({ slots, session, contents }: NoteViewProps) {
     }
   };
 
-  /** Moves the focus to the editor or to the rendered text. */
+  /** Moves the focus to the text. */
   const focusContent = () => {
     const content = contentRef.current;
     (content?.querySelector<HTMLElement>(".cm-content") ?? content)?.focus();
@@ -55,6 +55,11 @@ export function NoteView({ slots, session, contents }: NoteViewProps) {
 
   useShortcuts({
     toggleEditing: () => {
+      const isInText = contentRef.current?.contains(document.activeElement);
+      if (isEditing.get() && !isInText) {
+        focusContent();
+        return;
+      }
       isEditing.set(!isEditing.get());
       contentRef.current?.focus();
     },

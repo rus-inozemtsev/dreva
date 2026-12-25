@@ -15,7 +15,7 @@ export function BottomBar({ texts }: { texts: AppMessages }) {
   return (
     <div
       data-bottom-bar
-      className="flex h-(--bottom-bar) shrink-0 items-center gap-1 border-t border-line pr-4 pb-[env(safe-area-inset-bottom)] pl-2 md:hidden pointer-coarse:group-has-[input:focus,.cm-content:focus]:hidden"
+      className="flex h-(--bottom-bar) shrink-0 items-center gap-1 border-t border-line pr-4 pb-[env(safe-area-inset-bottom)] pl-2 md:hidden pointer-coarse:group-has-[input:focus,[contenteditable]:focus]:hidden"
     >
       <ActionButton action="showList" className={ITEM}>
         <Icon name="note" />

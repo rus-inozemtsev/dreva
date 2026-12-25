@@ -1,10 +1,8 @@
 /**
  * @see https://react.dev/reference/react/lazy
- * @see https://react.dev/reference/react/useRef
  */
-import { Suspense, lazy, useRef } from "react";
-import type { TextPoint } from "@/lib/editor/text-point";
-import { loadEditor, loadPreview } from "@/lib/lazy-parts";
+import { Suspense, lazy } from "react";
+import { loadEditor } from "@/lib/lazy-parts";
 import {
   followLink,
   loadPicture,
@@ -20,8 +18,6 @@ import { useTexts } from "@/lib/texts";
 import type { Contents } from "@/lib/types";
 
 const Editor = lazy(loadEditor);
-
-const Preview = lazy(loadPreview);
 
 /** Properties of the text. */
 interface NoteTextProps {
@@ -42,26 +38,11 @@ function listTargets(contents: Contents, current: string): string[] {
     );
 }
 
-/** Text of the open note in the editor or for reading. A click on the text for reading opens the editor at the same place. */
+/** Text of the open note. */
 export function NoteText({ session, snapshot, contents }: NoteTextProps) {
   const texts = useTexts();
+  const isWriting = useStore(isEditing);
   const { path, draft, revision } = snapshot;
-  const pointRef = useRef<TextPoint | null>(null);
-  if (!useStore(isEditing)) {
-    return (
-      <Suspense>
-        <Preview
-          path={path}
-          text={draft}
-          contents={contents}
-          onEdit={(point) => {
-            pointRef.current = point;
-            isEditing.set(true);
-          }}
-        />
-      </Suspense>
-    );
-  }
   return (
     <Suspense>
       <Editor
@@ -69,8 +50,10 @@ export function NoteText({ session, snapshot, contents }: NoteTextProps) {
         initialText={draft}
         label={titleOf(path)}
         hint={texts.placeholder}
-        takesFocus={revision === 0}
+        isReading={!isWriting}
+        takesFocus={isWriting && revision === 0 && draft === ""}
         titles={listTargets(contents, path)}
+        tableActions={texts.tableActions}
         isMissing={(source) =>
           resolveLink(source, path, contents)?.kind === "missing"
         }
@@ -83,11 +66,6 @@ export function NoteText({ session, snapshot, contents }: NoteTextProps) {
           }
         }}
         loadPicture={(source) => loadPicture(source, path, contents)}
-        onTakePoint={() => {
-          const point = pointRef.current;
-          pointRef.current = null;
-          return point;
-        }}
         onChange={(text) => session.edit(text)}
         onLeaveLine={() => nameNote(session)}
       />

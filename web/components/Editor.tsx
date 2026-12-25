@@ -1,12 +1,23 @@
 /**
  * @see https://codemirror.net/docs/guide/
+ * @see https://github.com/kenforthewin/atomic-editor#low-level-composition
+ * @see https://codemirror.net/examples/config/#dynamic-configuration
  * @see https://codemirror.net/examples/autocompletion/
  * @see https://codemirror.net/docs/ref/#state.EditorState^lineSeparator
  */
 "use client";
 
 import {
+  autoCloseCodeFence,
+  extendEmphasisPair,
+  inlinePreview,
+  readOnlyExtension,
+  startAsteriskList,
+} from "@atomic-editor/editor";
+import {
   autocompletion,
+  closeBrackets,
+  closeBracketsKeymap,
   type CompletionContext,
   type CompletionResult,
   completionKeymap,
@@ -17,14 +28,26 @@ import {
   historyKeymap,
   indentWithTab,
 } from "@codemirror/commands";
-import { EditorState, type Extension } from "@codemirror/state";
-import { EditorView, keymap, placeholder } from "@codemirror/view";
+import { markdownKeymap, markdownLanguage } from "@codemirror/lang-markdown";
+import { indentOnInput } from "@codemirror/language";
+import { Compartment, EditorState, type Extension } from "@codemirror/state";
+import {
+  drawSelection,
+  dropCursor,
+  EditorView,
+  keymap,
+  placeholder,
+} from "@codemirror/view";
 import { useEffect, useEffectEvent, useRef } from "react";
-import { livePreview } from "@/lib/editor/live-preview";
+import { closeEmphasis } from "@/lib/editor/emphasis";
+import { openLinkKey } from "@/lib/editor/links";
 import { type NoteContext, noteContext } from "@/lib/editor/note-context";
-import { noteMarkdown } from "@/lib/editor/note-markdown";
-import { EDITOR_STYLES } from "@/lib/editor/styles";
-import { keepInPlace, type TextPoint } from "@/lib/editor/text-point";
+import { noteLanguage } from "@/lib/editor/note-markdown";
+import { pictures } from "@/lib/editor/pictures";
+import { properties } from "@/lib/editor/properties";
+import { tables } from "@/lib/editor/tables";
+import { EDITOR_THEME } from "@/lib/editor/theme";
+import { wikiLinks } from "@/lib/editor/wiki-links";
 import type { LinkSource } from "@/lib/note-links";
 
 /**
@@ -44,6 +67,14 @@ function keepCarriageReturns(text: string): Extension {
     : [];
 }
 
+/** Place of the reading mode in the settings of the editor. */
+const readingMode = new Compartment();
+
+/** Pairs of characters that the editor closes. */
+const BRACKETS = markdownLanguage.data.of({
+  closeBrackets: { brackets: ["(", "[", "{", "'", '"', "*", "_", "`"] },
+});
+
 /** Returns the number of the line with the cursor. */
 const lineOf = ({ doc, selection }: EditorState) =>
   doc.lineAt(selection.main.head).number;
@@ -53,12 +84,12 @@ interface EditorProps extends NoteContext {
   initialText: string;
   label: string;
   hint: string;
-  /** If false, takes the focus only when no other element has it. */
+  /** True if the note is open only for reading. */
+  isReading: boolean;
+  /** True if the editor takes the focus when it opens. */
   takesFocus: boolean;
   /** Titles that are suggested in links. */
   titles: string[];
-  /** Returns the place that the user has clicked to start the editing. */
-  onTakePoint: () => TextPoint | null;
   onChange: (text: string) => void;
   /** Runs when the cursor moves to another line and when the editor loses the focus or closes. */
   onLeaveLine: () => void;
@@ -69,22 +100,22 @@ export function Editor({
   initialText,
   label,
   hint,
+  isReading,
   takesFocus,
   titles,
   isMissing,
   openLink: onOpenLink,
   loadPicture: onLoadPicture,
-  onTakePoint,
+  tableActions,
   onChange,
   onLeaveLine,
 }: EditorProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const viewRef = useRef<EditorView>(null);
 
   const change = useEffectEvent((text: string) => onChange(text));
 
   const leaveLine = useEffectEvent(() => onLeaveLine());
-
-  const takePoint = useEffectEvent(() => onTakePoint());
 
   const checkMissing = useEffectEvent((source: LinkSource) =>
     isMissing(source),
@@ -128,22 +159,42 @@ export function Editor({
         extensions: [
           history(),
           keepCarriageReturns(initialText),
-          noteMarkdown,
-          livePreview,
+          drawSelection(),
+          dropCursor(),
+          indentOnInput(),
+          closeBrackets(),
+          BRACKETS,
+          startAsteriskList,
+          closeEmphasis,
+          extendEmphasisPair,
+          autoCloseCodeFence,
+          noteLanguage(initialText),
           noteContext.of({
             isMissing: (source) => checkMissing(source),
             openLink: (source) => openLink(source),
             loadPicture: (source) => loadPicture(source),
+            tableActions,
           }),
+          inlinePreview({
+            onLinkClick: (address) => openLink({ address }),
+          }),
+          wikiLinks,
+          pictures,
+          tables,
+          properties,
+          readingMode.of(readOnlyExtension(isReading)),
           autocompletion({
             override: [(context) => suggest(context)],
             icons: false,
           }),
           keymap.of([
+            openLinkKey,
             ...completionKeymap,
-            ...defaultKeymap,
+            ...closeBracketsKeymap,
             ...historyKeymap,
+            ...markdownKeymap,
             indentWithTab,
+            ...defaultKeymap,
           ]),
           placeholder(hint),
           EditorView.lineWrapping,
@@ -161,15 +212,11 @@ export function Editor({
               leaveLine();
             }
           }),
-          EDITOR_STYLES,
+          EDITOR_THEME,
         ],
       }),
     });
-    const point = takePoint();
-    if (point) {
-      keepInPlace(view, point);
-      view.focus();
-    } else if (takesFocus || document.activeElement === document.body) {
+    if (takesFocus) {
       view.focus();
     }
     return view;
@@ -180,11 +227,18 @@ export function Editor({
       return;
     }
     const view = create(ref.current);
+    viewRef.current = view;
     return () => {
       leaveLine();
       view.destroy();
     };
   }, []);
+
+  useEffect(() => {
+    viewRef.current?.dispatch({
+      effects: readingMode.reconfigure(readOnlyExtension(isReading)),
+    });
+  }, [isReading]);
 
   return <div ref={ref} />;
 }

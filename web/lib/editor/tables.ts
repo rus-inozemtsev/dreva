@@ -1,246 +1,437 @@
 /**
  * @see https://codemirror.net/examples/decoration/#block-widgets
- * @see https://github.github.com/gfm/#tables-extension-
+ * @see https://codemirror.net/docs/ref/#view.EditorView^domEventHandlers
+ * @see https://codemirror.net/docs/ref/#view.EditorView.moveVertically
  */
 import { syntaxTree } from "@codemirror/language";
 import {
   type EditorState,
+  type Extension,
+  Prec,
   type Range,
   StateField,
-  type Transaction,
+  type TransactionSpec,
 } from "@codemirror/state";
 import {
   Decoration,
   type DecorationSet,
   EditorView,
-  WidgetType,
+  keymap,
 } from "@codemirror/view";
-import type { SyntaxNode } from "@lezer/common";
-import { listMarks, readLink } from "@/lib/editor/inline";
-import { linkAttributes } from "@/lib/editor/links";
-import { isTouched, reveal } from "@/lib/editor/reveal";
+import type { SyntaxNodeRef } from "@lezer/common";
+import type { Span } from "@/lib/editor/inline";
+import { emptyRow, listCells, readAlignments } from "@/lib/editor/table-text";
+import {
+  focusCell,
+  focusPlace,
+  type TableRow,
+  TableWidget,
+} from "@/lib/editor/table-widget";
 
-/** Tags of the formatted text. */
-const TAGS: Record<string, string> = {
-  Emphasis: "em",
-  StrongEmphasis: "strong",
-  Strikethrough: "del",
-  InlineCode: "code",
-};
+/** Nodes that can contain a table. */
+const CONTAINERS = new Set([
+  "Document",
+  "Body",
+  "Blockquote",
+  "BulletList",
+  "OrderedList",
+  "ListItem",
+]);
 
-/** Returns the alignment of each column. */
-function readAlignments(row: string): string[] {
-  return row
-    .trim()
-    .replace(/^\||\|$/g, "")
-    .split("|")
-    .map((cell) => {
-      const mark = cell.trim();
-      if (!mark.endsWith(":")) {
-        return "";
-      }
-      return mark.startsWith(":") ? "center" : "right";
-    });
+/** Event of a change that completes the table that the user has typed. */
+const TABLE_EVENT = "input.table";
+
+/** Table in the text of the note. */
+interface PlacedTable {
+  from: number;
+  to: number;
+  widget: TableWidget;
 }
 
-/** Adds a formatted part of the text to an element. */
-function render(
-  parent: HTMLElement,
+/** Reads a table and replaces its lines with a widget. */
+function placeTable(
   state: EditorState,
-  node: SyntaxNode,
-  from = node.from,
-  to = node.to,
-): void {
-  const marks = listMarks(node) ?? [];
-  let position = from;
-  const addText = (end: number) => {
-    if (end > position) {
-      parent.append(state.sliceDoc(position, end));
-    }
-  };
-  for (let child = node.firstChild; child; child = child.nextSibling) {
-    if (child.from < position || child.to > to) {
-      continue;
-    }
-    addText(child.from);
-    position = child.to;
-    const { from: start, to: end } = child;
-    if (marks.some((mark) => mark.from === start && mark.to === end)) {
-      continue;
-    }
-    if (child.name === "Escape") {
-      parent.append(state.sliceDoc(start + 1, end));
-      continue;
-    }
-    const link = readLink(state, child);
-    const element = document.createElement(TAGS[child.name] ?? "span");
-    if (link) {
-      const attributes = linkAttributes(state, link.source);
-      for (const [name, value] of Object.entries(attributes)) {
-        element.setAttribute(name, value);
-      }
-      render(element, state, child, link.label.from, link.label.to);
-    } else {
-      render(element, state, child);
-    }
-    parent.append(element);
+  { node }: SyntaxNodeRef,
+): Range<Decoration> | null {
+  const { from } = state.doc.lineAt(node.from);
+  const { to } = state.doc.lineAt(node.to);
+  const readRows = (name: string): TableRow[] =>
+    node.getChildren(name).map((row) => ({
+      offset: row.from - from,
+      text: state.sliceDoc(row.from, row.to),
+    }));
+  const [header] = readRows("TableHeader");
+  const [delimiters] = readRows("TableDelimiter");
+  if (!header || !delimiters || listCells(header.text).length === 0) {
+    return null;
   }
-  addText(to);
+  const widget = new TableWidget(
+    header,
+    delimiters,
+    readRows("TableRow"),
+    readAlignments(delimiters.text),
+    state.readOnly,
+  );
+  return Decoration.replace({ widget, block: true }).range(from, to);
 }
 
-/** Table in place of its text. A click on a cell puts the cursor into it. */
-class TableWidget extends WidgetType {
-  constructor(
-    readonly text: string,
-    readonly node: SyntaxNode,
-    readonly state: EditorState,
-  ) {
-    super();
-  }
-
-  override eq(other: TableWidget): boolean {
-    return other.text === this.text;
-  }
-
-  override get estimatedHeight(): number {
-    return this.text.split("\n").length * 38;
-  }
-
-  override toDOM(view: EditorView): HTMLElement {
-    const { node, state } = this;
-    const box = document.createElement("div");
-    box.className = "markdown cm-table";
-    const table = box.appendChild(document.createElement("table"));
-    const divider = node.getChild("TableDelimiter");
-    const alignments = divider
-      ? readAlignments(state.sliceDoc(divider.from, divider.to))
-      : [];
-    const rows = [
-      ...node.getChildren("TableHeader"),
-      ...node.getChildren("TableRow"),
-    ];
-    for (const row of rows) {
-      const line = table.insertRow();
-      const tag = row.name === "TableHeader" ? "th" : "td";
-      for (const [index, { from, to, cell }] of listCells(
-        row,
-        alignments.length,
-      ).entries()) {
-        const element = line.appendChild(document.createElement(tag));
-        element.style.textAlign = alignments[index] ?? "";
-        element.dataset.offset = String((cell?.to ?? to) - node.from);
-        if (cell) {
-          render(element, state, cell, from, to);
-        }
-      }
-    }
-    box.addEventListener("mousedown", (event) => {
-      const target = event.target instanceof Element ? event.target : null;
-      if (event.button !== 0 || target?.closest("[data-link]")) {
-        return;
-      }
-      event.preventDefault();
-      const offset =
-        target?.closest<HTMLElement>("[data-offset]")?.dataset.offset;
-      view.dispatch({
-        selection: { anchor: view.posAtDOM(box) + Number(offset ?? 0) },
-      });
-      view.focus();
-    });
-    return box;
-  }
-
-  override ignoreEvent(event: Event): boolean {
-    return event.type === "mousedown" && !isLink(event);
-  }
+/** Tables of the note. */
+interface TableState {
+  shown: DecorationSet;
+  /** Table that stays a text while the user types it. */
+  typed: Span | null;
 }
 
-/** Returns true if an event has happened on a link. */
-function isLink({ target }: Event): boolean {
-  return target instanceof Element && target.closest("[data-link]") !== null;
+/** Returns true if the cursor is in a part of the text or at its edge. */
+function hasCursor({ selection }: EditorState, { from, to }: Span): boolean {
+  return from <= selection.main.head && selection.main.head <= to;
 }
 
-/** Returns the cells of a row. An empty cell has only its place. */
-function listCells(row: SyntaxNode, count: number) {
-  const cells: { from: number; to: number; cell: SyntaxNode | null }[] = [];
-  let start = row.from;
-  let cell: SyntaxNode | null = null;
-  const add = (end: number) => {
-    cells.push(
-      cell
-        ? { from: cell.from, to: cell.to, cell }
-        : { from: start, to: start, cell },
-    );
-    start = end;
-    cell = null;
-  };
-  for (let child = row.firstChild; child; child = child.nextSibling) {
-    if (child.name === "TableCell") {
-      cell = child;
-    } else if (child.from > row.from) {
-      add(child.to);
-    } else {
-      start = child.to;
-    }
-  }
-  if (cell) {
-    add(row.to);
-  }
-  while (cells.length < count) {
-    cells.push({ from: row.to, to: row.to, cell: null });
-  }
-  return cells.slice(0, count);
-}
-
-/** Returns the tables without the cursor. A table inside a list or a quote stays a text. */
-function buildTables(state: EditorState): DecorationSet {
-  const tables: Range<Decoration>[] = [];
+/** Finds the tables of the note. A table for which the check returns true stays a text. */
+function findTables(
+  state: EditorState,
+  isTyped: (span: Span) => boolean,
+): TableState {
+  const ranges: Range<Decoration>[] = [];
+  let typed: Span | null = null;
   syntaxTree(state).iterate({
-    enter(ref) {
-      const { name, from, to } = ref;
-      if (name === "Document") {
-        return true;
+    enter(node) {
+      if (node.name === "Table") {
+        const range = placeTable(state, node);
+        if (range && isTyped(range)) {
+          typed = { from: range.from, to: range.to };
+        } else if (range) {
+          ranges.push(range);
+        }
+        return false;
       }
-      const isWhole =
-        name === "Table" &&
-        state.doc.lineAt(from).from === from &&
-        state.doc.lineAt(to).to === to;
-      if (isWhole && !isTouched(state, from, to)) {
-        tables.push(
-          Decoration.replace({
-            widget: new TableWidget(state.sliceDoc(from, to), ref.node, state),
-            block: true,
-          }).range(from, to),
-        );
-      }
-      return false;
+      return CONTAINERS.has(node.name);
     },
   });
-  return Decoration.set(tables);
+  return { shown: Decoration.set(ranges), typed };
 }
 
-/** Returns true if a transaction can change the shown tables. */
-function changesTables({ docChanged, startState, state }: Transaction) {
+/** Returns true if a set has a decoration that touches a part of the text. */
+function touches(set: DecorationSet, { from, to }: Span): boolean {
+  let isFound = false;
+  set.between(from, to, () => {
+    isFound = true;
+    return false;
+  });
+  return isFound;
+}
+
+/**
+ * Field with the tables of the note.
+ *
+ * - keeps a table as a text while the user types it
+ * - shows the table when the cursor leaves it
+ */
+const tableField = StateField.define<TableState>({
+  create: (state) => findTables(state, () => false),
+  update(value, transaction) {
+    const { state, startState, changes } = transaction;
+    const { shown, typed } = value;
+    const hasLeft = typed !== null && !hasCursor(state, typed);
+    if (
+      syntaxTree(state) === syntaxTree(startState) &&
+      state.readOnly === startState.readOnly &&
+      !transaction.docChanged &&
+      !hasLeft
+    ) {
+      return value;
+    }
+    const isTyping =
+      transaction.isUserEvent("input.type") ||
+      transaction.isUserEvent("delete");
+    const before = shown.map(changes);
+    return findTables(
+      state,
+      (span) =>
+        !state.readOnly &&
+        !transaction.isUserEvent(TABLE_EVENT) &&
+        hasCursor(state, span) &&
+        (typed !== null || isTyping) &&
+        !touches(before, span),
+    );
+  },
+  provide: (field) => [
+    EditorView.decorations.from(field, ({ shown }) => shown),
+    EditorView.atomicRanges.of((view) => view.state.field(field).shown),
+  ],
+});
+
+/** Adds the first empty row to the table that the user has typed and moves the cursor into it. */
+function finishTable(view: EditorView): boolean {
+  const { state } = view;
+  const { typed } = state.field(tableField);
+  const { main } = state.selection;
+  if (!typed || !main.empty || main.head !== typed.to) {
+    return false;
+  }
+  const line = state.doc.lineAt(typed.from);
+  const start = line.text.search(/[^\s>]/);
+  const row = emptyRow(listCells(line.text.slice(start)).length);
+  const indent = line.text.slice(0, start);
+  view.dispatch({
+    changes: { from: typed.to, insert: `\n${indent}${row}` },
+    selection: { anchor: typed.to + indent.length + 2 },
+    userEvent: TABLE_EVENT,
+  });
+  return true;
+}
+
+/** Returns the tables that touch a part of the text. */
+function tablesAt(
+  state: EditorState,
+  start: number,
+  end = start,
+): PlacedTable[] {
+  const found: PlacedTable[] = [];
+  state
+    .field(tableField)
+    .shown.between(Math.max(start, 0), end, (from, to, { spec }) => {
+      found.push({ from, to, widget: spec.widget as TableWidget });
+    });
+  return found;
+}
+
+/** Returns the shown table of a view that has a cell at a place of the text. */
+function tableElement(view: EditorView, { from }: PlacedTable) {
+  return [
+    ...view.contentDOM.querySelectorAll<HTMLElement>(".cm-atomic-table"),
+  ].find((element) => view.posAtDOM(element) === from);
+}
+
+/** Moves the focus to the first or to the last row of a table. */
+function enterTable(
+  view: EditorView,
+  table: PlacedTable,
+  isForward: boolean,
+  isAtEdge: boolean,
+): boolean {
+  view.dispatch({
+    effects: EditorView.scrollIntoView(isForward ? table.from : table.to),
+  });
+  const element = tableElement(view, table);
+  if (!element) {
+    return false;
+  }
+  const { widget } = table;
+  const row = isForward ? 0 : widget.rows.length - 1;
+  const column = isForward || !isAtEdge ? 0 : widget.columns - 1;
+  return focusCell(element, row, column, isForward ? "start" : "end");
+}
+
+/**
+ * Creates a command that moves the cursor from the text into the next table.
+ *
+ * - finds the table under or above the line of the cursor
+ * - skips a line that continues in the direction of the move
+ */
+function createEntry(isForward: boolean, isVertical: boolean) {
+  return (view: EditorView): boolean => {
+    const { state } = view;
+    const { main } = state.selection;
+    if (!main.empty || state.readOnly) {
+      return false;
+    }
+    const { head } = main;
+    const line = state.doc.lineAt(head);
+    const table = tablesAt(state, line.from - 1, line.to + 1).find(
+      ({ from, to }) =>
+        isForward
+          ? from === head || from === line.to + 1
+          : to === head || to === line.from - 1,
+    );
+    if (!table) {
+      return false;
+    }
+    if (head !== table.from && head !== table.to) {
+      const isLeaving = isVertical
+        ? isLastRow(view, isForward)
+        : head === (isForward ? line.to : line.from);
+      if (!isLeaving) {
+        return false;
+      }
+    }
+    return enterTable(view, table, isForward, !isVertical);
+  };
+}
+
+/** Returns true if the cursor is in the last visible row of its line in a direction. */
+function isLastRow(view: EditorView, isForward: boolean): boolean {
+  const { main } = view.state.selection;
+  const line = view.state.doc.lineAt(main.head);
+  const { head } = view.moveVertically(main, isForward);
+  return head === main.head || head < line.from || head > line.to;
+}
+
+/**
+ * Creates a command that selects a table next to the cursor before its deletion.
+ *
+ * - works at the edge of the line next to the table
+ * - keeps the line and the table apart
+ */
+function createSelection(isForward: boolean) {
+  return (view: EditorView): boolean => {
+    const { state } = view;
+    const { main } = state.selection;
+    if (!main.empty || state.readOnly) {
+      return false;
+    }
+    const { head } = main;
+    const table = tablesAt(state, head - 1, head + 1).find(({ from, to }) =>
+      isForward
+        ? from === head || from === head + 1
+        : to === head || to === head - 1,
+    );
+    if (!table) {
+      return false;
+    }
+    view.dispatch({
+      selection: { anchor: table.from, head: table.to },
+      userEvent: "select",
+    });
+    return true;
+  };
+}
+
+/**
+ * Finds the line breaks that a text needs next to a table.
+ *
+ * - finds the table that touches the cursor or the line above it
+ * - returns the change that keeps the text outside the table
+ */
+export function findSeparation(state: EditorState): TransactionSpec | null {
+  const { main } = state.selection;
+  if (!main.empty || state.readOnly) {
+    return null;
+  }
+  const { head } = main;
+  const line = state.doc.lineAt(head);
+  const isEmpty = line.text.trim() === "";
+  for (const { from, to } of tablesAt(state, line.from - 1, line.to)) {
+    if (to === head) {
+      return createBreaks(to, "\n\n", to + 2);
+    }
+    if (from === head) {
+      return createBreaks(from, "\n\n", from);
+    }
+    if (isEmpty && to === line.from - 1) {
+      return createBreaks(line.from, "\n", line.from + 1);
+    }
+  }
+  return null;
+}
+
+/** Creates a change that inserts line breaks and moves the cursor. */
+function createBreaks(
+  from: number,
+  insert: string,
+  anchor: number,
+): TransactionSpec {
+  return {
+    changes: { from, insert },
+    selection: { anchor },
+    userEvent: "input.type",
+  };
+}
+
+/** Adds the line breaks that a text needs next to a table. */
+function separateFromTable(view: EditorView): void {
+  const separation = findSeparation(view.state);
+  if (separation) {
+    view.dispatch(separation);
+  }
+}
+
+/** Returns true if a key can type a text. */
+function isTyping({ key, metaKey, ctrlKey }: KeyboardEvent): boolean {
   return (
-    docChanged ||
-    startState.field(reveal) !== state.field(reveal) ||
-    syntaxTree(startState) !== syntaxTree(state)
+    !metaKey &&
+    !ctrlKey &&
+    ([...key].length === 1 || ["Process", "Dead", "Unidentified"].includes(key))
   );
 }
 
-/** Field with the tables in place of their texts. */
-export const tables = StateField.define<DecorationSet>({
-  create: buildTables,
-  update: (value, transaction) =>
-    changesTables(transaction) ? buildTables(transaction.state) : value,
-  provide: (field) => EditorView.decorations.from(field),
+/** Returns true if the cursor is at the edge of a table. */
+function isAtEdge({ state }: EditorView): boolean {
+  const { main } = state.selection;
+  return main.empty && tablesAt(state, main.head).length > 0;
+}
+
+/** Deletes the selected text if it contains a table, so that the typed text replaces it. */
+function deleteSelectedTables(view: EditorView): void {
+  const { state } = view;
+  const { main } = state.selection;
+  if (
+    !main.empty &&
+    !state.readOnly &&
+    tablesAt(state, main.from, main.to).length > 0
+  ) {
+    view.dispatch(state.replaceSelection(""), { userEvent: "input.type" });
+  }
+}
+
+/** Keeps the text that the user adds next to a table outside of it. */
+const separation = Prec.highest(
+  EditorView.domEventHandlers({
+    keydown(event, view) {
+      if (isTyping(event)) {
+        deleteSelectedTables(view);
+        separateFromTable(view);
+      }
+      return false;
+    },
+    beforeinput(event, view) {
+      if (!event.data || event.isComposing || !isAtEdge(view)) {
+        return false;
+      }
+      event.preventDefault();
+      separateFromTable(view);
+      view.dispatch(view.state.replaceSelection(event.data), {
+        userEvent: "input.type",
+      });
+      return true;
+    },
+    paste(_event, view) {
+      separateFromTable(view);
+      return false;
+    },
+  }),
+);
+
+/** Moves the focus to the cell in which the cursor has appeared, for example after an undo. */
+const cursorInside = EditorView.updateListener.of(({ view, state }) => {
+  const { main } = state.selection;
+  if (!view.hasFocus || !main.empty || state.readOnly) {
+    return;
+  }
+  const { head } = main;
+  const table = tablesAt(state, head).find(
+    ({ from, to }) => from < head && head < to,
+  );
+  const element = table && tableElement(view, table);
+  if (element) {
+    focusPlace(element, table.widget, head - table.from);
+  }
 });
 
-/** Returns true if a table is shown in place of the text at a position. */
-export function hasTable(state: EditorState, position: number): boolean {
-  let isShown = false;
-  state.field(tables).between(position, position, (from) => {
-    isShown ||= from === position;
-  });
-  return isShown;
-}
+/** Extension that shows the tables and lets the user change their cells in place. */
+export const tables: Extension = [
+  tableField,
+  separation,
+  cursorInside,
+  Prec.high(
+    keymap.of([
+      { key: "ArrowDown", run: createEntry(true, true) },
+      { key: "ArrowUp", run: createEntry(false, true) },
+      { key: "ArrowRight", run: createEntry(true, false) },
+      { key: "ArrowLeft", run: createEntry(false, false) },
+      { key: "Enter", run: finishTable },
+      { key: "Backspace", run: createSelection(false) },
+      { key: "Delete", run: createSelection(true) },
+    ]),
+  ),
+];

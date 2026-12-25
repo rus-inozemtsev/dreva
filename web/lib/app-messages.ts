@@ -1,3 +1,4 @@
+import type { TableActions } from "@/lib/editor/note-context";
 import type { Relation } from "@/lib/conditions";
 import type { Locale } from "@/lib/locales";
 import type { WebShortcutName } from "@/lib/shortcuts";
@@ -82,6 +83,8 @@ export interface AppMessages {
   syncRestore: string;
   signedOutSync: string;
   newTable: string;
+  /** Actions with the rows and the columns of a table in a note. */
+  tableActions: TableActions;
   tableTitle: string;
   tableView: string;
   filters: string;
@@ -238,6 +241,14 @@ export const appMessages: Record<Locale, AppMessages> = {
     syncRestore: "Bring them back",
     signedOutSync: "Sign in to continue the sync.",
     newTable: "New table",
+    tableActions: {
+      rowAbove: "Insert a row above",
+      rowBelow: "Insert a row below",
+      removeRow: "Delete the row",
+      columnLeft: "Insert a column to the left",
+      columnRight: "Insert a column to the right",
+      removeColumn: "Delete the column",
+    },
     tableTitle: "Table",
     tableView: "View",
     filters: "Filters",
@@ -462,6 +473,14 @@ export const appMessages: Record<Locale, AppMessages> = {
     syncRestore: "Вярнуць",
     signedOutSync: "Увайдзіце, каб працягнуць сінхранізацыю.",
     newTable: "Новая табліца",
+    tableActions: {
+      rowAbove: "Дадаць радок вышэй",
+      rowBelow: "Дадаць радок ніжэй",
+      removeRow: "Выдаліць радок",
+      columnLeft: "Дадаць калонку злева",
+      columnRight: "Дадаць калонку справа",
+      removeColumn: "Выдаліць калонку",
+    },
     tableTitle: "Табліца",
     tableView: "Выгляд",
     filters: "Фільтры",
@@ -685,6 +704,14 @@ export const appMessages: Record<Locale, AppMessages> = {
     syncRestore: "Вернуть",
     signedOutSync: "Войдите, чтобы продолжить синхронизацию.",
     newTable: "Новая таблица",
+    tableActions: {
+      rowAbove: "Добавить строку выше",
+      rowBelow: "Добавить строку ниже",
+      removeRow: "Удалить строку",
+      columnLeft: "Добавить колонку слева",
+      columnRight: "Добавить колонку справа",
+      removeColumn: "Удалить колонку",
+    },
     tableTitle: "Таблица",
     tableView: "Вид",
     filters: "Фильтры",
