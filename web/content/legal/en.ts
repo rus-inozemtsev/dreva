@@ -6,7 +6,7 @@ export const en: LegalDocuments = {
     title: "Privacy Policy",
     description: "What data Dreva receives and what happens to it.",
     text: `
-Effective from 24 December 2026.
+Effective from 27 December 2026.
 
 Dreva has no ads and no analytics. Without an account your notes stay with you: in the browser on the site, in your folder in the Mac app. They get to our server only if you sign in and they start to sync.
 
@@ -50,7 +50,7 @@ There is no button that deletes the whole account. To delete it, write to us thr
 - We do not set cookies for ads or analytics and do not track visitors.
 - A language cookie remembers the language that you choose. It works on all sites of plotno.by.
 - The storage of your browser keeps the notes and what the site needs to work: its files for the work without a connection, the name and email address of your account, the open note and folders, and the mark about the closed message. You can delete them in the settings of Dreva or of the browser.
-- The site works through Cloudflare. It receives your IP address and browser details to deliver the pages and protect them from attacks, and may set its own technical cookies for that. See its [privacy policy](https://www.cloudflare.com/privacypolicy/).
+- The website is served through our server in Russia. It passes encrypted requests to the main server and sees your IP address, but not the contents of the requests.
 
 ## Contact
 
