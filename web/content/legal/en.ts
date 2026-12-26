@@ -12,7 +12,7 @@ Dreva has no ads and no analytics. Without an account your notes stay with you: 
 
 ## Account
 
-You sign in through auth.plotno.by. The account is shared by all Plotno services. It stores:
+You sign in through account.plotno.by. The account is shared by all Plotno services. It stores:
 
 - your name and email address
 - your password as a hash, not as text
