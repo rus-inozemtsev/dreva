@@ -31,7 +31,7 @@ const keys = createRemoteJWKSet(new URL("/api/auth/jwks", env.authApiUrl));
 async function verifyToken(token: string): Promise<User | null> {
   try {
     const { payload } = await jwtVerify(token, keys, {
-      issuer: env.authIssuer,
+      issuer: env.authIssuers,
       audience: env.publicUrl,
       typ: "at+jwt",
       requiredClaims: ["sub", "exp", "azp"],

@@ -17,14 +17,28 @@ function required(name: string): string {
   return value;
 }
 
+/**
+ * Reads a required list from an environment variable.
+ *
+ * - reads the variable and splits it at commas
+ * - removes the spaces around the values and the empty values
+ * - returns the values
+ */
+function requiredList(name: string): string[] {
+  return required(name)
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean);
+}
+
 /** Settings of the service. All of them come from the environment. */
 export const env = {
   /** Connection string of the Postgres database. */
   databaseUrl: required("DATABASE_URL"),
   /** Address at which this service reaches the auth API. */
   authApiUrl: required("AUTH_API_URL"),
-  /** Issuer of the access tokens. */
-  authIssuer: required("AUTH_ISSUER"),
+  /** Issuers whose access tokens are accepted. */
+  authIssuers: requiredList("AUTH_ISSUER"),
   /** Public origin of Dreva. It is the audience of the access tokens. */
   publicUrl: new URL(required("PUBLIC_URL")).origin,
   /** Port on which the service listens. */
