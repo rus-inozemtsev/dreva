@@ -22,13 +22,13 @@ interface SiteHeaderProps {
  * Header of the pages of the website.
  *
  * - shows the name, the documentation and the languages in one row
- * - moves the documentation and the languages to the second row on a narrow screen
+ * - moves the documentation to the second row on a narrow screen
  */
 export function SiteHeader({ locale, page }: SiteHeaderProps) {
   const { docs, languages } = messages[locale];
   return (
-    <header className="flex flex-wrap items-center gap-y-4 text-base">
-      <span className="inline-flex items-center gap-2">
+    <header className="grid grid-cols-[1fr_auto] items-center gap-y-4 text-base md:flex">
+      <span className="inline-flex h-10 items-center gap-2 pointer-coarse:h-touch">
         <Link
           href={localePath(locale)}
           className="inline-flex rounded-control outline-none focus-visible:ring-3 focus-visible:ring-foreground/30"
@@ -37,15 +37,13 @@ export function SiteHeader({ locale, page }: SiteHeaderProps) {
         </Link>
         <StudioLink locale={locale} />
       </span>
-      <div className="flex items-center justify-between max-md:w-full md:ml-8 md:flex-1">
-        <a
-          href={DOCS_URLS[locale]}
-          className={`lowercase underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-foreground/30 ${TOUCH_AREA}`}
-        >
-          {docs}
-        </a>
-        <LanguageSwitcher current={locale} label={languages} page={page} />
-      </div>
+      <a
+        href={DOCS_URLS[locale]}
+        className={`justify-self-start lowercase underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-foreground/30 max-md:order-last md:mr-auto md:ml-8 ${TOUCH_AREA}`}
+      >
+        {docs}
+      </a>
+      <LanguageSwitcher current={locale} label={languages} page={page} />
     </header>
   );
 }
