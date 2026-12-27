@@ -1,11 +1,11 @@
 /**
  * @see https://tailwindcss.com/docs/responsive-design
  */
+import { ComingSoon } from "@/components/ComingSoon";
 import { Footer } from "@/components/Footer";
 import { Illustration } from "@/components/Illustration";
 import { Scene } from "@/components/Scene";
 import { SiteHeader } from "@/components/SiteHeader";
-import { DOWNLOAD_URL } from "@/lib/download";
 import { findLeaves } from "@/lib/leaves";
 import type { Locale } from "@/lib/locales";
 import { type Messages, messages } from "@/lib/messages";
@@ -45,7 +45,7 @@ function Feature({ feature }: FeatureProps) {
 }
 
 /**
- * Page about the product. The main button downloads the Mac app and is hidden on a narrow screen.
+ * Page about the product. It names the future release in place of the main button.
  *
  * - shows the common advantages next to the tree
  * - shows the main advantage of the product larger than the others
@@ -57,7 +57,7 @@ export function Landing({ locale }: LandingProps) {
   return (
     <div className="overflow-x-clip">
       <div className="mx-auto flex min-h-svh w-full max-w-page flex-col p-gutter">
-        <SiteHeader locale={locale} isLanding />
+        <SiteHeader locale={locale} />
         <main className="flex-1 py-16">
           <div className="grid gap-x-10 gap-y-16 md:grid-cols-[1fr_16rem] lg:grid-cols-[1fr_25rem] *:min-w-0">
             <section>
@@ -65,12 +65,7 @@ export function Landing({ locale }: LandingProps) {
                 {texts.headline}
               </h1>
               <p className="mt-4 text-xl">{texts.lead}</p>
-              <a
-                href={DOWNLOAD_URL}
-                className="ui-button ui-button-brand ui-page-size mt-8 max-md:hidden"
-              >
-                {texts.download}
-              </a>
+              <ComingSoon className="mt-8" />
             </section>
             <div className="md:row-span-2">
               <Scene

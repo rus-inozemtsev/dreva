@@ -29,11 +29,6 @@ export function isLocale(value: string | null | undefined): value is Locale {
   return typeof value === "string" && Object.hasOwn(LOCALES, value);
 }
 
-/** Builds the link to the working part from a page in the given language. */
-export function appLink(locale: Locale): string {
-  return `${APP_PATH}?${LANGUAGE_PARAMETER}=${locale}`;
-}
-
 /** Builds the paths of a page in every language. */
 export function localePaths(page = ""): Record<Locale, string> {
   return {
