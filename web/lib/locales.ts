@@ -12,6 +12,9 @@ export function localePath(locale: Locale, page = ""): string {
 /** Path of the working part. It does not depend on the language. */
 export const APP_PATH = "/app";
 
+/** Path of the description of the installed app. */
+export const MANIFEST_PATH = "/manifest.webmanifest";
+
 /** Address parameter with the language of the page that opens the working part. */
 export const LANGUAGE_PARAMETER = "lang";
 

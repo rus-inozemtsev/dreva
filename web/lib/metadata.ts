@@ -8,7 +8,7 @@ import { notFound } from "next/navigation";
 import preview from "@/images/preview.png";
 import { publicUrl } from "@/lib/env";
 import { isLegalSlug, legal, legalPage } from "@/lib/legal";
-import { type Locale, localePaths } from "@/lib/locales";
+import { type Locale, localePaths, MANIFEST_PATH } from "@/lib/locales";
 import { messages } from "@/lib/messages";
 import { THEME_COLORS } from "@/lib/themes";
 
@@ -72,7 +72,12 @@ export function homeMetadata(locale: Locale): Metadata {
 /** Builds the metadata of the working part. Search engines do not index it. */
 export function appMetadata(locale: Locale): Metadata {
   const { title, description } = messages[locale];
-  return { title, description, robots: { index: false } };
+  return {
+    title,
+    description,
+    robots: { index: false },
+    manifest: MANIFEST_PATH,
+  };
 }
 
 /** Builds the metadata of a legal document. An unknown name leads to the "not found" page. */
