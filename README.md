@@ -1,5 +1,7 @@
 # Dreva
 
+**Status: alpha.**
+
 Markdown notes with folders, search, tables and links to each other, available at <https://dreva.plotno.by>. They work in the browser without an account and without a connection. The Mac app that works with a folder of Markdown files, offline and without an account, is in [dreva-desktop](https://github.com/rus-inozemtsev/dreva-desktop).
 
 ## Services
