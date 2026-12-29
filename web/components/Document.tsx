@@ -4,6 +4,7 @@
  */
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
+import { Analytics } from "@/components/Analytics";
 import { CookieNotice } from "@/components/CookieNotice";
 import type { Locale } from "@/lib/locales";
 import { SIDEBAR_SCRIPT } from "@/lib/sidebar-script";
@@ -54,6 +55,7 @@ export function Document({ locale, isApp = false, children }: DocumentProps) {
       <body>
         {children}
         <CookieNotice locale={locale} />
+        <Analytics />
       </body>
     </html>
   );

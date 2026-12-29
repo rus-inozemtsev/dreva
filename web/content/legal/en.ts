@@ -6,9 +6,9 @@ export const en: LegalDocuments = {
     title: "Privacy Policy",
     description: "What data Dreva receives and what happens to it.",
     text: `
-Effective from 27 December 2026.
+Effective from 30 December 2026.
 
-Dreva has no ads and no analytics. Without an account your notes stay with you: in the browser on the site, in your folder in the Mac app. They get to our server only if you sign in and they start to sync.
+Dreva has no ads. The Mac app has no analytics either. Without an account your notes stay with you: in the browser on the site, in your folder in the Mac app. They get to our server only if you sign in and they start to sync.
 
 ## Account
 
@@ -47,7 +47,8 @@ There is no button that deletes the whole account. To delete it, write to us thr
 ## Cookies and the site
 
 - When you sign in, the browser keeps a sign-in cookie. It works on all sites of plotno.by, and signing out ends the session on all of them.
-- We do not set cookies for ads or analytics and do not track visitors.
+- To know how many people visit the site and download the apps, we count page visits and clicks on the download buttons. Umami does this on our server. It stores the address of the page, the site that you came from, your browser, system, device type, screen size, language, country, region and city. The location comes from your IP address, and the IP address itself is not stored. Umami recognizes repeated visits by a code that it computes from the IP address and the data about the browser. The code changes once a month. Your notes do not get into the statistics.
+- We do not set cookies for ads or analytics.
 - A language cookie remembers the language that you choose. It works on all sites of plotno.by.
 - The storage of your browser keeps the notes and what the site needs to work: its files for the work without a connection, the name and email address of your account, the open note and folders, and the mark about the closed message. You can delete them in the settings of Dreva or of the browser.
 - The website is served through our server in Russia. It passes encrypted requests to the main server and sees your IP address, but not the contents of the requests.

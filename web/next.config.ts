@@ -4,6 +4,7 @@
  * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack
  * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/headers
  * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/redirects
+ * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/rewrites
  */
 import type { NextConfig } from "next";
 
@@ -26,6 +27,12 @@ const nextConfig: NextConfig = {
     {
       source: "/sw.js",
       headers: [{ key: "Cache-Control", value: "private, no-cache" }],
+    },
+  ],
+  rewrites: async () => [
+    {
+      source: "/stats/:path(script.js|api/send)",
+      destination: "http://umami-web:3000/:path",
     },
   ],
   redirects: async () => [
