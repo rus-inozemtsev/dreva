@@ -88,15 +88,15 @@ export function FolderDialog({
           </p>
         )}
         <div className="ui-dialog-buttons mt-2">
-          <button type="submit" className="ui-button ui-button-primary">
-            {texts.save}
-          </button>
           <button
             type="button"
             onClick={onClose}
             className="ui-button ui-button-quiet"
           >
             {texts.cancel}
+          </button>
+          <button type="submit" className="ui-button ui-button-primary">
+            {texts.save}
           </button>
         </div>
       </form>

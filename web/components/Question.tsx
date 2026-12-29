@@ -19,14 +19,11 @@ export function Question() {
       <div className="ui-dialog-buttons">
         <button
           type="button"
-          onClick={() => onAnswer(true)}
-          className={
-            isDangerous
-              ? "ui-button ui-button-danger"
-              : "ui-button ui-button-primary"
-          }
+          data-focused={isDangerous}
+          onClick={() => onAnswer(null)}
+          className="ui-button ui-button-quiet"
         >
-          {confirm}
+          {texts.cancel}
         </button>
         {decline && (
           <button
@@ -39,11 +36,15 @@ export function Question() {
         )}
         <button
           type="button"
-          data-focused={isDangerous}
-          onClick={() => onAnswer(null)}
-          className="ui-button ui-button-quiet"
+          data-focused={!isDangerous}
+          onClick={() => onAnswer(true)}
+          className={
+            isDangerous
+              ? "ui-button ui-button-danger"
+              : "ui-button ui-button-primary"
+          }
         >
-          {texts.cancel}
+          {confirm}
         </button>
       </div>
     </Dialog>
